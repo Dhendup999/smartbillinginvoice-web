@@ -371,6 +371,12 @@
           </label>
           <input type="text" id="paddle-store-id-input" placeholder="e.g. RTL-8F4A-92C1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 font-mono text-amber-300 uppercase focus:outline-none focus:ring-2 focus:ring-teal-500">
         </div>
+        <div class="max-w-md mx-auto bg-slate-900/70 border border-slate-800 rounded-2xl p-2.5 flex flex-col sm:flex-row items-center gap-2 text-xs">
+          <label for="paddle-referred-by-input" class="font-semibold text-amber-300 whitespace-nowrap">
+            <i class="fa-solid fa-gift mr-1"></i>Referred By Store ID:
+          </label>
+          <input type="text" id="paddle-referred-by-input" placeholder="Optional (e.g. RTL-1111-2222)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 font-mono text-slate-200 uppercase focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
 
         <!-- Currency Switcher for Pricing -->
         <div class="inline-flex items-center space-x-2 bg-slate-900 border border-slate-700 rounded-2xl px-3.5 py-2 mt-2">
@@ -601,6 +607,81 @@
 
   <!-- FOOTER -->
   
+  <!-- INDUSTRY SOLUTIONS, COST COMPARISON & REFERRAL SECTION -->
+  <section id="solutions" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-950">
+    <div class="max-w-6xl mx-auto space-y-12">
+      <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-teal-950/40 border border-teal-500/30 rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+        <div class="md:col-span-2 space-y-2">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-bold">Save 80%+ vs. Legacy Desktop POS</span>
+          <h2 class="text-xl sm:text-2xl font-black text-white">Just ₹6/Day in India (or $0.08/Day Globally) — Zero Lock-In</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Traditional desktop billing software charges ₹12,000–₹18,000/year plus AMC fees. Smart Billing POS gives you unlimited offline bills, thermal printing, Khata, and GSTR-1 CSV for <strong>₹2,200/year</strong> (<code>$28.99/yr</code> globally)—after a full 60-day free trial.</p>
+        </div>
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 text-center space-y-2">
+          <div class="text-xs text-slate-400">Free Shopkeeper Tools</div>
+          <div class="text-sm font-bold text-white">Profit Margin &amp; GST/VAT Calculators</div>
+          <a href="/tools.html" class="inline-block w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">Open Free Calculators &rarr;</a>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-3xl font-black text-white">Built for Every Counter &amp; Shop Type</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Explore tailored offline billing workflows for your business:</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <a href="/kirana-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+            <div class="text-teal-400 font-bold"><i class="fa-solid fa-basket-shopping mr-1.5"></i>Kirana &amp; Grocery</div>
+            <p class="text-slate-400 text-[11px]">Barcode scan, Khata &amp; 80mm thermal receipts.</p>
+          </a>
+          <a href="/restaurant-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+            <div class="text-teal-400 font-bold"><i class="fa-solid fa-utensils mr-1.5"></i>Restaurants &amp; Cafes</div>
+            <p class="text-slate-400 text-[11px]">Fast counter bills, split cash/UPI &amp; profit.</p>
+          </a>
+          <a href="/hotel-billing.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+            <div class="text-teal-400 font-bold"><i class="fa-solid fa-bed mr-1.5"></i>Hotels &amp; Lodges</div>
+            <p class="text-slate-400 text-[11px]">Clean A4 guest invoices &amp; room/food billing.</p>
+          </a>
+          <a href="/garment-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+            <div class="text-teal-400 font-bold"><i class="fa-solid fa-shirt mr-1.5"></i>Garment &amp; Retail</div>
+            <p class="text-slate-400 text-[11px]">Discounts, SKU stock alerts &amp; A4/thermal slips.</p>
+          </a>
+          <a href="/cash-memo-app.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+            <div class="text-amber-300 font-bold"><i class="fa-solid fa-receipt mr-1.5"></i>No-Tax Cash Memo</div>
+            <p class="text-slate-400 text-[11px]">0% tax mode for unregistered small shops.</p>
+          </a>
+        </div>
+      </div>
+
+      <div id="referral" class="bg-slate-900/90 border border-amber-500/30 rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold">Shopkeeper Referral Reward</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white">Refer a Shop &amp; Get 1 Month Free</h2>
+            <p class="text-xs sm:text-sm text-slate-300">Share your Store ID (<code>RTL-XXXX-XXXX</code>). When a fellow shopkeeper subscribes to any paid plan, you receive a <strong>+30-day bonus SB4 license key</strong>.</p>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+            <input type="text" id="ref-link-store-id" placeholder="Your RTL-XXXX-XXXX" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-mono text-amber-300 uppercase focus:outline-none">
+            <button type="button" id="btn-copy-ref-link" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">Copy Referral Link</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+            <strong class="text-teal-300 block mb-1">1. Share Your Link</strong>
+            <p class="text-slate-400">Send your custom <code>smartbillinginvoice.in/?ref=RTL-...</code> link on WhatsApp.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+            <strong class="text-teal-300 block mb-1">2. Friend Subscribes</strong>
+            <p class="text-slate-400">They try 60 days free and enter your Store ID in the <em>Referred By</em> box at checkout.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+            <strong class="text-amber-300 block mb-1">3. Get 30 Bonus Days</strong>
+            <p class="text-slate-400">Once payment confirms, we email your +30-day bonus <code>SB4</code> key (or email <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">support</a>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CUSTOMER SUPPORT FAQ SECTION -->
   <section id="faq" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-950/60">
     <div class="max-w-4xl mx-auto">
@@ -823,8 +904,11 @@
         if (selectedCountry && selectedCountry !== "AUTO") {
           payload.customer = { address: { countryCode: selectedCountry } };
         }
-        if (storeId) {
-          payload.customData = { storeActivationId: storeId };
+        const referredBy = (document.getElementById("paddle-referred-by-input")?.value || "").trim().toUpperCase();
+        if (storeId || referredBy) {
+          payload.customData = {};
+          if (storeId) payload.customData.storeActivationId = storeId;
+          if (referredBy) payload.customData.referredByStoreId = referredBy;
         }
         Paddle.Checkout.open(payload);
       } else {
@@ -884,6 +968,27 @@
       }
     });
 
+  
+    (function initReferralHelpers() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ref = (params.get("ref") || "").trim().toUpperCase();
+        const refInput = document.getElementById("paddle-referred-by-input");
+        if (ref && refInput) refInput.value = ref;
+        const copyBtn = document.getElementById("btn-copy-ref-link");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            const sid = (document.getElementById("ref-link-store-id")?.value || "").trim().toUpperCase();
+            const link = sid ? `https://smartbillinginvoice.in/?ref=${encodeURIComponent(sid)}` : "https://smartbillinginvoice.in/";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(link);
+            }
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = "Copy Referral Link"; }, 2000);
+          });
+        }
+      } catch (e) {}
+    })();
   </script>
 
   <!-- PADDLE STATUS / SETUP MODAL -->

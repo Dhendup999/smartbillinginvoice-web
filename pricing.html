@@ -67,6 +67,10 @@
           <label for="paddle-store-id-input" class="font-bold text-teal-300 whitespace-nowrap">Store ID (Optional):</label>
           <input type="text" id="paddle-store-id-input" placeholder="e.g. RTL-8F4A-92C1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 font-mono text-amber-300 uppercase focus:outline-none">
         </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-2.5 flex items-center gap-2 text-xs flex-1 min-w-[220px]">
+          <label for="paddle-referred-by-input" class="font-semibold text-amber-300 whitespace-nowrap">Referred By:</label>
+          <input type="text" id="paddle-referred-by-input" placeholder="Optional RTL-XXXX-XXXX" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 font-mono text-slate-200 uppercase focus:outline-none">
+        </div>
         <div class="bg-slate-900 border border-slate-700 rounded-2xl p-2.5 flex items-center gap-2 text-xs">
           <label for="pricing-currency-select" class="font-bold text-slate-300">Currency:</label>
           <select id="pricing-currency-select" class="bg-slate-950 text-amber-300 font-mono font-bold px-2.5 py-1.5 rounded-xl border border-slate-700">
@@ -154,6 +158,20 @@
   </main>
 
   
+  <section id="referral" class="py-10 px-4 sm:px-6 max-w-5xl mx-auto">
+    <div class="bg-slate-900/90 border border-amber-500/30 rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold">Referral Reward</span>
+        <h2 class="text-lg sm:text-xl font-black text-white">Refer a Shop &amp; Get 1 Month Free</h2>
+        <p class="text-xs text-slate-300">Share your Store ID (<code>RTL-XXXX-XXXX</code>). When another shopkeeper subscribes using your ID in the <em>Referred By</em> box, we email you a +30-day bonus <code>SB4</code> key.</p>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5 flex items-center gap-2 shrink-0">
+        <input type="text" id="ref-link-store-id" placeholder="Your RTL-XXXX-XXXX" class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-mono text-amber-300 uppercase focus:outline-none w-36">
+        <button type="button" id="btn-copy-ref-link" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-3 py-1.5 rounded-xl transition cursor-pointer whitespace-nowrap">Copy Link</button>
+      </div>
+    </div>
+  </section>
+
   <!-- CUSTOMER SUPPORT FAQ SECTION -->
   <section id="faq" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-950/60">
     <div class="max-w-4xl mx-auto">
@@ -366,8 +384,11 @@
         if (selectedCountry && selectedCountry !== "AUTO") {
           payload.customer = { address: { countryCode: selectedCountry } };
         }
-        if (storeId) {
-          payload.customData = { storeActivationId: storeId };
+        const referredBy = (document.getElementById("paddle-referred-by-input")?.value || "").trim().toUpperCase();
+        if (storeId || referredBy) {
+          payload.customData = {};
+          if (storeId) payload.customData.storeActivationId = storeId;
+          if (referredBy) payload.customData.referredByStoreId = referredBy;
         }
         Paddle.Checkout.open(payload);
       } else {
@@ -401,6 +422,27 @@
       });
     });
 
+  
+    (function initReferralHelpers() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ref = (params.get("ref") || "").trim().toUpperCase();
+        const refInput = document.getElementById("paddle-referred-by-input");
+        if (ref && refInput) refInput.value = ref;
+        const copyBtn = document.getElementById("btn-copy-ref-link");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            const sid = (document.getElementById("ref-link-store-id")?.value || "").trim().toUpperCase();
+            const link = sid ? `https://smartbillinginvoice.in/?ref=${encodeURIComponent(sid)}` : "https://smartbillinginvoice.in/";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(link);
+            }
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = "Copy Referral Link"; }, 2000);
+          });
+        }
+      } catch (e) {}
+    })();
   </script>
 
 </body>
