@@ -1,6 +1,7 @@
 /**
  * Smart Billing & Retail POS — Paddle Billing v2 Webhook Handler (Zero-Dependency Netlify Function)
  * Endpoint: /.netlify/functions/paddle-webhook
+ * Signs asymmetric ECDSA P-256 (SB5) store-bound license keys via SB5_PRIVATE_KEY_PEM.
  */
 
 const crypto = require("crypto");
@@ -68,25 +69,44 @@ function getClientIp(headers) {
   return h["x-nf-client-connection-ip"] || h["X-Nf-Client-Connection-Ip"] || "";
 }
 
-function sha256(str) {
-  return crypto.createHash("sha256").update(str, "utf8").digest("hex");
+function normalizePrivateKeyPem(rawPem) {
+  const trimmed = String(rawPem || "").trim();
+  if (!trimmed) return "";
+  return trimmed.includes("\\n") ? trimmed.replace(/\\n/g, "\n") : trimmed;
 }
 
-function generateStoreBoundKey(storeActivationId, plan, expiryYyyyMmDd, sealSalt, masterPepper, nonce = "") {
+function generateSb5LicenseKey(storeActivationId, plan, expiryYyyyMmDd, privateKeyPem, nonce = "") {
+  const pem = normalizePrivateKeyPem(privateKeyPem);
+  if (!pem) {
+    throw new Error("SB5_PRIVATE_KEY_PEM is not configured.");
+  }
   const cleanStoreId = String(storeActivationId || "").trim().toUpperCase();
+  if (!cleanStoreId) {
+    throw new Error("Missing storeActivationId for SB5 license binding.");
+  }
   const normPlan = String(plan).toUpperCase() === "MONTHLY" ? "MONTHLY" : "YEARLY";
   const normExp = String(expiryYyyyMmDd).replace(/[^0-9]/g, "").slice(0, 8);
+  if (!/^\d{8}$/.test(normExp)) {
+    throw new Error("Invalid expiryYyyyMmDd (expected YYYYMMDD).");
+  }
   const normNonce = (nonce
     ? String(nonce).toUpperCase().replace(/[^0-9A-F]/g, "")
     : crypto.randomBytes(2).toString("hex").toUpperCase()
   ).slice(0, 4).padEnd(4, "0");
 
-  let digest = sha256(`SB4_KEY_GEN|${normPlan}|${normExp}|${normNonce}|${cleanStoreId}|${sealSalt}|${masterPepper}`);
-  for (let i = 0; i < 2048; i++) {
-    digest = sha256(`${digest}|${i}|${normNonce}|${cleanStoreId}`);
-  }
-  const sig = digest.slice(0, 12).toUpperCase();
-  return `SB4-${normPlan}-${normExp}-${normNonce}-${sig}`;
+  const payload = `SB5|${normPlan}|${normExp}|${normNonce}|${cleanStoreId}`;
+  // IEEE P1363 outputs the 64-byte (r || s) signature required by browser Web Crypto ECDSA P-256
+  const sigBuf = crypto.sign("sha256", Buffer.from(payload, "utf8"), {
+    key: pem,
+    dsaEncoding: "ieee-p1363"
+  });
+  const sigB64Url = sigBuf
+    .toString("base64")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
+
+  return `SB5-${normPlan}-${normExp}-${normNonce}-${sigB64Url}`;
 }
 
 function verifyPaddleSignature(rawBody, signatureHeader, webhookSecret, toleranceSec = 300) {
@@ -243,7 +263,7 @@ exports.handler = async function (event) {
   const referredBy = String(referredByRaw).trim().toUpperCase();
   const isRecurringRenewal = tx.origin === "subscription_recurring";
   const referralHtml = referredBy && !isRecurringRenewal
-    ? `<p style="padding:10px;background:#fef3c7;border-radius:6px;color:#92400e;"><strong>Referral Alert:</strong> Referred by Store ID <code>${escapeHtml(referredBy)}</code> &mdash; issue +30-day bonus SB4 key.</p>`
+    ? `<p style="padding:10px;background:#fef3c7;border-radius:6px;color:#92400e;"><strong>Referral Alert:</strong> Referred by Store ID <code>${escapeHtml(referredBy)}</code> &mdash; issue +30-day bonus SB5 key.</p>`
     : "";
 
   let customerEmail = tx.customer?.email || tx.details?.customer?.email || "";
@@ -252,13 +272,12 @@ exports.handler = async function (event) {
   }
 
   const ownerEmail = String(process.env.OWNER_ALERT_EMAIL || "").trim() || "smartpocketledger@gmail.com";
-  const sealSalt = String(process.env.SB_SEAL_DOMAIN_SALT || "").trim();
-  const masterPepper = String(process.env.SB_MASTER_PEPPER || "").trim();
+  const privateKeyPem = normalizePrivateKeyPem(process.env.SB5_PRIVATE_KEY_PEM);
 
   try {
-    if (plan && isValidStoreId && sealSalt && masterPepper && customerEmail) {
+    if (plan && isValidStoreId && privateKeyPem && customerEmail) {
       const expiryYyyyMmDd = addDaysYyyyMmDd(plan === "MONTHLY" ? 32 : 367);
-      const licenseKey = generateStoreBoundKey(storeId, plan, expiryYyyyMmDd, sealSalt, masterPepper);
+      const licenseKey = generateSb5LicenseKey(storeId, plan, expiryYyyyMmDd, privateKeyPem);
       await sendResendEmail({
         to: customerEmail,
         bcc: ownerEmail,
@@ -269,7 +288,7 @@ exports.handler = async function (event) {
           <p><strong>Store Activation ID:</strong> <code>${escapeHtml(storeId)}</code><br/>
           <strong>Valid Until:</strong> ${escapeHtml(expiryYyyyMmDd)}<br/>
           <strong>License Key:</strong></p>
-          <pre style="padding:12px;background:#f1f5f9;border-radius:8px;font-size:16px;">${escapeHtml(licenseKey)}</pre>
+          <pre style="padding:12px;background:#f1f5f9;border-radius:8px;font-size:14px;word-break:break-all;white-space:pre-wrap;">${escapeHtml(licenseKey)}</pre>
           <p>Open your POS app at <a href="https://smartretailergrocery.netlify.app">smartretailergrocery.netlify.app</a>, go to <strong>Manage Subscription / Enter License Key</strong>, and paste the key above.</p>
           <p style="font-size:12px;color:#64748b;">Transaction ID: ${escapeHtml(txId)}</p>
           ${referralHtml}
@@ -287,7 +306,7 @@ exports.handler = async function (event) {
           <strong>Customer Email:</strong> ${escapeHtml(customerEmail || "Not provided (check Paddle dashboard)")}<br/>
           <strong>Store Activation ID:</strong> ${escapeHtml(storeId || "Not entered at checkout")}</p>
           ${referralHtml}
-          <p>Generate the SB4 key in your Owner License Generator once verified.</p>
+          <p>Generate the SB5 key in your Owner SB5 License Generator once verified.</p>
         `
       });
       return { statusCode: 200, headers: JSON_HEADERS, body: JSON.stringify({ ok: true, issued: false, fallbackAlertSent: true, referredBy: referredBy || null }) };
@@ -298,4 +317,12 @@ exports.handler = async function (event) {
   }
 };
 
-exports._test = { generateStoreBoundKey, verifyPaddleSignature, detectPlan, ipInCidrs, escapeHtml };
+exports._test = {
+  generateSb5LicenseKey,
+  generateStoreBoundKey: generateSb5LicenseKey,
+  normalizePrivateKeyPem,
+  verifyPaddleSignature,
+  detectPlan,
+  ipInCidrs,
+  escapeHtml
+};
