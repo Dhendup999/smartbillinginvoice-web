@@ -8,22 +8,45 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
-  "Content-Type": "application/json",
-  "Cache-Control": "public, max-age=300"
+  "Content-Type": "application/json"
 };
+
+const ZERO_DECIMAL_CURRENCIES = new Set([
+  "BIF", "CLP", "DJF", "GNF", "JPY", "KMF", "KRW", "MGA",
+  "PYG", "RWF", "UGX", "VND", "VUV", "XAF", "XOF", "XPF"
+]);
+
+function parseAmount(item, currencyCode) {
+  const minor = Number(item?.totals?.subtotal ?? 0);
+  if (!Number.isFinite(minor)) return 0;
+  if (ZERO_DECIMAL_CURRENCIES.has(String(currencyCode || "").toUpperCase())) {
+    return Math.round(minor);
+  }
+  return Number((minor / 100).toFixed(2));
+}
 
 exports.handler = async function (event) {
   if (event.httpMethod === "OPTIONS") {
     return { statusCode: 204, headers: CORS_HEADERS, body: "" };
   }
+  if (event.httpMethod && event.httpMethod !== "GET") {
+    return {
+      statusCode: 405,
+      headers: { ...CORS_HEADERS, "Cache-Control": "no-store" },
+      body: JSON.stringify({ ok: false, error: "Method Not Allowed" })
+    };
+  }
 
-  const country = String((event.queryStringParameters && event.queryStringParameters.country) || "US")
-    .trim()
-    .toUpperCase()
-    .slice(0, 2);
+  const rawCountry = String(event.queryStringParameters?.country || "US").trim().toUpperCase();
+  const country = /^[A-Z]{2}$/.test(rawCountry) ? rawCountry : "US";
+
   const apiKey = getApiKey();
   if (!apiKey) {
-    return { statusCode: 503, headers: CORS_HEADERS, body: JSON.stringify({ ok: false, error: "Missing PADDLE_API_KEY" }) };
+    return {
+      statusCode: 503,
+      headers: { ...CORS_HEADERS, "Cache-Control": "no-store" },
+      body: JSON.stringify({ ok: false, error: "Pricing service not configured" })
+    };
   }
 
   try {
@@ -39,39 +62,47 @@ exports.handler = async function (event) {
           { price_id: YEARLY_PRICE_ID, quantity: 1 }
         ],
         address: { country_code: country }
-      })
+      }),
+      signal: AbortSignal.timeout(5000)
     });
 
     if (!res.ok) {
-      const txt = await res.text();
-      return { statusCode: res.status, headers: CORS_HEADERS, body: JSON.stringify({ ok: false, error: txt }) };
+      console.error(`Paddle pricing-preview failed (${res.status}) for country ${country}`);
+      return {
+        statusCode: res.status >= 500 ? 502 : res.status,
+        headers: { ...CORS_HEADERS, "Cache-Control": "no-store" },
+        body: JSON.stringify({ ok: false, error: "Unable to fetch localized pricing" })
+      };
     }
 
     const json = await res.json();
-    const data = json && json.data ? json.data : {};
-    const items = (data.details && Array.isArray(data.details.line_items)) ? data.details.line_items : [];
-    const mItem = items.find(li => li.price && li.price.id === MONTHLY_PRICE_ID);
-    const yItem = items.find(li => li.price && li.price.id === YEARLY_PRICE_ID);
-
-    const parseAmount = (item) => {
-      const minor = Number(item && item.totals && item.totals.subtotal ? item.totals.subtotal : 0);
-      return Number((minor / 100).toFixed(2));
-    };
+    const data = json?.data || {};
+    const currencyCode = data.currency_code || "USD";
+    const items = Array.isArray(data.details?.line_items) ? data.details.line_items : [];
+    const mItem = items.find((li) => li.price?.id === MONTHLY_PRICE_ID);
+    const yItem = items.find((li) => li.price?.id === YEARLY_PRICE_ID);
 
     return {
       statusCode: 200,
-      headers: CORS_HEADERS,
+      headers: { ...CORS_HEADERS, "Cache-Control": "public, max-age=300" },
       body: JSON.stringify({
         ok: true,
         countryCode: country,
-        currencyCode: data.currency_code || "USD",
-        monthly: mItem && mItem.formatted_totals ? mItem.formatted_totals.subtotal : "$3.99",
-        yearly: yItem && yItem.formatted_totals ? yItem.formatted_totals.subtotal : "$28.99",
-        monthlyNum: mItem ? parseAmount(mItem) : 3.99,
-        yearlyNum: yItem ? parseAmount(yItem) : 28.99
+        currencyCode,
+        monthly: mItem?.formatted_totals?.subtotal || "$3.99",
+        yearly: yItem?.formatted_totals?.subtotal || "$28.99",
+        monthlyNum: mItem ? parseAmount(mItem, currencyCode) : 3.99,
+        yearlyNum: yItem ? parseAmount(yItem, currencyCode) : 28.99
       })
     };
   } catch (err) {
-    return { statusCode: 500, headers: CORS_HEADERS, body: JSON.stringify({ ok: false, error: err.message }) };
+    console.error("paddle-preview error:", err.message);
+    return {
+      statusCode: 500,
+      headers: { ...CORS_HEADERS, "Cache-Control": "no-store" },
+      body: JSON.stringify({ ok: false, error: "Internal pricing error" })
+    };
   }
 };
+
+exports._test = { parseAmount };
