@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://smartbillinginvoice.in/tools.html">
   <meta property="og:image" content="https://smartbillinginvoice.in/icon-512.png">
   <link rel="icon" type="image/png" href="/favicon-64.png">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased">
@@ -46,11 +46,11 @@
         </h2>
         <div class="grid grid-cols-2 gap-3 text-xs">
           <div>
-            <label class="block text-slate-400 mb-1">Purchase / Cost Price</label>
+            <label for="calc-cost" class="block text-slate-400 mb-1">Purchase / Cost Price</label>
             <input type="number" id="calc-cost" value="80" min="0" step="any" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
           </div>
           <div>
-            <label class="block text-slate-400 mb-1">Selling Price</label>
+            <label for="calc-sell" class="block text-slate-400 mb-1">Selling Price</label>
             <input type="number" id="calc-sell" value="100" min="0" step="any" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
           </div>
         </div>
@@ -68,15 +68,15 @@
         </h2>
         <div class="grid grid-cols-3 gap-3 text-xs">
           <div>
-            <label class="block text-slate-400 mb-1">Amount</label>
+            <label for="tax-amt" class="block text-slate-400 mb-1">Amount</label>
             <input type="number" id="tax-amt" value="1000" min="0" step="any" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
           </div>
           <div>
-            <label class="block text-slate-400 mb-1">Tax Rate (%)</label>
+            <label for="tax-rate" class="block text-slate-400 mb-1">Tax Rate (%)</label>
             <input type="number" id="tax-rate" value="18" min="0" step="any" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
           </div>
           <div>
-            <label class="block text-slate-400 mb-1">Mode</label>
+            <label for="tax-mode" class="block text-slate-400 mb-1">Mode</label>
             <select id="tax-mode" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2 py-2 text-amber-300 font-bold">
               <option value="inc">Tax Inclusive</option>
               <option value="exc">Tax Exclusive</option>
@@ -97,6 +97,17 @@
       <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="inline-block bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl transition">Launch 60-Day Free Trial &rarr;</a>
     </div>
   </main>
+
+  <footer class="border-t border-slate-800 py-8 px-4 text-center text-xs text-slate-400 space-y-3">
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/" class="hover:text-teal-400">Home</a>
+      <a href="/pricing.html" class="hover:text-teal-400">Pricing</a>
+      <a href="/terms.html" class="hover:text-teal-400">Terms</a>
+      <a href="/privacy.html" class="hover:text-teal-400">Privacy</a>
+      <a href="/refund.html" class="hover:text-teal-400">Refund Policy</a>
+    </div>
+    <p>&copy; 2026 Smart Billing Invoice • <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">smartpocketledger@gmail.com</a></p>
+  </footer>
 
   <script>
     function updateMargin() {
@@ -128,7 +139,8 @@
       document.getElementById('res-gross').textContent = gross.toFixed(2);
     }
     ['calc-cost', 'calc-sell'].forEach(id => document.getElementById(id).addEventListener('input', updateMargin));
-    ['tax-amt', 'tax-rate', 'tax-mode'].forEach(id => document.getElementById(id).addEventListener('input', updateTax));
+    ['tax-amt', 'tax-rate'].forEach(id => document.getElementById(id).addEventListener('input', updateTax));
+    document.getElementById('tax-mode').addEventListener('change', updateTax);
   </script>
 </body>
 </html>
