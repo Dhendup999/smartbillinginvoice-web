@@ -241,7 +241,8 @@ exports.handler = async function (event) {
 
   const referredByRaw = tx.custom_data?.referredByStoreId || tx.custom_data?.referred_by_store_id || "";
   const referredBy = String(referredByRaw).trim().toUpperCase();
-  const referralHtml = referredBy
+  const isRecurringRenewal = tx.origin === "subscription_recurring";
+  const referralHtml = referredBy && !isRecurringRenewal
     ? `<p style="padding:10px;background:#fef3c7;border-radius:6px;color:#92400e;"><strong>Referral Alert:</strong> Referred by Store ID <code>${escapeHtml(referredBy)}</code> &mdash; issue +30-day bonus SB4 key.</p>`
     : "";
 
