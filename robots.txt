@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /netlify/
 Disallow: /.netlify/
+Disallow: /SERVER_SIGNING_KIT_DO_NOT_UPLOAD/
 
 Sitemap: https://smartbillinginvoice.in/sitemap.xml

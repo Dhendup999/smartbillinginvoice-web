@@ -3,62 +3,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Smart Grocery &amp; Retail POS (v4.4) — Global Offline Point-of-Sale &amp; Billing Software</title>
-  <meta name="description" content="Global offline-first Point of Sale (POS) and billing software for grocery stores, supermarkets, kirana shops, pharmacies, and retail counters. Installable on Android, iOS, and Desktop.">
+  <title>Smart Billing &amp; Retail POS — Offline GST/VAT, Cash Memo &amp; Thermal Receipt App</title>
+  <meta name="description" content="100% offline POS &amp; billing software for grocery, kirana, restaurant, hotel, pharmacy &amp; retail shops. 60-day free trial on Android, iOS &amp; PC with 80mm thermal print, barcode scan &amp; Khata.">
+  <meta name="keywords" content="offline POS software, retail billing app, grocery POS India, kirana billing software, restaurant POS, hotel billing software, garment POS, cash memo app, 80mm thermal printer billing app, Bluetooth POS print, Khata ledger POS, GST billing PWA, smartbillinginvoice">
+  <meta name="author" content="Lakpa Nupu Bhutia">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#0f172a">
   <link rel="canonical" href="https://smartbillinginvoice.in/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://smartbillinginvoice.in/">
-  <meta property="og:title" content="Smart Grocery & Retail POS (v4.4) — Global Offline POS & Billing">
-  <meta property="og:description" content="Global offline-first Point of Sale (POS) and billing software for grocery stores, supermarkets, and retail counters. Installable on Android, iOS, and Desktop.">
+
+  <!-- Icons & Web App Manifest -->
   <link rel="icon" type="image/png" href="/favicon-64.png">
   <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="manifest" href="/manifest.json">
-  <meta name="robots" content="index, follow">
-  <meta name="keywords" content="offline POS software, retail billing app, grocery POS India, kirana billing software, thermal printer billing app, Khata ledger POS, GST billing PWA, smartbillinginvoice">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="Smart Billing &amp; Retail POS">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://smartbillinginvoice.in/">
+  <meta property="og:title" content="Smart Billing &amp; Retail POS (v4.5.1) — Offline GST, Cash Memo &amp; Thermal Print">
+  <meta property="og:description" content="60-day free trial. Works 100% offline on Android, iPhone &amp; PC for grocery, kirana, restaurant, hotel, pharmacy &amp; retail counters with 80mm thermal/Bluetooth print, barcode scanner &amp; Khata.">
   <meta property="og:image" content="https://smartbillinginvoice.in/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Smart Billing &amp; Retail POS App Logo">
+
+  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Smart Grocery &amp; Retail POS — Offline Billing, Thermal Print &amp; Khata">
+  <meta name="twitter:title" content="Smart Billing &amp; Retail POS — Offline Billing, Thermal Print &amp; Khata">
   <meta name="twitter:description" content="60-day free trial. Works 100% offline on Android, iOS &amp; PC with 80mm thermal/Bluetooth printing, barcode scanner, stock &amp; Khata tracking.">
   <meta name="twitter:image" content="https://smartbillinginvoice.in/icon-512.png">
+  <meta name="twitter:image:alt" content="Smart Billing &amp; Retail POS Logo">
+
+  <!-- Performance Preconnects -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.paddle.com" crossorigin>
+
+  <!-- Structured Data (Organization, WebSite, SoftwareApplication, FAQPage) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Smart Grocery & Retail POS",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Android, iOS, Windows, macOS, Web",
-    "url": "https://smartbillinginvoice.in/",
-    "image": "https://smartbillinginvoice.in/icon-512.png",
-    "description": "Offline-first Point of Sale (POS) and retail billing software for grocery stores, kirana shops, pharmacies, and retail counters with 80mm thermal/Bluetooth printing, barcode scanning, inventory tracking, and Khata credit ledger.",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "60-Day Free Trial",
-        "price": "0",
-        "priceCurrency": "INR"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://smartbillinginvoice.in/#organization",
+      "name": "Smart Billing & Retail POS",
+      "url": "https://smartbillinginvoice.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://smartbillinginvoice.in/icon-512.png",
+        "width": 512,
+        "height": 512
       },
-      {
-        "@type": "Offer",
-        "name": "Monthly Pro",
-        "price": "300",
-        "priceCurrency": "INR"
+      "email": "mailto:smartpocketledger@gmail.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Lakpa Nupu Bhutia"
       },
-      {
-        "@type": "Offer",
-        "name": "Annual Pro (Save 39%)",
-        "price": "2200",
-        "priceCurrency": "INR"
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Auringalay, PO-Ting, PS-Kurseong",
+        "addressLocality": "Darjeeling",
+        "addressRegion": "West Bengal",
+        "postalCode": "734224",
+        "addressCountry": "IN"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://smartbillinginvoice.in/#website",
+      "url": "https://smartbillinginvoice.in/",
+      "name": "Smart Billing & Retail POS",
+      "description": "Offline-first POS and billing software for grocery stores, kirana shops, restaurants, hotels, pharmacies, and retail counters on Android, iOS, and PC.",
+      "publisher": {
+        "@id": "https://smartbillinginvoice.in/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://smartbillinginvoice.in/#software",
+      "name": "Smart Grocery & Retail POS",
+      "alternateName": "SmartBilling Retail POS",
+      "softwareVersion": "4.5.1",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Point of Sale & Billing Software",
+      "operatingSystem": "Android, iOS, Windows, macOS, Linux, Web PWA",
+      "url": "https://smartbillinginvoice.in/",
+      "installUrl": "https://smartretailergrocery.netlify.app/",
+      "image": "https://smartbillinginvoice.in/icon-512.png",
+      "description": "Offline-first Point of Sale (POS) and retail billing software for grocery stores, kirana shops, restaurants, hotels, pharmacies, garment shops, and retail counters with 80mm Bluetooth thermal printing, 4-mode barcode scanning, GST/VAT & Cash Memo modes, inventory tracking, and Khata credit ledger.",
+      "inLanguage": [
+        "en",
+        "hi",
+        "bn",
+        "es",
+        "fr",
+        "de",
+        "ar"
+      ],
+      "featureList": [
+        "100% Offline-First PWA for Android, iOS, Windows, macOS & Linux",
+        "Multi-Industry Billing: Grocery, Kirana, Restaurant, Hotel, Pharmacy, Garments & General Retail",
+        "12 Country Tax Regimes (GST, VAT, HST, Sales Tax) + 0% Cash Memo Mode",
+        "4-Mode Barcode Scanner (USB/Bluetooth Gun, Camera, Photo, 1-Tap Catalog)",
+        "80mm Thermal & Android Bluetooth (RawBT) Printing, A4 PDF & WhatsApp Sharing",
+        "Dynamic UPI QR Payments, Local SHA-256 Receipt Hash & GSTR-1 CSV Export",
+        "Editable Customer Credit (Khata) Ledger, Staff PIN Lock (RBAC) & 10-Year Offline Vault"
+      ],
+      "publisher": {
+        "@id": "https://smartbillinginvoice.in/#organization"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "60-Day Free Trial",
+          "price": "0",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://smartretailergrocery.netlify.app/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly Pro (India)",
+          "price": "300",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://smartbillinginvoice.in/pricing.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "Annual Pro — Save 39% (India)",
+          "price": "2200",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://smartbillinginvoice.in/pricing.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly Pro (Global USD)",
+          "price": "3.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://smartbillinginvoice.in/pricing.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "Annual Pro — Save 39% (Global USD)",
+          "price": "28.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://smartbillinginvoice.in/pricing.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://smartbillinginvoice.in/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I receive and activate my SB5 license key after paying?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Copy your Store Activation ID (RTL-XXXX-XXXX) from the POS app's subscription screen and paste it before clicking Subscribe. Right after payment, your store-bound SB5 license key is emailed automatically from license@smartbillinginvoice.in. Paste the key into Manage Subscription / Enter License Key in the POS app and tap Verify & Activate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Smart Retail POS on multiple devices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, the app runs on Android, iPhone (iOS), laptops, and desktop PCs. Each SB5 license key is bound to one device's RTL-XXXX-XXXX Store ID, so a second active counter needs its own key. Use Vault > Download Signed Vault and Restore / Smart Merge to transfer or combine records between devices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work 100% offline, and how do I keep my data safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes—all invoices, stock, and Khata records are stored locally on your device in localStorage and IndexedDB so billing never stops without internet. Export a weekly backup via Vault > Download Signed Vault, and avoid clearing browser site data or running storage cleaner apps before downloading a backup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after the 60-day free trial or if I don't renew?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every store gets 60 days of unrestricted free use, followed by a 15-day renewal grace period. Even if you cancel or do not renew, you can always view, print, and export all of your historical invoices, Khata records, and backups permanently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do 80mm Bluetooth thermal printing and barcode scanning work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On Android, pair your 58mm or 80mm Bluetooth thermal printer with the free RawBT app and tap BT Print inside the POS, or print standard A4/PDF bills on any printer. For barcodes, tap the Camera Scan button or connect any USB or Bluetooth barcode scanner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do refunds and customer support work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Customer support is included at no extra cost—email smartpocketledger@gmail.com anytime. If you were charged twice or have an activation issue within 14 days, email us with your order reference so we can process your refund promptly via Paddle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I download and install the app on PC, Android, or iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open smartretailergrocery.netlify.app in Chrome or Edge on Windows, Mac, or Android and click Install App in the address bar or menu—or in Safari on iPhone/iPad, tap Share > Add to Home Screen. It installs as a standalone offline app with automatic updates."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
     body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
   </style>
@@ -68,7 +240,7 @@
   <!-- TOP ANNOUNCEMENT BAR -->
   <div class="bg-gradient-to-r from-teal-900 via-emerald-900 to-teal-900 border-b border-teal-500/30 text-xs py-2 px-4 text-center">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
-      <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider">v4.4 Global Release</span>
+      <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider">v4.5.1 Global Release</span>
       <span class="text-teal-100 font-medium">60-Day Unrestricted Free Trial • Works 100% Offline on Android, iPhone &amp; PC</span>
       <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 font-extrabold underline inline-flex items-center space-x-1 ml-1">
         <span>Launch Live POS App</span>
@@ -81,24 +253,25 @@
   <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center space-x-3 group">
-        <img src="/favicon-64.png" alt="Smart Retail POS Logo" class="w-10 h-10 rounded-xl border border-teal-500/40 shadow-md group-hover:scale-105 transition">
+        <img src="/favicon-64.png" alt="Smart Retail POS Logo" width="40" height="40" class="w-10 h-10 rounded-xl border border-teal-500/40 shadow-md group-hover:scale-105 transition">
         <div>
           <div class="flex items-center space-x-1.5">
             <span class="font-black text-base sm:text-lg text-white tracking-tight">Smart Retail POS</span>
-            <span class="text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full border border-teal-500/30">v4.4</span>
+            <span class="text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full border border-teal-500/30">v4.5.1</span>
           </div>
-          <span class="text-[11px] text-slate-400 block">Global Grocery, Supermarket &amp; Counter Billing</span>
+          <span class="text-[11px] text-slate-400 block">Global Grocery, Restaurant, Hotel &amp; Retail Billing</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center space-x-6 text-xs font-bold text-slate-300">
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center space-x-5 text-xs font-bold text-slate-300">
         <a href="#features" class="hover:text-teal-400 transition">Features</a>
-        <a href="#two-screen-tour" class="hover:text-teal-400 transition">Interactive Tour</a>
+        <a href="#solutions" class="hover:text-teal-400 transition">Solutions</a>
         <a href="#pricing" class="hover:text-teal-400 transition">Pricing</a>
+        <a href="/tools.html" class="hover:text-teal-400 transition">Free Tools</a>
         <a href="#platforms" class="hover:text-teal-400 transition">Android / iOS / PC</a>
+        <a href="#faq" class="hover:text-teal-400 transition">FAQ</a>
         <a href="/terms.html" class="hover:text-teal-400 transition">Terms</a>
         <a href="/privacy.html" class="hover:text-teal-400 transition">Privacy</a>
-        <a href="/refund.html" class="hover:text-teal-400 transition">Refund Policy</a>
       </nav>
 
       <div class="flex items-center space-x-2.5">
@@ -121,7 +294,7 @@
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             <span class="font-bold text-teal-300">100% Offline-First Retail PWA</span>
             <span class="text-slate-600">•</span>
-            <span class="text-slate-300">12 Tax Regimes (GST / VAT / Sales Tax)</span>
+            <span class="text-slate-300">12 Tax Regimes (GST / VAT / Sales Tax) + Cash Memo</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-[1.12]">
@@ -129,7 +302,7 @@
           </h1>
 
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-            Built for grocery stores, supermarkets, kirana shops, pharmacies, and retail counters. Scan barcodes in 4 modes, print 80mm thermal or A4 tax receipts, track customer credit (<em>Khata</em>), lock staff permissions with PINs, and safeguard 5 to 10 years of offline billing records.
+            Built for grocery stores, supermarkets, kirana shops, restaurants, hotels, pharmacies, garment stores, and retail counters. Scan barcodes in 4 modes, print 80mm thermal/Bluetooth or A4 tax receipts, switch to 0% Cash Memo mode anytime, track customer credit (<em>Khata</em>), lock staff permissions with PINs, and safeguard 5 to 10 years of offline billing records.
           </p>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
@@ -228,7 +401,7 @@
                   <i class="fa-solid fa-cash-register text-teal-400"></i>
                 </div>
                 <h4 class="font-bold text-sm text-white">Counter Checkout &amp; POS Bill Generator</h4>
-                <p class="text-[11px] text-slate-400">Editable customer name/phone/address, 4-mode barcode scan, dynamic UPI QR, 80mm thermal &amp; A4 receipt print.</p>
+                <p class="text-[11px] text-slate-400">Editable customer name/phone/address, 4-mode barcode scan, dynamic UPI QR, 80mm thermal/Bluetooth &amp; A4 receipt print.</p>
                 <a href="https://smartretailergrocery.netlify.app#pos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-xs font-bold text-teal-300 hover:underline">
                   <span>Open Counter Checkout</span>
                   <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -241,7 +414,7 @@
                   <i class="fa-solid fa-boxes-stacked text-emerald-400"></i>
                 </div>
                 <h4 class="font-bold text-sm text-white">Inventory Catalog &amp; Global Tax Slabs</h4>
-                <p class="text-[11px] text-slate-400">Add or edit products, auto-generate EAN-13 barcodes, set units (Kg, Pkt, Litre, Pcs, Box), and configure tax slabs.</p>
+                <p class="text-[11px] text-slate-400">Add or edit products, auto-generate EAN-13 barcodes, set units (Kg, Pkt, Litre, Pcs, Box, Night, Plate, Strip), and configure tax slabs.</p>
                 <a href="https://smartretailergrocery.netlify.app#catalog" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-xs font-bold text-emerald-300 hover:underline">
                   <span>Open Inventory &amp; Tax</span>
                   <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -280,16 +453,16 @@
           <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl border border-amber-500/30">
             <i class="fa-solid fa-print"></i>
           </div>
-          <h3 class="font-bold text-base text-white">80mm Thermal &amp; A4 Tax Receipts</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Switch in 1 click between 80mm thermal roll receipts and standard A4 tax invoices, complete with dynamic UPI/bank payment QR codes and WhatsApp sharing.</p>
+          <h3 class="font-bold text-base text-white">80mm Thermal, Bluetooth &amp; A4 Receipts</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Switch in 1 click between 80mm thermal roll receipts, Android Bluetooth ESC/POS printing (RawBT), and standard A4 tax invoices, complete with dynamic UPI QR codes and WhatsApp sharing.</p>
         </div>
 
         <div class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-3xl p-6 space-y-3 transition">
           <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl border border-emerald-500/30">
             <i class="fa-solid fa-earth-asia"></i>
           </div>
-          <h3 class="font-bold text-base text-white">12 Countries &amp; 7 Languages</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Pre-configured tax rules for India (GST CGST/SGST), USA, UK, EU, UAE, Canada, Australia, Singapore, Japan, South Africa, Bangladesh, and Nepal.</p>
+          <h3 class="font-bold text-base text-white">12 Countries, 7 Languages &amp; Industry Presets</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Pre-configured tax rules for India (GST CGST/SGST), USA, UK, EU, UAE, Canada, Australia, Singapore, Japan, South Africa, Bangladesh, and Nepal—plus presets for Grocery, Hotels, Restaurants, Pharmacies &amp; Garments.</p>
         </div>
 
         <div class="bg-slate-900 border border-slate-800 hover:border-sky-500/50 rounded-3xl p-6 space-y-3 transition">
@@ -313,7 +486,7 @@
             <i class="fa-solid fa-vault"></i>
           </div>
           <h3 class="font-bold text-base text-white">5-to-10 Year Offline Data Vault</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Hybrid LocalStorage + IndexedDB engine handles 50,000+ bills with 100-row instant pagination, signed JSON backups, multi-counter smart merge, and Excel CSV export.</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Hybrid LocalStorage + IndexedDB engine handles 50,000+ bills with 100-row instant pagination, signed JSON backups, multi-counter smart merge, and GSTR-1 / Excel CSV export.</p>
         </div>
       </div>
     </section>
@@ -335,9 +508,9 @@
             <h3 class="text-lg font-black text-white">Open Counter POS + 3 Quick Utility Icons</h3>
             <ul class="space-y-2 text-xs text-slate-300">
               <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i><span><strong>Open Counter POS &amp; Bill Generator:</strong> Large primary launcher that opens the active billing counter in one tap.</span></li>
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i><span><strong>Store Icon:</strong> Configure Store Name, Tax ID/GSTIN, Bank/IFSC, Verified Merchant UPI ID, and Receipt Footer Terms.</span></li>
+              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i><span><strong>Store Icon:</strong> Configure Business Type (Grocery, Hotel, Restaurant, Pharmacy, Garments), Custom Invoice Title, Tax ID/GSTIN, Bank/IFSC, Verified Merchant UPI ID, and Receipt Footer Terms.</span></li>
               <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i><span><strong>Customer Icon:</strong> Add, edit, or delete regular customer accounts, phone numbers, credit limits, and current due balances.</span></li>
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i><span><strong>Vault Icon:</strong> Download signed JSON backups, smart-merge multi-counter files, export CSV ledgers, and convert 12 currencies.</span></li>
+              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i><span><strong>Vault Icon:</strong> Download signed JSON backups, smart-merge multi-counter files, export GSTR-1 / CSV ledgers, and convert 12 currencies.</span></li>
             </ul>
           </div>
 
@@ -348,8 +521,8 @@
             </div>
             <h3 class="text-lg font-black text-white">1. Counter Checkout &amp; 2. Inventory and Tax</h3>
             <ul class="space-y-2 text-xs text-slate-300">
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>1. Counter Checkout:</strong> Select or inline-edit customer details, scan barcodes, apply discounts, pick Cash/UPI/Card/Credit, and click <strong>Generate &amp; Print</strong>.</span></li>
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>2. Inventory &amp; Tax:</strong> Add or edit products in-place, auto-generate EAN-13 barcodes, set units (Kg, Pkt, Litre, Pcs, Box), and manage tax slabs.</span></li>
+              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>1. Counter Checkout:</strong> Select or inline-edit customer details, scan barcodes, apply discounts, pick Cash/UPI/Card/Split/Credit, and click <strong>Generate &amp; Print</strong>.</span></li>
+              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>2. Inventory &amp; Tax:</strong> Add or edit products in-place, auto-generate EAN-13 barcodes, set units (Kg, Pkt, Litre, Pcs, Box, Night, Plate, Strip), and manage tax slabs.</span></li>
               <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>3. Bills History Register:</strong> Search, reprint, revise, duplicate, or void past invoices with 100-row instant pagination.</span></li>
               <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>Zero-Nag Free Trial Printing:</strong> Full receipt printing and WhatsApp sharing work without interruption throughout your 60-day free trial.</span></li>
             </ul>
@@ -413,7 +586,7 @@
             </div>
             <ul class="space-y-2.5 text-xs text-slate-300 border-t border-slate-800 pt-4">
               <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Unlimited Retail POS Bills &amp; Receipts</li>
-              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Full 80mm Thermal &amp; A4 Tax Printing</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Full 80mm Thermal, Bluetooth &amp; A4 Tax Printing</li>
               <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>4-Mode Barcode Scanner &amp; Catalog</li>
               <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Editable Customer Directory &amp; Khata</li>
               <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>10-Year Offline Vault &amp; CSV Export</li>
@@ -437,7 +610,7 @@
             </div>
             <ul class="space-y-2.5 text-xs text-slate-300 border-t border-slate-800 pt-4">
               <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Everything in Free Trial Unlocked</li>
-              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Store-Bound <code>SB4-MONTHLY</code> License Key</li>
+              <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Store-Bound <code>SB5-MONTHLY</code> License Key</li>
               <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Local Cryptographic Receipt Hash &amp; QR</li>
               <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>Role-Based Staff PIN Lock (RBAC)</li>
               <li><i class="fa-solid fa-check text-teal-400 mr-2"></i>15-Day Renewal Grace Period</li>
@@ -464,7 +637,7 @@
             </div>
             <ul class="space-y-2.5 text-xs text-slate-200 border-t border-slate-800 pt-4">
               <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Everything in Monthly Pro Included</li>
-              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Store-Bound <code>SB4-YEARLY</code> License Key</li>
+              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Store-Bound <code>SB5-YEARLY</code> License Key</li>
               <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>AES-GCM 256-Bit Encrypted Vault Sync</li>
               <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Multi-Counter Smart Merge Restoration</li>
               <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Priority Global Tax Slab Updates</li>
@@ -477,14 +650,14 @@
 
       </div>
 
-      <!-- DIGITAL FULFILLMENT & LICENSE KEY DISCLOSURE (FOR LEMON SQUEEZY COMPLIANCE) -->
+      <!-- DIGITAL FULFILLMENT & LICENSE KEY DISCLOSURE (PADDLE MERCHANT OF RECORD COMPLIANCE) -->
       <div class="bg-slate-900 border border-teal-500/30 rounded-3xl p-6 text-xs space-y-2">
         <div class="flex items-center space-x-2 text-teal-300 font-bold text-sm">
           <i class="fa-solid fa-key"></i>
           <h3>How Digital Software Fulfillment &amp; Store-Bound License Activation Work</h3>
         </div>
         <p class="text-slate-300 leading-relaxed">
-          Smart Grocery &amp; Retail POS is a 100% digital software application hosted at <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-teal-300 underline font-semibold">https://smartretailergrocery.netlify.app</a>. Every store installation automatically generates a unique <strong>Store Activation ID</strong> (e.g., <code>RTL-8F4A-92C1</code>). Upon completing a Monthly or Annual subscription purchase, you receive a cryptographically signed license token (<code>SB4-YEARLY-YYYYMMDD-NONCE-SIGNATURE</code>) via email/WhatsApp. Simply paste your key into <strong>Step 3</strong> of the in-app Subscription modal and tap <strong>Verify &amp; Activate</strong> for instant unlocking.
+          Smart Grocery &amp; Retail POS is a 100% digital software application hosted at <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-teal-300 underline font-semibold">https://smartretailergrocery.netlify.app</a>. Every store installation automatically generates a unique <strong>Store Activation ID</strong> (e.g., <code>RTL-8F4A-92C1</code>). Upon completing a Monthly or Annual subscription purchase via Paddle, you receive an asymmetrically signed ECDSA P-256 license key (<code>SB5-YEARLY-YYYYMMDD-NONCE-SIGNATURE</code>) via email. Simply paste your key into <strong>Step 3</strong> of the in-app Subscription modal and tap <strong>Verify &amp; Activate</strong> for instant offline unlocking.
         </p>
       </div>
     </section>
@@ -551,7 +724,7 @@
             <h3>1. Terms of Service &amp; Software License Agreement</h3>
           </div>
           <p class="text-slate-300 leading-relaxed">
-            <strong>Smart Grocery &amp; Retail POS (v4.4.0)</strong> is proprietary commercial software authored and owned by <strong>Lakpa Nupu Bhutia</strong>. Upon subscribing after the 60-day free trial, the merchant is granted a non-exclusive, revocable license to use the software for retail counter billing on their designated Store Activation ID (<code>RTL-XXXX-XXXX</code>).
+            <strong>Smart Grocery &amp; Retail POS (v4.5.1)</strong> is proprietary commercial software authored and owned by <strong>Lakpa Nupu Bhutia</strong>. Upon subscribing after the 60-day free trial, the merchant is granted a non-exclusive, revocable license to use the software for retail counter billing on their designated Store Activation ID (<code>RTL-XXXX-XXXX</code>).
           </p>
           <p class="text-slate-400 leading-relaxed">
             <strong>Non-Punitive Zero-Hostage Data Guarantee:</strong> Even if a trial or paid subscription expires, merchants are never locked out of viewing, printing, or exporting their historical invoices and customer credit ledgers.
@@ -604,189 +777,194 @@
       </div>
     </section>
 
+    <!-- 7. INDUSTRY SOLUTIONS, COST COMPARISON & REFERRAL SECTION -->
+    <section id="solutions" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-950">
+      <div class="max-w-6xl mx-auto space-y-12">
+        <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-teal-950/40 border border-teal-500/30 rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-2">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-bold">Save 80%+ vs. Legacy Desktop POS</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white">Just ₹6/Day in India (or $0.08/Day Globally) — Zero Lock-In</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Traditional desktop billing software charges ₹12,000–₹18,000/year plus AMC fees. Smart Billing POS gives you unlimited offline bills, thermal printing, Khata, and GSTR-1 CSV for <strong>₹2,200/year</strong> (<code>$28.99/yr</code> globally)—after a full 60-day free trial.</p>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 text-center space-y-2">
+            <div class="text-xs text-slate-400">Free Shopkeeper Tools</div>
+            <div class="text-sm font-bold text-white">Profit Margin &amp; GST/VAT Calculators</div>
+            <a href="/tools.html" class="inline-block w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">Open Free Calculators &rarr;</a>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="text-center">
+            <h2 class="text-2xl sm:text-3xl font-black text-white">Built for Every Counter &amp; Shop Type</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Explore tailored offline billing workflows for your business:</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <a href="/kirana-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+              <div class="text-teal-400 font-bold"><i class="fa-solid fa-basket-shopping mr-1.5"></i>Kirana &amp; Grocery</div>
+              <p class="text-slate-400 text-[11px]">Barcode scan, Khata &amp; 80mm thermal receipts.</p>
+            </a>
+            <a href="/restaurant-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+              <div class="text-teal-400 font-bold"><i class="fa-solid fa-utensils mr-1.5"></i>Restaurants &amp; Cafes</div>
+              <p class="text-slate-400 text-[11px]">Fast counter bills, split cash/UPI &amp; profit.</p>
+            </a>
+            <a href="/hotel-billing.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+              <div class="text-teal-400 font-bold"><i class="fa-solid fa-bed mr-1.5"></i>Hotels &amp; Lodges</div>
+              <p class="text-slate-400 text-[11px]">Clean A4 guest invoices &amp; room/food billing.</p>
+            </a>
+            <a href="/garment-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+              <div class="text-teal-400 font-bold"><i class="fa-solid fa-shirt mr-1.5"></i>Garment &amp; Retail</div>
+              <p class="text-slate-400 text-[11px]">Discounts, SKU stock alerts &amp; A4/thermal slips.</p>
+            </a>
+            <a href="/cash-memo-app.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+              <div class="text-amber-300 font-bold"><i class="fa-solid fa-receipt mr-1.5"></i>No-Tax Cash Memo</div>
+              <p class="text-slate-400 text-[11px]">0% tax mode for unregistered small shops.</p>
+            </a>
+          </div>
+        </div>
+
+        <div id="referral" class="bg-slate-900/90 border border-amber-500/30 rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold">Shopkeeper Referral Reward</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white">Refer a Shop &amp; Get 1 Month Free</h2>
+              <p class="text-xs sm:text-sm text-slate-300">Share your Store ID (<code>RTL-XXXX-XXXX</code>). When a fellow shopkeeper subscribes to any paid plan, you receive a <strong>+30-day bonus SB5 license key</strong>.</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+              <input type="text" id="ref-link-store-id" placeholder="Your RTL-XXXX-XXXX" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-mono text-amber-300 uppercase focus:outline-none">
+              <button type="button" id="btn-copy-ref-link" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">Copy Referral Link</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+              <strong class="text-teal-300 block mb-1">1. Share Your Link</strong>
+              <p class="text-slate-400">Send your custom <code>smartbillinginvoice.in/?ref=RTL-...</code> link on WhatsApp.</p>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+              <strong class="text-teal-300 block mb-1">2. Friend Subscribes</strong>
+              <p class="text-slate-400">They try 60 days free and enter your Store ID in the <em>Referred By</em> box at checkout.</p>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+              <strong class="text-amber-300 block mb-1">3. Get 30 Bonus Days</strong>
+              <p class="text-slate-400">Once payment confirms, we email your +30-day bonus <code>SB5</code> key (or email <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">support</a>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CUSTOMER SUPPORT FAQ SECTION -->
+    <section id="faq" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-950/60">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="inline-flex items-center space-x-1.5 bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-bold px-3 py-1 rounded-full mb-3">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Customer Support FAQ</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">Frequently Asked Questions</h2>
+          <p class="text-sm text-slate-400 mt-2">Everything you need to know about activation, offline backups, printing, and support.</p>
+        </div>
+
+        <div class="space-y-3">
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>1. How do I receive and activate my SB5 license key after paying?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Copy your <strong>Store Activation ID</strong> (<code>RTL-XXXX-XXXX</code>) from the POS app&rsquo;s subscription screen and paste it before clicking Subscribe. Right after payment, your store-bound <code>SB5</code> key is emailed automatically from <code>license@smartbillinginvoice.in</code> (check Spam if needed, or email <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">smartpocketledger@gmail.com</a>). Paste the key into <strong>Manage Subscription / Enter License Key</strong> in the POS app and tap <strong>Verify &amp; Activate</strong>.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>2. Can I use Smart Retail POS on multiple devices?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Yes, the app runs on Android, iPhone (iOS), laptops, and desktop PCs. Each <code>SB5</code> license key is bound to one device&rsquo;s <code>RTL-XXXX-XXXX</code> Store ID, so a second active counter needs its own key. Because data stays offline on each device, use <strong>Vault &raquo; Download Signed Vault</strong> and <strong>Restore / Smart Merge</strong> to transfer or combine records between devices.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>3. Does it work 100% offline, and how do I keep my data safe?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Yes—all invoices, stock, and <em>Khata</em> records are stored locally on your own device (<code>localStorage</code> + <code>IndexedDB</code>) so billing never stops without internet. Always export a weekly backup via <strong>Vault &raquo; Download Signed Vault</strong> (saved to a safe folder, USB drive, or Google Drive). <strong>Important:</strong> Never use Incognito/Guest mode, clear browser site data, or run PC/phone cleaner apps (such as CCleaner or storage-wipe tools) before downloading a Vault backup first, as those tools can erase local browser storage.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>4. What happens after the 60-day free trial or if I don&rsquo;t renew?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Every store gets 60 days of unrestricted free use, followed by a 15-day renewal grace period. Even if you cancel or do not renew, you can always view, print, and export all of your historical invoices, <em>Khata</em> records, and backups permanently.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>5. How do 80mm Bluetooth thermal printing and barcode scanning work?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              On Android, pair your 58mm/80mm Bluetooth thermal printer with the free <strong>RawBT</strong> app and tap <strong>BT Print</strong> inside the POS (or print standard A4/PDF bills on any printer). For barcodes, tap the <strong>Camera Scan</strong> button on Android Chrome or use any USB/Bluetooth barcode scanner.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>6. How do refunds and customer support work?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Customer support is included at no extra cost—email <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">smartpocketledger@gmail.com</a> anytime. If you were charged twice or have an activation issue within 14 days, email us with your order reference so we can process your refund promptly via Paddle.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>7. How do I download and install the app on PC, Android, or iPhone?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              No heavy <code>.exe</code> or third-party download is required. Open <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-teal-400 underline">smartretailergrocery.netlify.app</a> in <strong>Chrome or Edge</strong> (Windows, Mac, or Android) and click <strong>Install App</strong> in the address bar/menu—or in <strong>Safari</strong> on iPhone/iPad, tap <strong>Share &raquo; Add to Home Screen</strong>. It installs as a standalone offline app with automatic updates.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- FOOTER -->
-  
-  <!-- INDUSTRY SOLUTIONS, COST COMPARISON & REFERRAL SECTION -->
-  <section id="solutions" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-950">
-    <div class="max-w-6xl mx-auto space-y-12">
-      <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-teal-950/40 border border-teal-500/30 rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-        <div class="md:col-span-2 space-y-2">
-          <span class="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-bold">Save 80%+ vs. Legacy Desktop POS</span>
-          <h2 class="text-xl sm:text-2xl font-black text-white">Just ₹6/Day in India (or $0.08/Day Globally) — Zero Lock-In</h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Traditional desktop billing software charges ₹12,000–₹18,000/year plus AMC fees. Smart Billing POS gives you unlimited offline bills, thermal printing, Khata, and GSTR-1 CSV for <strong>₹2,200/year</strong> (<code>$28.99/yr</code> globally)—after a full 60-day free trial.</p>
-        </div>
-        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 text-center space-y-2">
-          <div class="text-xs text-slate-400">Free Shopkeeper Tools</div>
-          <div class="text-sm font-bold text-white">Profit Margin &amp; GST/VAT Calculators</div>
-          <a href="/tools.html" class="inline-block w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">Open Free Calculators &rarr;</a>
-        </div>
-      </div>
-
-      <div class="space-y-4">
-        <div class="text-center">
-          <h2 class="text-2xl sm:text-3xl font-black text-white">Built for Every Counter &amp; Shop Type</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Explore tailored offline billing workflows for your business:</p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-          <a href="/kirana-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
-            <div class="text-teal-400 font-bold"><i class="fa-solid fa-basket-shopping mr-1.5"></i>Kirana &amp; Grocery</div>
-            <p class="text-slate-400 text-[11px]">Barcode scan, Khata &amp; 80mm thermal receipts.</p>
-          </a>
-          <a href="/restaurant-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
-            <div class="text-teal-400 font-bold"><i class="fa-solid fa-utensils mr-1.5"></i>Restaurants &amp; Cafes</div>
-            <p class="text-slate-400 text-[11px]">Fast counter bills, split cash/UPI &amp; profit.</p>
-          </a>
-          <a href="/hotel-billing.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
-            <div class="text-teal-400 font-bold"><i class="fa-solid fa-bed mr-1.5"></i>Hotels &amp; Lodges</div>
-            <p class="text-slate-400 text-[11px]">Clean A4 guest invoices &amp; room/food billing.</p>
-          </a>
-          <a href="/garment-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
-            <div class="text-teal-400 font-bold"><i class="fa-solid fa-shirt mr-1.5"></i>Garment &amp; Retail</div>
-            <p class="text-slate-400 text-[11px]">Discounts, SKU stock alerts &amp; A4/thermal slips.</p>
-          </a>
-          <a href="/cash-memo-app.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
-            <div class="text-amber-300 font-bold"><i class="fa-solid fa-receipt mr-1.5"></i>No-Tax Cash Memo</div>
-            <p class="text-slate-400 text-[11px]">0% tax mode for unregistered small shops.</p>
-          </a>
-        </div>
-      </div>
-
-      <div id="referral" class="bg-slate-900/90 border border-amber-500/30 rounded-3xl p-6 sm:p-8 space-y-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold">Shopkeeper Referral Reward</span>
-            <h2 class="text-xl sm:text-2xl font-black text-white">Refer a Shop &amp; Get 1 Month Free</h2>
-            <p class="text-xs sm:text-sm text-slate-300">Share your Store ID (<code>RTL-XXXX-XXXX</code>). When a fellow shopkeeper subscribes to any paid plan, you receive a <strong>+30-day bonus SB4 license key</strong>.</p>
-          </div>
-          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-            <input type="text" id="ref-link-store-id" placeholder="Your RTL-XXXX-XXXX" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-mono text-amber-300 uppercase focus:outline-none">
-            <button type="button" id="btn-copy-ref-link" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">Copy Referral Link</button>
+  <!-- FOOTER WITH COMPLETE INTERNAL SEO LINKS -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-10 px-4 sm:px-6 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto space-y-6">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="flex items-center space-x-3">
+          <img src="/favicon-64.png" alt="Smart Billing &amp; Retail POS Logo" width="32" height="32" class="w-8 h-8 rounded-lg border border-slate-700">
+          <div>
+            <p class="font-bold text-white">Smart Grocery &amp; Retail POS (v4.5.1 Global Edition)</p>
+            <p class="text-[11px] text-slate-500">&copy; 2026 Lakpa Nupu Bhutia (Kurseong, Darjeeling, WB, India-734224 • smartpocketledger@gmail.com). All rights reserved.</p>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
-            <strong class="text-teal-300 block mb-1">1. Share Your Link</strong>
-            <p class="text-slate-400">Send your custom <code>smartbillinginvoice.in/?ref=RTL-...</code> link on WhatsApp.</p>
-          </div>
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
-            <strong class="text-teal-300 block mb-1">2. Friend Subscribes</strong>
-            <p class="text-slate-400">They try 60 days free and enter your Store ID in the <em>Referred By</em> box at checkout.</p>
-          </div>
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
-            <strong class="text-amber-300 block mb-1">3. Get 30 Bonus Days</strong>
-            <p class="text-slate-400">Once payment confirms, we email your +30-day bonus <code>SB4</code> key (or email <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">support</a>).</p>
-          </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-semibold">
+          <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:underline">Launch POS App</a>
+          <a href="/pricing.html" class="hover:text-white">Pricing</a>
+          <a href="/tools.html" class="hover:text-white">Free Calculators</a>
+          <a href="/kirana-pos.html" class="hover:text-white">Kirana POS</a>
+          <a href="/restaurant-pos.html" class="hover:text-white">Restaurant POS</a>
+          <a href="/hotel-billing.html" class="hover:text-white">Hotel Billing</a>
+          <a href="/garment-pos.html" class="hover:text-white">Garment POS</a>
+          <a href="/cash-memo-app.html" class="hover:text-white">Cash Memo App</a>
+          <a href="/terms.html" class="hover:text-white">Terms</a>
+          <a href="/privacy.html" class="hover:text-white">Privacy</a>
+          <a href="/refund.html" class="hover:text-white">Refund Policy</a>
+          <a href="mailto:smartpocketledger@gmail.com" class="hover:text-white">Contact Support</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CUSTOMER SUPPORT FAQ SECTION -->
-  <section id="faq" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-950/60">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-10">
-        <span class="inline-flex items-center space-x-1.5 bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-bold px-3 py-1 rounded-full mb-3">
-          <i class="fa-solid fa-circle-question"></i>
-          <span>Customer Support FAQ</span>
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-black text-white">Frequently Asked Questions</h2>
-        <p class="text-sm text-slate-400 mt-2">Everything you need to know about activation, offline backups, printing, and support.</p>
-      </div>
-
-      <div class="space-y-3">
-        <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
-          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
-            <span>1. How do I receive and activate my SB4 license key after paying?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-            Copy your <strong>Store Activation ID</strong> (<code>RTL-XXXX-XXXX</code>) from the POS app&rsquo;s subscription screen and paste it before clicking Subscribe. Right after payment, your store-bound <code>SB4</code> key is emailed automatically from <code>license@smartbillinginvoice.in</code> (check Spam if needed, or email <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">smartpocketledger@gmail.com</a>). Paste the key into <strong>Manage Subscription / Enter License Key</strong> in the POS app.
-          </p>
-        </details>
-
-        <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
-          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
-            <span>2. Can I use this POS on multiple devices?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-            Yes, the app runs on Android, iPhone (iOS), laptops, and desktop PCs. Each <code>SB4</code> license key is bound to one device&rsquo;s <code>RTL-XXXX-XXXX</code> Store ID, so a second active counter needs its own key. Because data stays offline on each device, use <strong>Vault &raquo; Download Signed Vault</strong> and <strong>Restore / Smart Merge</strong> to transfer or combine records between devices.
-          </p>
-        </details>
-
-        <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
-          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
-            <span>3. Does it work 100% offline, and how do I keep my data safe?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-            Yes—all invoices, stock, and <em>Khata</em> records are stored locally on your own device (<code>localStorage</code> + <code>IndexedDB</code>) so billing never stops without internet. Always export a weekly backup via <strong>Vault &raquo; Download Signed Vault</strong> (saved to a safe folder, USB drive, or Google Drive). <strong>Important:</strong> Never use Incognito/Guest mode, clear browser site data, or run PC/phone cleaner apps (such as CCleaner or storage-wipe tools) before downloading a Vault backup first, as those tools can erase local browser storage.
-          </p>
-        </details>
-
-        <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
-          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
-            <span>4. What happens after the 60-day free trial or if I don&rsquo;t renew?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-            Every store gets 60 days of unrestricted free use, followed by a 15-day renewal grace period. Even if you cancel or do not renew, you can always view, print, and export all of your historical invoices, <em>Khata</em> records, and backups permanently.
-          </p>
-        </details>
-
-        <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
-          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
-            <span>5. How do 80mm Bluetooth thermal printing and barcode scanning work?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-            On Android, pair your 58mm/80mm Bluetooth thermal printer with the free <strong>RawBT</strong> app and tap <strong>BT Print</strong> inside the POS (or print standard A4/PDF bills on any printer). For barcodes, tap the <strong>Camera Scan</strong> button on Android Chrome or use any USB/Bluetooth barcode scanner.
-          </p>
-        </details>
-
-        <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
-          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
-            <span>6. How do refunds and customer support work?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-            Customer support is included at no extra cost—email <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">smartpocketledger@gmail.com</a> anytime. If you were charged twice or have an activation issue within 14 days, email us with your order reference so we can process your refund promptly via Paddle.
-          </p>
-        </details>
-
-        <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
-          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
-            <span>7. How do I download and install the app on PC, Android, or iPhone?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-            No heavy <code>.exe</code> or third-party download is required. Open <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-teal-400 underline">smartretailergrocery.netlify.app</a> in <strong>Chrome or Edge</strong> (Windows, Mac, or Android) and click <strong>Install App</strong> in the address bar/menu—or in <strong>Safari</strong> on iPhone/iPad, tap <strong>Share &raquo; Add to Home Screen</strong>. It installs as a standalone offline app with automatic updates.
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <footer class="border-t border-slate-800 bg-slate-950 py-8 px-4 sm:px-6 text-xs text-slate-400">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center space-x-3">
-        <img src="/favicon-64.png" alt="Logo" class="w-8 h-8 rounded-lg border border-slate-700">
-        <div>
-          <p class="font-bold text-white">Smart Grocery &amp; Retail POS (v4.4.0 Global Edition)</p>
-          <p class="text-[11px] text-slate-500">&copy; 2026 Lakpa Nupu Bhutia (Kurseong, Darjeeling, WB, India-734224 • smartpocketledger@gmail.com). All rights reserved.</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-4 font-semibold">
-        <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:underline">Launch POS App</a>
-        <a href="#features" class="hover:text-white">Features</a>
-        <a href="#pricing" class="hover:text-white">Pricing</a>
-        <a href="/pricing.html" class="hover:text-white">Pricing Page</a>
-        <a href="/terms.html" class="hover:text-white">Terms</a>
-        <a href="/privacy.html" class="hover:text-white">Privacy</a>
-        <a href="/refund.html" class="hover:text-white">Refund Policy</a>
-        <a href="mailto:smartpocketledger@gmail.com" class="hover:text-white">Contact Support</a>
       </div>
     </div>
   </footer>
