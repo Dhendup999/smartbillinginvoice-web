@@ -12,6 +12,10 @@ const PADDLE_CONFIG = {
   yearlyPriceId: ""
 };
 
+const STORE_ID_REGEX = /^RTL-[0-9A-F]{4}-[0-9A-F]{4}$/;
+const SESSION_STORE_ID_KEY = "sb_checkout_store_id";
+const SESSION_REF_ID_KEY = "sb_checkout_ref_id";
+
 let paddleReady = false;
 
 async function loadPaddleConfig() {
@@ -47,7 +51,7 @@ function initPaddleBilling() {
         if (event && event.name === "checkout.completed") {
           showStatusModal(
             "Payment Completed via Paddle!",
-            "Thank you for subscribing to Smart Grocery & Retail POS. Your store-bound SB4 license key will be delivered to your checkout email shortly."
+            "Thank you for subscribing to Smart Grocery & Retail POS. Your store-bound SB5 license key will be delivered to your checkout email shortly."
           );
         }
       }
@@ -58,15 +62,36 @@ function initPaddleBilling() {
   }
 }
 
-function showStatusModal(titleText, msgText) {
+function showStatusModal(titleText, msgText, actionBtnConfig = null) {
   const modal = document.getElementById("modal-paddle-status");
   const title = document.getElementById("paddle-status-title");
   const msg = document.getElementById("paddle-status-msg");
-  if (modal && title && msg) {
-    title.textContent = titleText;
-    msg.textContent = msgText;
-    modal.classList.remove("hidden");
+  if (!modal || !title || !msg) return;
+
+  title.textContent = titleText;
+  msg.textContent = msgText;
+
+  // Remove any previously injected temporary action button
+  const prevBtn = document.getElementById("btn-paddle-status-continue");
+  if (prevBtn) prevBtn.remove();
+
+  if (actionBtnConfig && typeof actionBtnConfig.onClick === "function") {
+    const footer = modal.querySelector(".flex.justify-end");
+    if (footer) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "btn-paddle-status-continue";
+      btn.className = "bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2 rounded-xl cursor-pointer transition";
+      btn.textContent = actionBtnConfig.label || "Continue";
+      btn.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        actionBtnConfig.onClick();
+      });
+      footer.prepend(btn);
+    }
   }
+
+  modal.classList.remove("hidden");
 }
 
 async function refreshLivePaddlePrices(selectedCountry) {
@@ -108,20 +133,8 @@ async function refreshLivePaddlePrices(selectedCountry) {
   }
 }
 
-function openPaddlePlanCheckout(planType) {
+function launchPaddleCheckout(planType, storeId, referredBy, selectedCountry) {
   const priceId = planType === "monthly" ? PADDLE_CONFIG.monthlyPriceId : PADDLE_CONFIG.yearlyPriceId;
-  const storeId = (document.getElementById("paddle-store-id-input")?.value || "").trim().toUpperCase();
-  const referredBy = (document.getElementById("paddle-referred-by-input")?.value || "").trim().toUpperCase();
-  const selectedCountry = document.getElementById("pricing-currency-select")?.value || "AUTO";
-
-  const storeIdRegex = /^RTL-[0-9A-F]{4}-[0-9A-F]{4}$/;
-  if (storeId && !storeIdRegex.test(storeId)) {
-    showStatusModal(
-      "Check Your Store Activation ID",
-      `The Store ID "${storeId}" does not match the format RTL-XXXX-XXXX. Please copy it from your POS app (or leave it blank to receive it manually).`
-    );
-    return;
-  }
 
   if (paddleReady && typeof Paddle !== "undefined" && priceId) {
     const payload = { items: [{ priceId, quantity: 1 }] };
@@ -144,7 +157,104 @@ function openPaddlePlanCheckout(planType) {
   }
 }
 
+function openPaddlePlanCheckout(planType, skipEmptyStoreGuard = false) {
+  const storeInput = document.getElementById("paddle-store-id-input");
+  const storeId = (storeInput?.value || "").trim().toUpperCase();
+  const referredBy = (document.getElementById("paddle-referred-by-input")?.value || "").trim().toUpperCase();
+  const selectedCountry = document.getElementById("pricing-currency-select")?.value || "AUTO";
+
+  if (storeId && !STORE_ID_REGEX.test(storeId)) {
+    showStatusModal(
+      "Check Your Store Activation ID",
+      `The Store ID "${storeId}" does not match the format RTL-XXXX-XXXX. Please copy it from your POS app (or leave it blank to receive your key manually).`
+    );
+    return;
+  }
+
+  // Empty Store ID Guard: nudge buyers to paste their Store ID for instant automated SB5 delivery,
+  // while still offering a 1-click "Continue Anyway" button so no sale is ever blocked.
+  if (!storeId && !skipEmptyStoreGuard) {
+    showStatusModal(
+      "Add Your Store ID for Instant SB5 Key Delivery",
+      "For automatic instant email delivery of your SB5 license key, open the POS app, copy your Store ID (RTL-XXXX-XXXX) from the Subscription screen, and paste it in the 'Your Store ID' box first. Or continue now and we will email your key after verifying your Store ID.",
+      {
+        label: "Continue to Checkout Anyway →",
+        onClick: () => launchPaddleCheckout(planType, "", referredBy, selectedCountry)
+      }
+    );
+    if (storeInput) storeInput.focus();
+    return;
+  }
+
+  if (storeId) {
+    try { sessionStorage.setItem(SESSION_STORE_ID_KEY, storeId); } catch (_) {}
+  }
+  launchPaddleCheckout(planType, storeId, referredBy, selectedCountry);
+}
+
+function hydrateCheckoutParamsFromUrlAndSession() {
+  const params = new URLSearchParams(window.location.search);
+
+  // 1. Store Activation ID (?storeId=RTL-XXXX-XXXX or ?storeActivationId=...)
+  const urlStoreId = (params.get("storeId") || params.get("storeActivationId") || "").trim().toUpperCase();
+  let savedStoreId = "";
+  try { savedStoreId = (sessionStorage.getItem(SESSION_STORE_ID_KEY) || "").trim().toUpperCase(); } catch (_) {}
+
+  const activeStoreId = STORE_ID_REGEX.test(urlStoreId)
+    ? urlStoreId
+    : (STORE_ID_REGEX.test(savedStoreId) ? savedStoreId : "");
+
+  const storeInput = document.getElementById("paddle-store-id-input");
+  if (activeStoreId && storeInput) {
+    storeInput.value = activeStoreId;
+    try { sessionStorage.setItem(SESSION_STORE_ID_KEY, activeStoreId); } catch (_) {}
+    storeInput.classList.add("ring-2", "ring-emerald-400");
+    if (!document.getElementById("store-id-linked-badge")) {
+      const badge = document.createElement("span");
+      badge.id = "store-id-linked-badge";
+      badge.className = "text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full whitespace-nowrap";
+      badge.textContent = "✓ Linked from POS";
+      storeInput.parentElement?.appendChild(badge);
+    }
+  }
+
+  // Persist manual Store ID edits across index.html <-> pricing.html navigation
+  storeInput?.addEventListener("change", () => {
+    const val = (storeInput.value || "").trim().toUpperCase();
+    storeInput.value = val;
+    if (STORE_ID_REGEX.test(val)) {
+      try { sessionStorage.setItem(SESSION_STORE_ID_KEY, val); } catch (_) {}
+    }
+  });
+
+  // 2. Referral Store ID (?ref=RTL-XXXX-XXXX)
+  const urlRef = (params.get("ref") || "").trim().toUpperCase();
+  let savedRef = "";
+  try { savedRef = (sessionStorage.getItem(SESSION_REF_ID_KEY) || "").trim().toUpperCase(); } catch (_) {}
+  const activeRef = urlRef || savedRef;
+  const refInput = document.getElementById("paddle-referred-by-input");
+  if (activeRef && refInput) {
+    refInput.value = activeRef;
+    try { sessionStorage.setItem(SESSION_REF_ID_KEY, activeRef); } catch (_) {}
+  }
+
+  // 3. Optional ?plan=monthly or ?plan=yearly deep link from POS app
+  const urlPlan = (params.get("plan") || "").trim().toLowerCase();
+  if (urlPlan === "monthly" || urlPlan === "yearly") {
+    const pricingSection = document.getElementById("pricing");
+    if (pricingSection) {
+      setTimeout(() => pricingSection.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    }
+    const targetBtn = document.getElementById(urlPlan === "monthly" ? "btn-paddle-monthly" : "btn-paddle-yearly");
+    if (targetBtn) {
+      targetBtn.classList.add("ring-4", "ring-emerald-400/70");
+    }
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  hydrateCheckoutParamsFromUrlAndSession();
+
   await loadPaddleConfig();
   initPaddleBilling();
   const curSelect = document.getElementById("pricing-currency-select");
@@ -156,11 +266,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("btn-close-paddle-status")?.addEventListener("click", () => {
     document.getElementById("modal-paddle-status")?.classList.add("hidden");
   });
-
-  const params = new URLSearchParams(window.location.search);
-  const ref = (params.get("ref") || "").trim().toUpperCase();
-  const refInput = document.getElementById("paddle-referred-by-input");
-  if (ref && refInput) refInput.value = ref;
 
   const copyBtn = document.getElementById("btn-copy-ref-link");
   copyBtn?.addEventListener("click", () => {
