@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://cdn.paddle.com" crossorigin>
 
-  <!-- Structured Data (Organization, WebSite, SoftwareApplication, FAQPage) -->
+  <!-- Structured Data (Organization, WebSite, SoftwareApplication with Screenshots, FAQPage) -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,6 +95,14 @@
       "url": "https://smartbillinginvoice.in/",
       "installUrl": "https://smartretailergrocery.netlify.app/",
       "image": "https://smartbillinginvoice.in/icon-512.png",
+      "screenshot": [
+        "https://smartbillinginvoice.in/pos-checkout.webp",
+        "https://smartbillinginvoice.in/pos-receipt-qr.webp",
+        "https://smartbillinginvoice.in/pos-thermal.webp",
+        "https://smartbillinginvoice.in/pos-dashboard.webp",
+        "https://smartbillinginvoice.in/pos-catalog.webp",
+        "https://smartbillinginvoice.in/pos-gst-slabs.webp"
+      ],
       "description": "Offline-first Point of Sale (POS) and retail billing software for grocery stores, kirana shops, restaurants, hotels, pharmacies, garment shops, and retail counters with 80mm Bluetooth thermal printing, 4-mode barcode scanning, GST/VAT & Cash Memo modes, inventory tracking, and Khata credit ledger.",
       "inLanguage": [
         "en",
@@ -264,11 +272,11 @@
       </a>
 
       <nav aria-label="Primary Navigation" class="hidden lg:flex items-center space-x-5 text-xs font-bold text-slate-300">
+        <a href="#screenshots" class="hover:text-teal-400 transition">Screenshots</a>
         <a href="#features" class="hover:text-teal-400 transition">Features</a>
         <a href="#solutions" class="hover:text-teal-400 transition">Solutions</a>
         <a href="#pricing" class="hover:text-teal-400 transition">Pricing</a>
         <a href="/tools.html" class="hover:text-teal-400 transition">Free Tools</a>
-        <a href="#platforms" class="hover:text-teal-400 transition">Android / iOS / PC</a>
         <a href="#faq" class="hover:text-teal-400 transition">FAQ</a>
         <a href="/terms.html" class="hover:text-teal-400 transition">Terms</a>
         <a href="/privacy.html" class="hover:text-teal-400 transition">Privacy</a>
@@ -285,7 +293,7 @@
 
   <main id="top">
 
-    <!-- 1. HERO SECTION -->
+    <!-- 1. HERO SECTION WITH REAL INTERACTIVE POS SCREENSHOT PREVIEW -->
     <section class="relative overflow-hidden py-12 sm:py-20 px-4 sm:px-6 border-b border-slate-800/80 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
       <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         
@@ -333,98 +341,39 @@
           </div>
         </div>
 
-        <!-- LIVE INTERACTIVE TWO-SCREEN ARCHITECTURE CARD -->
-        <div class="lg:col-span-5 bg-slate-900 border-2 border-teal-500/40 rounded-3xl p-5 shadow-2xl space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <!-- LIVE REAL-APP PHONE PREVIEW SWITCHER -->
+        <div class="lg:col-span-5 bg-slate-900 border-2 border-teal-500/40 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3.5">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
             <div class="flex items-center space-x-2">
-              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-              <span class="text-[11px] font-mono text-slate-400 ml-2">smartretailergrocery.netlify.app</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="text-[11px] font-mono text-slate-400 ml-1">Real Live App Preview</span>
             </div>
-            <span class="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30 font-bold">Live Preview</span>
+            <span class="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30 font-bold">v4.5.1</span>
           </div>
 
-          <!-- Interactive Screen Switcher Tabs -->
-          <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
-            <button type="button" id="btn-tour-screen1" class="bg-teal-500 text-slate-950 font-black py-2 px-3 rounded-xl text-xs transition cursor-pointer">
-              1. First Screen (Home Hub)
+          <!-- Interactive Real Screenshot Tabs -->
+          <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1.5 rounded-2xl border border-slate-800 text-[11px]">
+            <button type="button" data-hero-img="/pos-receipt-qr.webp" data-hero-cap="Tax Invoice with 3×2 Print Toolbar, UPI QR &amp; Local Receipt Hash" class="hero-shot-tab bg-teal-500 text-slate-950 font-black py-2 px-2 rounded-xl transition cursor-pointer">
+              1. Receipt &amp; QR
             </button>
-            <button type="button" id="btn-tour-screen2" class="text-slate-400 hover:text-white font-bold py-2 px-3 rounded-xl text-xs transition cursor-pointer">
-              2. Second Screen (POS &amp; Tax)
+            <button type="button" data-hero-img="/pos-checkout.webp" data-hero-cap="1-Tap Quick Catalog Chips &amp; 4-Mode Barcode Scanner" class="hero-shot-tab text-slate-400 hover:text-white font-bold py-2 px-2 rounded-xl transition cursor-pointer">
+              2. POS Billing
+            </button>
+            <button type="button" data-hero-img="/pos-thermal.webp" data-hero-cap="80mm Thermal &amp; Bluetooth Receipt Mode with UPI QR" class="hero-shot-tab text-slate-400 hover:text-white font-bold py-2 px-2 rounded-xl transition cursor-pointer">
+              3. 80mm Slip
             </button>
           </div>
 
-          <!-- Screen 1 Mockup View -->
-          <div id="mockup-screen-1" class="space-y-3">
-            <div class="bg-gradient-to-br from-teal-950 to-slate-950 border border-teal-500/30 rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-mono text-teal-300 bg-teal-500/20 px-2 py-0.5 rounded-full">First Screen • Main Counter Hub</span>
-                <span class="text-[10px] font-mono text-amber-300">Trial: 60 Days</span>
-              </div>
-              <h3 class="font-black text-base text-white">Smart Grocery &amp; Retail Mart</h3>
-              <p class="text-[11px] text-slate-300">Tap below to launch the active POS counter &amp; bill generator immediately.</p>
-              <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-3 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition">
-                <i class="fa-solid fa-cash-register"></i>
-                <span>Open Counter POS &amp; Bill Generator</span>
-              </a>
-            </div>
-
-            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2.5">Quick Store Utilities (Icon Form)</span>
-              <div class="grid grid-cols-3 gap-2.5 text-center">
-                <a href="https://smartretailergrocery.netlify.app#store" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl p-3 flex flex-col items-center">
-                  <i class="fa-solid fa-store text-amber-400 text-lg mb-1"></i>
-                  <span class="text-xs font-extrabold text-white">Store</span>
-                  <span class="text-[10px] text-slate-400">Profile &amp; QR</span>
-                </a>
-                <a href="https://smartretailergrocery.netlify.app#customer" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl p-3 flex flex-col items-center">
-                  <i class="fa-solid fa-users text-teal-400 text-lg mb-1"></i>
-                  <span class="text-xs font-extrabold text-white">Customer</span>
-                  <span class="text-[10px] text-slate-400">Editable Khata</span>
-                </a>
-                <a href="https://smartretailergrocery.netlify.app#vault" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl p-3 flex flex-col items-center">
-                  <i class="fa-solid fa-vault text-indigo-400 text-lg mb-1"></i>
-                  <span class="text-xs font-extrabold text-white">Vault</span>
-                  <span class="text-[10px] text-slate-400">10-Yr Backup</span>
-                </a>
-              </div>
-            </div>
+          <!-- Phone Frame -->
+          <div class="bg-slate-950 rounded-2xl border border-slate-800 p-2 flex flex-col items-center">
+            <img id="hero-live-screenshot" src="/pos-receipt-qr.webp" alt="Smart Retail POS Tax Invoice with UPI QR Code and Bluetooth Print Toolbar" width="450" height="894" class="w-full max-w-[270px] h-auto rounded-xl shadow-xl border border-slate-800 object-cover">
+            <p id="hero-live-caption" class="text-[11px] text-slate-300 text-center mt-2.5 px-2 font-medium">Tax Invoice with 3×2 Print Toolbar, UPI QR &amp; Local Receipt Hash</p>
           </div>
 
-          <!-- Screen 2 Mockup View -->
-          <div id="mockup-screen-2" class="hidden space-y-3">
-            <div class="grid grid-cols-1 gap-2.5">
-              <div class="bg-slate-950 border-2 border-teal-500/40 rounded-2xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="bg-teal-500/20 text-teal-300 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">1. Counter Checkout</span>
-                  <i class="fa-solid fa-cash-register text-teal-400"></i>
-                </div>
-                <h4 class="font-bold text-sm text-white">Counter Checkout &amp; POS Bill Generator</h4>
-                <p class="text-[11px] text-slate-400">Editable customer name/phone/address, 4-mode barcode scan, dynamic UPI QR, 80mm thermal/Bluetooth &amp; A4 receipt print.</p>
-                <a href="https://smartretailergrocery.netlify.app#pos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-xs font-bold text-teal-300 hover:underline">
-                  <span>Open Counter Checkout</span>
-                  <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                </a>
-              </div>
-
-              <div class="bg-slate-950 border-2 border-emerald-500/40 rounded-2xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">2. Inventory &amp; Tax</span>
-                  <i class="fa-solid fa-boxes-stacked text-emerald-400"></i>
-                </div>
-                <h4 class="font-bold text-sm text-white">Inventory Catalog &amp; Global Tax Slabs</h4>
-                <p class="text-[11px] text-slate-400">Add or edit products, auto-generate EAN-13 barcodes, set units (Kg, Pkt, Litre, Pcs, Box, Night, Plate, Strip), and configure tax slabs.</p>
-                <a href="https://smartretailergrocery.netlify.app#catalog" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-xs font-bold text-emerald-300 hover:underline">
-                  <span>Open Inventory &amp; Tax</span>
-                  <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-1 flex items-center justify-between text-[11px] text-slate-400">
-            <span><i class="fa-solid fa-shield-halved text-teal-400 mr-1"></i>SHA-256 Chained E-Invoicing</span>
+          <div class="pt-0.5 flex items-center justify-between text-[11px] text-slate-400">
+            <a href="#screenshots" class="text-teal-300 font-bold hover:underline">View All 6 Screens &darr;</a>
             <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-amber-300 font-bold hover:underline">Try Live App &rarr;</a>
           </div>
         </div>
@@ -432,7 +381,78 @@
       </div>
     </section>
 
-    <!-- 2. CORE RETAIL FEATURES SECTION -->
+    <!-- 2. REAL POS APP SCREENSHOTS GALLERY -->
+    <section id="screenshots" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto space-y-10 border-b border-slate-800/80">
+      <div class="text-center max-w-3xl mx-auto space-y-2.5">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">Real App Interface • No Mockups</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-white">See Smart Retail POS (v4.5.1) in Action</h2>
+        <p class="text-xs sm:text-sm text-slate-400">Actual mobile counter screens from <span class="text-teal-300 font-mono">smartretailergrocery.netlify.app</span>—designed for fast thumb tapping, barcode scanning, and instant 80mm/A4 printing.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <figure class="bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-3xl p-4 space-y-3 transition flex flex-col">
+          <div class="bg-slate-950 rounded-2xl p-2 border border-slate-800 flex justify-center">
+            <img src="/pos-dashboard.webp" alt="Smart Retail POS Counter Checkout and Sales Khata Dashboard" width="450" height="894" loading="lazy" class="w-full max-w-[260px] h-auto rounded-xl shadow-lg">
+          </div>
+          <figcaption class="space-y-1 px-1">
+            <h3 class="font-bold text-sm text-white">1. Counter Dashboard &amp; Credit Due</h3>
+            <p class="text-xs text-slate-400">Track total bills, daily retail sales, and pending customer credit (Khata) at a glance.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-3xl p-4 space-y-3 transition flex flex-col">
+          <div class="bg-slate-950 rounded-2xl p-2 border border-slate-800 flex justify-center">
+            <img src="/pos-checkout.webp" alt="1-Tap Quick Add Retail Catalog and 4-Mode Barcode Scanner" width="450" height="894" loading="lazy" class="w-full max-w-[260px] h-auto rounded-xl shadow-lg">
+          </div>
+          <figcaption class="space-y-1 px-1">
+            <h3 class="font-bold text-sm text-white">2. 1-Tap Catalog &amp; 4-Mode Scanner</h3>
+            <p class="text-xs text-slate-400">Tap editable 1-tap product chips or scan barcodes via USB/Bluetooth gun or phone camera.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-3xl p-4 space-y-3 transition flex flex-col">
+          <div class="bg-slate-950 rounded-2xl p-2 border border-slate-800 flex justify-center">
+            <img src="/pos-receipt-qr.webp" alt="GST Tax Invoice Preview with Print Toolbar, UPI QR Code and SHA-256 Hash" width="450" height="894" loading="lazy" class="w-full max-w-[260px] h-auto rounded-xl shadow-lg">
+          </div>
+          <figcaption class="space-y-1 px-1">
+            <h3 class="font-bold text-sm text-white">3. Tax Invoice, UPI QR &amp; Mobile Print Bar</h3>
+            <p class="text-xs text-slate-400">One-tap Print, Bluetooth Print, WhatsApp Share, dynamic UPI QR, and local SHA-256 hash.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-3xl p-4 space-y-3 transition flex flex-col">
+          <div class="bg-slate-950 rounded-2xl p-2 border border-slate-800 flex justify-center">
+            <img src="/pos-thermal.webp" alt="80mm Thermal Receipt Preview with UPI Payment QR Code" width="450" height="894" loading="lazy" class="w-full max-w-[260px] h-auto rounded-xl shadow-lg">
+          </div>
+          <figcaption class="space-y-1 px-1">
+            <h3 class="font-bold text-sm text-white">4. 80mm Thermal &amp; RawBT Slip Mode</h3>
+            <p class="text-xs text-slate-400">Monospace 80mm thermal layout ready for Bluetooth RawBT printers and ESC/POS text copy.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-3xl p-4 space-y-3 transition flex flex-col">
+          <div class="bg-slate-950 rounded-2xl p-2 border border-slate-800 flex justify-center">
+            <img src="/pos-catalog.webp" alt="Retail Goods and EAN-13 Barcode Inventory Catalog" width="450" height="894" loading="lazy" class="w-full max-w-[260px] h-auto rounded-xl shadow-lg">
+          </div>
+          <figcaption class="space-y-1 px-1">
+            <h3 class="font-bold text-sm text-white">5. Barcode &amp; Inventory Catalog</h3>
+            <p class="text-xs text-slate-400">Store EAN-13 barcodes, HSN/SAC codes, packaging units (Pcs, Kg, Set, Pair, Meter), and stock.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-3xl p-4 space-y-3 transition flex flex-col">
+          <div class="bg-slate-950 rounded-2xl p-2 border border-slate-800 flex justify-center">
+            <img src="/pos-gst-slabs.webp" alt="India GST and Global Tax Slabs Configurator with CGST SGST Split" width="450" height="894" loading="lazy" class="w-full max-w-[260px] h-auto rounded-xl shadow-lg">
+          </div>
+          <figcaption class="space-y-1 px-1">
+            <h3 class="font-bold text-sm text-white">6. Global GST / VAT Slabs Configurator</h3>
+            <p class="text-xs text-slate-400">Auto-split CGST + SGST (0%, 5%, 12%, 18%, 28%) or switch across 12 country tax regimes.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. CORE RETAIL FEATURES SECTION -->
     <section id="features" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto space-y-10">
       <div class="text-center max-w-3xl mx-auto space-y-3">
         <span class="text-xs font-mono uppercase tracking-widest text-teal-400 font-bold">Built Exclusively for Retail Counters</span>
@@ -491,54 +511,13 @@
       </div>
     </section>
 
-    <!-- 3. TWO-SCREEN WORKFLOW SECTION -->
-    <section id="two-screen-tour" class="py-14 px-4 sm:px-6 bg-slate-900/60 border-y border-slate-800">
-      <div class="max-w-7xl mx-auto space-y-8">
-        <div class="text-center max-w-2xl mx-auto space-y-2">
-          <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">Streamlined Ergonomics</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white">Designed Around a Simple 2-Screen Retail Workflow</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold px-3 py-1 rounded-full">Screen 1 • Store Home Hub</span>
-              <i class="fa-solid fa-house-laptop text-amber-400 text-xl"></i>
-            </div>
-            <h3 class="text-lg font-black text-white">Open Counter POS + 3 Quick Utility Icons</h3>
-            <ul class="space-y-2 text-xs text-slate-300">
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i><span><strong>Open Counter POS &amp; Bill Generator:</strong> Large primary launcher that opens the active billing counter in one tap.</span></li>
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i><span><strong>Store Icon:</strong> Configure Business Type (Grocery, Hotel, Restaurant, Pharmacy, Garments), Custom Invoice Title, Tax ID/GSTIN, Bank/IFSC, Verified Merchant UPI ID, and Receipt Footer Terms.</span></li>
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i><span><strong>Customer Icon:</strong> Add, edit, or delete regular customer accounts, phone numbers, credit limits, and current due balances.</span></li>
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i><span><strong>Vault Icon:</strong> Download signed JSON backups, smart-merge multi-counter files, export GSTR-1 / CSV ledgers, and convert 12 currencies.</span></li>
-            </ul>
-          </div>
-
-          <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="bg-teal-400/20 text-teal-300 border border-teal-400/30 text-xs font-extrabold px-3 py-1 rounded-full">Screen 2 • Active POS Workspace</span>
-              <i class="fa-solid fa-cash-register text-teal-400 text-xl"></i>
-            </div>
-            <h3 class="text-lg font-black text-white">1. Counter Checkout &amp; 2. Inventory and Tax</h3>
-            <ul class="space-y-2 text-xs text-slate-300">
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>1. Counter Checkout:</strong> Select or inline-edit customer details, scan barcodes, apply discounts, pick Cash/UPI/Card/Split/Credit, and click <strong>Generate &amp; Print</strong>.</span></li>
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>2. Inventory &amp; Tax:</strong> Add or edit products in-place, auto-generate EAN-13 barcodes, set units (Kg, Pkt, Litre, Pcs, Box, Night, Plate, Strip), and manage tax slabs.</span></li>
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>3. Bills History Register:</strong> Search, reprint, revise, duplicate, or void past invoices with 100-row instant pagination.</span></li>
-              <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>Zero-Nag Free Trial Printing:</strong> Full receipt printing and WhatsApp sharing work without interruption throughout your 60-day free trial.</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 4. TRANSPARENT GLOBAL PRICING & SUBSCRIPTION SECTION -->
-    <section id="pricing" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto space-y-10">
+    <section id="pricing" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto space-y-10 border-t border-slate-800/80">
       <div class="text-center max-w-3xl mx-auto space-y-3">
         <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">Mass-Affordable Global SaaS Pricing</span>
         <h2 class="text-2xl sm:text-4xl font-black text-white">Start Free for 60 Days. Keep Full Control of Your Data.</h2>
         <p class="text-xs sm:text-sm text-slate-400">Every installation includes a 60-day unrestricted free trial plus a 15-day renewal grace period. Select your display currency below:</p>
 
-        <!-- Optional Store Activation ID Input (Passed to Paddle Checkout customData) -->
         <div class="max-w-md mx-auto bg-slate-900 border border-teal-500/30 rounded-2xl p-3 flex flex-col sm:flex-row items-center gap-2 text-xs">
           <label for="paddle-store-id-input" class="font-bold text-teal-300 whitespace-nowrap">
             <i class="fa-solid fa-store mr-1"></i>Your Store ID (Optional):
@@ -552,7 +531,6 @@
           <input type="text" id="paddle-referred-by-input" placeholder="Optional (e.g. RTL-1111-2222)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 font-mono text-slate-200 uppercase focus:outline-none focus:ring-2 focus:ring-amber-500">
         </div>
 
-        <!-- Currency Switcher for Pricing -->
         <div class="inline-flex items-center space-x-2 bg-slate-900 border border-slate-700 rounded-2xl px-3.5 py-2 mt-2">
           <i class="fa-solid fa-coins text-amber-400 text-xs"></i>
           <label for="pricing-currency-select" class="text-xs font-bold text-slate-300">Display Currency:</label>
@@ -572,8 +550,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-        
-        <!-- TIER 1: 60-DAY FREE TRIAL -->
         <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
@@ -597,7 +573,6 @@
           </a>
         </div>
 
-        <!-- TIER 2: MONTHLY PRO PLAN -->
         <div class="bg-slate-900 border-2 border-teal-500/50 rounded-3xl p-6 flex flex-col justify-between space-y-6 shadow-lg">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
@@ -621,7 +596,6 @@
           </button>
         </div>
 
-        <!-- TIER 3: ANNUAL PRO PLAN (BEST VALUE) -->
         <div class="bg-gradient-to-b from-amber-950/40 via-slate-900 to-slate-900 border-2 border-amber-400 rounded-3xl p-6 flex flex-col justify-between space-y-6 shadow-2xl relative">
           <span class="absolute -top-3 right-6 bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 font-black text-[10px] uppercase px-3 py-1 rounded-full shadow">
             Best Value • Save 39%
@@ -647,10 +621,8 @@
             Subscribe Annual Pro (Paddle Checkout) &rarr;
           </button>
         </div>
-
       </div>
 
-      <!-- DIGITAL FULFILLMENT & LICENSE KEY DISCLOSURE (PADDLE MERCHANT OF RECORD COMPLIANCE) -->
       <div class="bg-slate-900 border border-teal-500/30 rounded-3xl p-6 text-xs space-y-2">
         <div class="flex items-center space-x-2 text-teal-300 font-bold text-sm">
           <i class="fa-solid fa-key"></i>
@@ -707,78 +679,8 @@
       </div>
     </section>
 
-    <!-- 6. MANDATORY LEGAL, REFUND, PRIVACY & COMPLIANCE CENTER -->
-    <section id="legal-compliance" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto space-y-8">
-      <div class="text-center max-w-3xl mx-auto space-y-2">
-        <span class="text-xs font-mono uppercase tracking-widest text-teal-400 font-bold">Merchant of Record &amp; Statutory Compliance</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-white">Terms of Service, Refund Policy &amp; Privacy Guarantee</h2>
-        <p class="text-xs text-slate-400">Transparent legal terms, non-punitive data ownership guarantee, and direct proprietor contact details.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-        
-        <!-- Terms of Service & Software License -->
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-3">
-          <div class="flex items-center space-x-2 text-white font-bold text-sm">
-            <i class="fa-solid fa-file-contract text-teal-400"></i>
-            <h3>1. Terms of Service &amp; Software License Agreement</h3>
-          </div>
-          <p class="text-slate-300 leading-relaxed">
-            <strong>Smart Grocery &amp; Retail POS (v4.5.1)</strong> is proprietary commercial software authored and owned by <strong>Lakpa Nupu Bhutia</strong>. Upon subscribing after the 60-day free trial, the merchant is granted a non-exclusive, revocable license to use the software for retail counter billing on their designated Store Activation ID (<code>RTL-XXXX-XXXX</code>).
-          </p>
-          <p class="text-slate-400 leading-relaxed">
-            <strong>Non-Punitive Zero-Hostage Data Guarantee:</strong> Even if a trial or paid subscription expires, merchants are never locked out of viewing, printing, or exporting their historical invoices and customer credit ledgers.
-          </p>
-        </div>
-
-        <!-- Refund, Cancellation & Grace Period Policy -->
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-3">
-          <div class="flex items-center space-x-2 text-white font-bold text-sm">
-            <i class="fa-solid fa-rotate-left text-amber-400"></i>
-            <h3>2. Refund, Cancellation &amp; 15-Day Grace Policy</h3>
-          </div>
-          <p class="text-slate-300 leading-relaxed">
-            <strong>60-Day Free Evaluation:</strong> Every merchant receives 60 full days of unrestricted free access (plus a 15-day renewal grace period) to test all POS, barcode, and printing features before paying.
-          </p>
-          <p class="text-slate-400 leading-relaxed">
-            <strong>Cancellations &amp; Refunds:</strong> Subscriptions can be cancelled anytime prior to the next billing cycle. If you experience a verified technical defect that prevents license activation or were charged twice in error, contact <a href="mailto:smartpocketledger@gmail.com" class="text-teal-300 underline">smartpocketledger@gmail.com</a> within <strong>14 days</strong> of transaction for a full refund.
-          </p>
-        </div>
-
-        <!-- Privacy & 100% Local-First Data Policy -->
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-3">
-          <div class="flex items-center space-x-2 text-white font-bold text-sm">
-            <i class="fa-solid fa-user-lock text-emerald-400"></i>
-            <h3>3. Privacy Policy &amp; Local-First Data Sovereignty</h3>
-          </div>
-          <p class="text-slate-300 leading-relaxed">
-            <strong>100% On-Device Storage:</strong> All business invoices, product catalogs, tax slabs, and customer credit records are stored locally on the merchant's own device inside browser <code>localStorage</code> and <code>IndexedDB</code>.
-          </p>
-          <p class="text-slate-400 leading-relaxed">
-            We do not harvest, sell, or spy on your shop's daily sales or customer phone numbers. Optional cloud sync packets are encrypted client-side using <strong>AES-GCM 256-bit</strong> and <strong>PBKDF2 (100,000 iterations)</strong> so only the merchant holds the decryption passphrase.
-          </p>
-        </div>
-
-        <!-- Proprietor & Contact Details -->
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-3">
-          <div class="flex items-center space-x-2 text-white font-bold text-sm">
-            <i class="fa-solid fa-id-card text-sky-400"></i>
-            <h3>4. Proprietor &amp; Customer Support Contact</h3>
-          </div>
-          <ul class="space-y-1.5 text-slate-300">
-            <li><strong>Proprietor &amp; Developer:</strong> Lakpa Nupu Bhutia</li>
-            <li><strong>Registered Address:</strong> Auringalay, PO-Ting, PS-Kurseong, District Darjeeling, West Bengal, India - 734224</li>
-            <li><strong>Support &amp; Billing Email:</strong> <a href="mailto:smartpocketledger@gmail.com" class="text-teal-300 underline font-semibold">smartpocketledger@gmail.com</a></li>
-            <li><strong>Official Website:</strong> <a href="https://smartbillinginvoice.in" target="_blank" rel="noopener noreferrer" class="text-teal-300 underline font-mono">https://smartbillinginvoice.in</a></li>
-            <li><strong>Live Application URL:</strong> <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline font-mono">https://smartretailergrocery.netlify.app</a></li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 7. INDUSTRY SOLUTIONS, COST COMPARISON & REFERRAL SECTION -->
-    <section id="solutions" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-950">
+    <!-- 6. INDUSTRY SOLUTIONS, COST COMPARISON & REFERRAL SECTION -->
+    <section id="solutions" class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-950">
       <div class="max-w-6xl mx-auto space-y-12">
         <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-teal-950/40 border border-teal-500/30 rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
           <div class="md:col-span-2 space-y-2">
@@ -834,25 +736,11 @@
               <button type="button" id="btn-copy-ref-link" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">Copy Referral Link</button>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
-              <strong class="text-teal-300 block mb-1">1. Share Your Link</strong>
-              <p class="text-slate-400">Send your custom <code>smartbillinginvoice.in/?ref=RTL-...</code> link on WhatsApp.</p>
-            </div>
-            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
-              <strong class="text-teal-300 block mb-1">2. Friend Subscribes</strong>
-              <p class="text-slate-400">They try 60 days free and enter your Store ID in the <em>Referred By</em> box at checkout.</p>
-            </div>
-            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
-              <strong class="text-amber-300 block mb-1">3. Get 30 Bonus Days</strong>
-              <p class="text-slate-400">Once payment confirms, we email your +30-day bonus <code>SB5</code> key (or email <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">support</a>).</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. CUSTOMER SUPPORT FAQ SECTION -->
+    <!-- 7. CUSTOMER SUPPORT FAQ SECTION -->
     <section id="faq" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-950/60">
       <div class="max-w-4xl mx-auto">
         <div class="text-center mb-10">
@@ -891,7 +779,7 @@
               <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
             </summary>
             <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-              Yes—all invoices, stock, and <em>Khata</em> records are stored locally on your own device (<code>localStorage</code> + <code>IndexedDB</code>) so billing never stops without internet. Always export a weekly backup via <strong>Vault &raquo; Download Signed Vault</strong> (saved to a safe folder, USB drive, or Google Drive). <strong>Important:</strong> Never use Incognito/Guest mode, clear browser site data, or run PC/phone cleaner apps (such as CCleaner or storage-wipe tools) before downloading a Vault backup first, as those tools can erase local browser storage.
+              Yes—all invoices, stock, and <em>Khata</em> records are stored locally on your own device (<code>localStorage</code> + <code>IndexedDB</code>) so billing never stops without internet. Always export a weekly backup via <strong>Vault &raquo; Download Signed Vault</strong> (saved to a safe folder, USB drive, or Google Drive).
             </p>
           </details>
 
@@ -972,24 +860,21 @@
   <script src="/paddle-checkout.js" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const btnS1 = document.getElementById("btn-tour-screen1");
-      const btnS2 = document.getElementById("btn-tour-screen2");
-      const mock1 = document.getElementById("mockup-screen-1");
-      const mock2 = document.getElementById("mockup-screen-2");
-      if (btnS1 && btnS2 && mock1 && mock2) {
-        btnS1.addEventListener("click", () => {
-          mock1.classList.remove("hidden");
-          mock2.classList.add("hidden");
-          btnS1.className = "bg-teal-500 text-slate-950 font-black py-2 px-3 rounded-xl text-xs transition cursor-pointer";
-          btnS2.className = "text-slate-400 hover:text-white font-bold py-2 px-3 rounded-xl text-xs transition cursor-pointer";
+      const tabs = document.querySelectorAll(".hero-shot-tab");
+      const heroImg = document.getElementById("hero-live-screenshot");
+      const heroCap = document.getElementById("hero-live-caption");
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const src = btn.getAttribute("data-hero-img");
+          const cap = btn.getAttribute("data-hero-cap");
+          if (heroImg && src) heroImg.src = src;
+          if (heroCap && cap) heroCap.textContent = cap;
+          tabs.forEach((b) => {
+            b.className = "hero-shot-tab text-slate-400 hover:text-white font-bold py-2 px-2 rounded-xl transition cursor-pointer";
+          });
+          btn.className = "hero-shot-tab bg-teal-500 text-slate-950 font-black py-2 px-2 rounded-xl transition cursor-pointer";
         });
-        btnS2.addEventListener("click", () => {
-          mock2.classList.remove("hidden");
-          mock1.classList.add("hidden");
-          btnS2.className = "bg-teal-500 text-slate-950 font-black py-2 px-3 rounded-xl text-xs transition cursor-pointer";
-          btnS1.className = "text-slate-400 hover:text-white font-bold py-2 px-3 rounded-xl text-xs transition cursor-pointer";
-        });
-      }
+      });
     });
   </script>
 
