@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T00:00:00Z",
+  "note": "Add refunded or chargeback License IDs (e.g. LIC5-A1B2-9F3C4E) or Store IDs (e.g. RTL-XXXX-XXXX) to revoke them automatically when online.",
+  "revokedLicenseIds": [],
+  "revokedStoreIds": []
+}
