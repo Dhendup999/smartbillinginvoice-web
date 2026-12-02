@@ -2,23 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Not Found (404) — Smart Billing POS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Page Not Found (404) — Smart Billing &amp; Retail POS</title>
   <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0f172a">
   <link rel="icon" type="image/png" href="/favicon-64.png">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col items-center justify-center px-4 text-center">
-  <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 space-y-5 shadow-2xl">
-    <img src="/favicon-64.png" alt="Smart Billing POS" class="w-14 h-14 mx-auto rounded-2xl border border-teal-500/40">
-    <span class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">Error 404</span>
-    <h1 class="text-2xl font-black text-white">Page Not Found</h1>
-    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">The page you are looking for does not exist or has been moved. Use the links below to get back on track.</p>
-    <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-      <a href="/" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs px-5 py-3 rounded-xl transition">Back to Home</a>
-      <a href="/pricing.html" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-5 py-3 rounded-xl border border-slate-700 transition">View Pricing</a>
-      <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-5 py-3 rounded-xl transition">Open POS App</a>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center space-x-3">
+        <img src="/favicon-64.png" alt="Smart Retail POS Logo" width="36" height="36" class="w-9 h-9 rounded-xl border border-teal-500/40">
+        <div>
+          <span class="font-black text-base text-white block leading-tight">Smart Retail POS</span>
+          <span class="text-[11px] text-slate-400">smartbillinginvoice.in</span>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-300">
+        <a href="/" class="hover:text-teal-400 transition">Home</a>
+        <a href="/pricing.html" class="hover:text-teal-400 transition">Pricing</a>
+        <a href="/tools.html" class="hover:text-teal-400 transition">Free Tools</a>
+        <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3.5 py-2 rounded-xl transition">Open Live POS App</a>
+      </nav>
     </div>
-  </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-16">
+    <div class="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 text-center space-y-6 shadow-2xl">
+      <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full">404 • Page Not Found</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-white leading-tight">We couldn&rsquo;t find that page.</h1>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        The link you opened may have moved or been typed incorrectly. Jump back to the homepage, check pricing, or launch the offline POS app directly below.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+        <a href="/" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs sm:text-sm px-6 py-3 rounded-2xl transition">
+          &larr; Back to Home
+        </a>
+        <a href="/pricing.html" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs sm:text-sm px-6 py-3 rounded-2xl transition">
+          View Pricing &amp; Plans
+        </a>
+        <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm px-6 py-3 rounded-2xl transition">
+          Open Live POS App &rarr;
+        </a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-800 flex flex-wrap justify-center gap-4 text-xs text-slate-400 font-semibold">
+        <a href="/kirana-pos.html" class="hover:text-teal-400">Kirana POS</a>
+        <a href="/restaurant-pos.html" class="hover:text-teal-400">Restaurant POS</a>
+        <a href="/hotel-billing.html" class="hover:text-teal-400">Hotel Billing</a>
+        <a href="/garment-pos.html" class="hover:text-teal-400">Garment POS</a>
+        <a href="/cash-memo-app.html" class="hover:text-teal-400">Cash Memo App</a>
+        <a href="/tools.html" class="hover:text-teal-400">Free Calculators</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 py-6 px-4 text-xs text-slate-400 text-center">
+    <p>&copy; 2026 Lakpa Nupu Bhutia &bull; Smart Billing POS (v4.5.1) &bull; <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">smartpocketledger@gmail.com</a></p>
+  </footer>
+
 </body>
 </html>
