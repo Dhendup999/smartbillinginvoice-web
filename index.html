@@ -230,6 +230,14 @@
             "@type": "Answer",
             "text": "Open smartretailergrocery.netlify.app in Chrome or Edge on Windows, Mac, or Android and click Install App in the address bar or menu—or in Safari on iPhone/iPad, tap Share > Add to Home Screen. It installs as a standalone offline app with automatic updates."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the stackable Referral Reward Program work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter your Store Activation ID (RTL-XXXX-XXXX) and email in the Referral section on smartbillinginvoice.in to copy your personal referral link. Whenever another shopkeeper subscribes to a paid Monthly or Annual plan through your link, you automatically receive a stackable SB5-BONUS30 key (+30 free days) by email. You can stack unlimited referrals—for example, 10 paid referrals add +300 days on top of your current trial, monthly, or annual expiry date. Self-referrals (using your own Store ID) are blocked, free trials do not qualify, and if a referred buyer refunds within the 14-day refund window, only that specific +30-day bonus is automatically subtracted while your own paid plan and other valid referrals stay active."
+          }
         }
       ]
     }
@@ -766,12 +774,13 @@
         <div id="referral" class="bg-slate-900/90 border border-amber-500/30 rounded-3xl p-6 sm:p-8 space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1">
-              <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold">Shopkeeper Referral Reward</span>
-              <h2 class="text-xl sm:text-2xl font-black text-white">Refer a Shop &amp; Get 1 Month Free</h2>
-              <p class="text-xs sm:text-sm text-slate-300">Share your Store ID (<code>RTL-XXXX-XXXX</code>). When a fellow shopkeeper subscribes to any paid plan, you receive a <strong>+30-day bonus SB5 license key</strong>.</p>
+              <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold">Stackable Referral Reward</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white">Refer Shops &amp; Stack Free Months Automatically</h2>
+              <p class="text-xs sm:text-sm text-slate-300">Share your personal referral link. Every paid shop you refer automatically emails you a <strong>stackable +30-day <code>SB5-BONUS30</code> key</strong>—refer 10 shops to stack +300 days onto your active plan.</p>
             </div>
             <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-              <input type="text" id="ref-link-store-id" placeholder="Your RTL-XXXX-XXXX" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-mono text-amber-300 uppercase focus:outline-none">
+              <input type="text" id="ref-link-store-id" placeholder="Your RTL-XXXX-XXXX" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-mono text-amber-300 uppercase focus:outline-none w-36">
+              <input type="email" id="ref-link-email" placeholder="Your Email (auto key)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none">
               <button type="button" id="btn-copy-ref-link" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">Copy Referral Link</button>
             </div>
           </div>
@@ -859,6 +868,16 @@
             </summary>
             <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
               No heavy <code>.exe</code> or third-party download is required. Open <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-teal-400 underline">smartretailergrocery.netlify.app</a> in <strong>Chrome or Edge</strong> (Windows, Mac, or Android) and click <strong>Install App</strong> in the address bar/menu—or in <strong>Safari</strong> on iPhone/iPad, tap <strong>Share &raquo; Add to Home Screen</strong>. It installs as a standalone offline app with automatic updates.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>8. How does the stackable Referral Reward Program work?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Enter your <strong>Store Activation ID</strong> (<code>RTL-XXXX-XXXX</code>) and email in the <a href="#referral" class="text-amber-300 underline">Referral section</a> to copy your personal referral link. Whenever another shopkeeper subscribes to a paid Monthly or Annual plan using your link, you automatically receive a stackable <code>SB5-BONUS30</code> key (<strong>+30 free days</strong>) by email. Paste each key into <strong>Plans &raquo; Step 3</strong> to stack unlimited rewards on top of your existing trial, monthly, or annual expiry date (for example, <strong>10 paid referrals = +300 free days</strong>). Self-referrals and free trials do not qualify, and if a referred buyer refunds within the 14-day refund window, only those specific +30 bonus days are automatically adjusted while your own paid plan and other valid referrals stay active.
             </p>
           </details>
         </div>
