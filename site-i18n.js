@@ -701,30 +701,68 @@
     } catch (_) {}
   }
 
+  function injectLangSelectorStyles() {
+    if (document.getElementById("sb-site-lang-style")) return;
+    const style = document.createElement("style");
+    style.id = "sb-site-lang-style";
+    style.textContent = `
+      #site-lang-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background-color: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 0.75rem;
+        padding: 0.375rem 0.55rem;
+        flex-shrink: 0;
+        color-scheme: dark;
+      }
+      #site-lang-select {
+        background-color: #0f172a !important;
+        color: #f8fafc !important;
+        border: 0 !important;
+        outline: none !important;
+        font-weight: 700;
+        font-size: 12px;
+        line-height: 1.25;
+        cursor: pointer;
+        color-scheme: dark;
+      }
+      #site-lang-select option {
+        background-color: #0f172a !important;
+        color: #f8fafc !important;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
   function mountLangSelectorIfMissing() {
     if (document.getElementById("site-lang-select")) return;
     const headerRow = document.querySelector("header > div");
     if (!headerRow) return;
 
+    injectLangSelectorStyles();
+
     const wrap = document.createElement("div");
+    wrap.id = "site-lang-wrap";
     wrap.className = "flex items-center bg-slate-900 border border-slate-700 rounded-xl px-2 py-1.5 text-xs shrink-0";
     wrap.innerHTML = `
-      <i class="fa-solid fa-language text-amber-400 mr-1.5 text-xs" aria-hidden="true"></i>
-      <select id="site-lang-select" aria-label="Website Language" class="bg-transparent text-white font-bold text-xs focus:outline-none cursor-pointer">
-        <option value="en" class="bg-slate-900 text-white">English</option>
-        <option value="hi" class="bg-slate-900 text-white">हिन्दी (Hindi)</option>
-        <option value="bn" class="bg-slate-900 text-white">বাংলা (Bengali)</option>
-        <option value="ne" class="bg-slate-900 text-white">नेपाली (Nepali)</option>
-        <option value="ta" class="bg-slate-900 text-white">தமிழ் (Tamil)</option>
-        <option value="mr" class="bg-slate-900 text-white">मराठी (Marathi)</option>
-        <option value="ar" class="bg-slate-900 text-white">العربية (Arabic)</option>
-        <option value="ur" class="bg-slate-900 text-white">اردو (Urdu)</option>
-        <option value="ja" class="bg-slate-900 text-white">日本語</option>
-        <option value="zh" class="bg-slate-900 text-white">中文</option>
-        <option value="es" class="bg-slate-900 text-white">Español</option>
-        <option value="fr" class="bg-slate-900 text-white">Français</option>
-        <option value="de" class="bg-slate-900 text-white">Deutsch</option>
-        <option value="pt" class="bg-slate-900 text-white">Português</option>
+      <i class="fa-solid fa-language text-amber-400 text-xs" style="color:#fbbf24;" aria-hidden="true"></i>
+      <select id="site-lang-select" aria-label="Website Language" class="bg-slate-900 text-white font-bold text-xs focus:outline-none cursor-pointer" style="background-color:#0f172a;color:#f8fafc;border:0;outline:none;color-scheme:dark;">
+        <option value="en" style="background-color:#0f172a;color:#f8fafc;">English</option>
+        <option value="hi" style="background-color:#0f172a;color:#f8fafc;">हिन्दी (Hindi)</option>
+        <option value="bn" style="background-color:#0f172a;color:#f8fafc;">বাংলা (Bengali)</option>
+        <option value="ne" style="background-color:#0f172a;color:#f8fafc;">नेपाली (Nepali)</option>
+        <option value="ta" style="background-color:#0f172a;color:#f8fafc;">தமிழ் (Tamil)</option>
+        <option value="mr" style="background-color:#0f172a;color:#f8fafc;">मराठी (Marathi)</option>
+        <option value="ar" style="background-color:#0f172a;color:#f8fafc;">العربية (Arabic)</option>
+        <option value="ur" style="background-color:#0f172a;color:#f8fafc;">اردو (Urdu)</option>
+        <option value="ja" style="background-color:#0f172a;color:#f8fafc;">日本語</option>
+        <option value="zh" style="background-color:#0f172a;color:#f8fafc;">中文</option>
+        <option value="es" style="background-color:#0f172a;color:#f8fafc;">Español</option>
+        <option value="fr" style="background-color:#0f172a;color:#f8fafc;">Français</option>
+        <option value="de" style="background-color:#0f172a;color:#f8fafc;">Deutsch</option>
+        <option value="pt" style="background-color:#0f172a;color:#f8fafc;">Português</option>
       </select>
     `;
     const lastEl = headerRow.lastElementChild;
