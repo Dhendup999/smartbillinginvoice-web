@@ -1,7 +1,11 @@
 /**
  * Smart Billing & Retail POS — Paddle Billing v2 Webhook Handler (Zero-Dependency Netlify Function)
  * Endpoint: /.netlify/functions/paddle-webhook
- * Upgraded for v4.5.1: Asymmetric ECDSA P-256 (SB5) Signing + Verified Domain Resend Delivery
+ * Upgraded for v4.5.2:
+ *   - Asymmetric ECDSA P-256 (SB5) Signing for MONTHLY, YEARLY & stackable BONUS30 keys
+ *   - Verified Domain Resend Email Delivery (license@smartbillinginvoice.in)
+ *   - Automated Stackable Referral Rewards (+30d SB5-BONUS30 bound to referrer Store ID, self-referral blocked)
+ *   - Automated Refund & Chargeback Revocation (commits buyer Store ID + deterministic BON5 referral tag to revoked-keys.json on GitHub)
  */
 
 const crypto = require("crypto");
@@ -9,6 +13,8 @@ const { IS_SANDBOX, PADDLE_API_BASE, MONTHLY_PRICE_ID, YEARLY_PRICE_ID, getApiKe
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
 const IP_CACHE_TTL_MS = 60 * 60 * 1000;
+const STORE_ID_REGEX = /^RTL-[0-9A-F]{4}-[0-9A-F]{4}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 let ipCache = { cidrs: null, fetchedAt: 0 };
 
 function escapeHtml(str) {
@@ -79,6 +85,23 @@ function normalizePem(rawPem) {
   return cleaned.includes("\\n") ? cleaned.replace(/\\n/g, "\n") : cleaned;
 }
 
+function formatUtcYyyyMmDd(dateObj) {
+  const y = dateObj.getUTCFullYear();
+  const m = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(dateObj.getUTCDate()).padStart(2, "0");
+  return `${y}${m}${d}`;
+}
+
+function getDeterministicBonusNonce(transactionId) {
+  return sha256(`BONUS30|${String(transactionId || "").trim()}`).slice(0, 8).toUpperCase();
+}
+
+function getDeterministicBonusRevocationTag(referredByStoreId, transactionId) {
+  const cleanRef = String(referredByStoreId || "").trim().toUpperCase();
+  if (!STORE_ID_REGEX.test(cleanRef) || !transactionId) return "";
+  return `BON5-${cleanRef}-${getDeterministicBonusNonce(transactionId)}`;
+}
+
 function generateSb5LicenseKey({ storeId, plan = "YEARLY", expiryYyyyMmDd, nonce, privateKeyPemOverride }) {
   const privateKeyPem = normalizePem(privateKeyPemOverride || process.env.SB5_PRIVATE_KEY_PEM);
   if (!privateKeyPem) {
@@ -88,16 +111,19 @@ function generateSb5LicenseKey({ storeId, plan = "YEARLY", expiryYyyyMmDd, nonce
   if (!cleanStoreId) {
     throw new Error("Missing storeId for SB5 license binding.");
   }
-  const normPlan = String(plan).toUpperCase() === "MONTHLY" ? "MONTHLY" : "YEARLY";
+  const rawPlan = String(plan || "YEARLY").toUpperCase();
+  const normPlan = rawPlan === "MONTHLY" ? "MONTHLY" : (rawPlan === "BONUS30" ? "BONUS30" : "YEARLY");
   const normExp = String(expiryYyyyMmDd || "").replace(/[^0-9]/g, "").slice(0, 8);
   if (!/^\d{8}$/.test(normExp)) {
     throw new Error("Invalid expiryYyyyMmDd (expected YYYYMMDD).");
   }
-  const normNonce = (nonce ? String(nonce) : crypto.randomBytes(2).toString("hex"))
+  const defaultLen = normPlan === "BONUS30" ? 8 : 4;
+  const rawNonce = nonce ? String(nonce) : crypto.randomBytes(defaultLen / 2).toString("hex");
+  const normNonce = rawNonce
     .toUpperCase()
     .replace(/[^0-9A-F]/g, "")
-    .slice(0, 4)
-    .padEnd(4, "0");
+    .slice(0, 8)
+    .padEnd(defaultLen, "0");
 
   const payload = `SB5|${normPlan}|${normExp}|${normNonce}|${cleanStoreId}`;
   // IEEE P1363 produces the exact 64-byte (r || s) signature required by browser Web Crypto ECDSA P-256
@@ -107,24 +133,6 @@ function generateSb5LicenseKey({ storeId, plan = "YEARLY", expiryYyyyMmDd, nonce
   });
   const sigB64Url = sigBuf.toString("base64url");
   return `SB5-${normPlan}-${normExp}-${normNonce}-${sigB64Url}`;
-}
-
-// Legacy SB4 helper kept for backwards-compatible test exports
-function generateStoreBoundKey(storeActivationId, plan, expiryYyyyMmDd, sealSalt, masterPepper, nonce = "") {
-  const cleanStoreId = String(storeActivationId || "").trim().toUpperCase();
-  const normPlan = String(plan).toUpperCase() === "MONTHLY" ? "MONTHLY" : "YEARLY";
-  const normExp = String(expiryYyyyMmDd).replace(/[^0-9]/g, "").slice(0, 8);
-  const normNonce = (nonce
-    ? String(nonce).toUpperCase().replace(/[^0-9A-F]/g, "")
-    : crypto.randomBytes(2).toString("hex").toUpperCase()
-  ).slice(0, 4).padEnd(4, "0");
-
-  let digest = sha256(`SB4_KEY_GEN|${normPlan}|${normExp}|${normNonce}|${cleanStoreId}|${sealSalt}|${masterPepper}`);
-  for (let i = 0; i < 2048; i++) {
-    digest = sha256(`${digest}|${i}|${normNonce}|${cleanStoreId}`);
-  }
-  const sig = digest.slice(0, 12).toUpperCase();
-  return `SB4-${normPlan}-${normExp}-${normNonce}-${sig}`;
 }
 
 function verifyPaddleSignature(rawBody, signatureHeader, webhookSecret, toleranceSec = 300) {
@@ -159,186 +167,348 @@ function verifyPaddleSignature(rawBody, signatureHeader, webhookSecret, toleranc
   });
 }
 
-function addDaysYyyyMmDd(days) {
-  const d = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
-  const y = d.getUTCFullYear();
-  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(d.getUTCDate()).padStart(2, "0");
-  return `${y}${m}${day}`;
-}
-
-function detectPlan(txData) {
-  const items = Array.isArray(txData?.items) ? txData.items : [];
-  for (const item of items) {
-    const pId = item?.price?.id || item?.price_id || "";
-    const interval = item?.price?.billing_cycle?.interval || "";
-    if (pId === MONTHLY_PRICE_ID || interval === "month") return "MONTHLY";
-    if (pId === YEARLY_PRICE_ID || interval === "year") return "YEARLY";
-  }
-  return null; // Unknown plan -> route to owner alert instead of guessing YEARLY
-}
-
-async function fetchPaddleCustomerEmail(customerId) {
+async function fetchPaddleJson(path) {
   const apiKey = getApiKey();
-  if (!apiKey || !customerId) return "";
-  try {
-    const res = await fetch(`${PADDLE_API_BASE}/customers/${encodeURIComponent(customerId)}`, {
-      headers: { Authorization: `Bearer ${apiKey}` },
-      signal: AbortSignal.timeout(5000)
-    });
-    if (!res.ok) return "";
-    const json = await res.json();
-    return json?.data?.email || "";
-  } catch (err) {
-    console.error("Failed to fetch Paddle customer email:", err.message);
-    return "";
-  }
-}
-
-async function sendResendEmail({ to, bcc, subject, html }) {
-  const apiKey = String(process.env.RESEND_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  if (!apiKey) {
-    if (IS_SANDBOX) {
-      console.warn(`[SANDBOX MOCK EMAIL] Would send "${subject}" to ${[].concat(to).join(", ")}`);
-      return { mocked: true };
-    }
-    throw new Error("RESEND_API_KEY is not configured in Netlify Functions environment");
-  }
-  const from = String(process.env.RESEND_FROM_EMAIL || "").trim().replace(/^["']|["']$/g, "")
-    || "Smart Billing <license@smartbillinginvoice.in>";
-  const payload = { from, to: Array.isArray(to) ? to : [to], subject, html };
-  if (bcc) payload.bcc = Array.isArray(bcc) ? bcc : [bcc];
-
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
+  if (!apiKey) return null;
+  const res = await fetch(`${PADDLE_API_BASE}${path}`, {
     headers: {
       Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json"
+      Accept: "application/json"
     },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(10000)
+    signal: AbortSignal.timeout(8000)
   });
   if (!res.ok) {
-    const errText = await res.text();
-    console.error(`Resend API failure (status=${res.status}, from=${from}):`, errText);
-    throw new Error(`Resend API error ${res.status}: ${errText}`);
+    console.warn(`Paddle API ${path} returned HTTP ${res.status}`);
+    return null;
   }
   return res.json();
 }
 
-exports.handler = async function (event) {
-  if (event.httpMethod !== "POST") {
-    return { statusCode: 405, headers: JSON_HEADERS, body: JSON.stringify({ error: "Method Not Allowed" }) };
+async function resolveBuyerEmail(txnData) {
+  const direct = txnData?.customer?.email || txnData?.billing_details?.email || txnData?.checkout?.customer?.email || "";
+  if (EMAIL_REGEX.test(String(direct).trim())) return String(direct).trim().toLowerCase();
+  if (txnData?.customer_id) {
+    const cust = await fetchPaddleJson(`/customers/${encodeURIComponent(txnData.customer_id)}`);
+    const fetched = cust?.data?.email || "";
+    if (EMAIL_REGEX.test(String(fetched).trim())) return String(fetched).trim().toLowerCase();
+  }
+  return "";
+}
+
+function detectPlanFromTransaction(txnData) {
+  const items = Array.isArray(txnData?.items) ? txnData.items : [];
+  for (const it of items) {
+    const pid = it?.price?.id || it?.price_id || "";
+    if (MONTHLY_PRICE_ID && pid === MONTHLY_PRICE_ID) return { plan: "MONTHLY", days: 31 };
+    if (YEARLY_PRICE_ID && pid === YEARLY_PRICE_ID) return { plan: "YEARLY", days: 366 };
+    const interval = String(it?.price?.billing_cycle?.interval || "").toLowerCase();
+    if (interval === "month") return { plan: "MONTHLY", days: 31 };
+    if (interval === "year") return { plan: "YEARLY", days: 366 };
+  }
+  return { plan: "YEARLY", days: 366 };
+}
+
+async function sendResendEmail({ to, subject, html, text }) {
+  const resendKey = String(process.env.RESEND_API_KEY || "").trim();
+  if (!resendKey) {
+    throw new Error("RESEND_API_KEY is not configured in Netlify Functions environment");
+  }
+  const fromAddr = String(process.env.RESEND_FROM_EMAIL || "Smart Billing POS <license@smartbillinginvoice.in>").trim();
+  const replyTo = String(process.env.OWNER_SUPPORT_EMAIL || "smartpocketledger@gmail.com").trim();
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${resendKey}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      from: fromAddr,
+      to: Array.isArray(to) ? to : [to],
+      reply_to: replyTo,
+      subject,
+      html,
+      text
+    }),
+    signal: AbortSignal.timeout(10000)
+  });
+
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(`Resend HTTP ${res.status}: ${body.slice(0, 300)}`);
+  }
+  return res.json();
+}
+
+// Automatically append refunded buyer Store ID and/or deterministic referral BON5 tag to revoked-keys.json in GitHub
+async function appendToGitHubRevokedKeys({ addStoreIds = [], addLicenseIds = [], reason = "Paddle Refund" }) {
+  const ghToken = String(process.env.GITHUB_REVOCATION_TOKEN || "").trim();
+  const ghRepo = String(process.env.GITHUB_REVOCATION_REPO || "").trim(); // e.g. "username/smartbillinginvoice-web"
+  const ghBranch = String(process.env.GITHUB_REVOCATION_BRANCH || "main").trim();
+
+  if (!ghToken || !ghRepo) {
+    return { committed: false, skippedReason: "GITHUB_REVOCATION_TOKEN or GITHUB_REVOCATION_REPO not configured" };
   }
 
-  const cidrs = await getPaddleWebhookCidrs();
-  if (!cidrs) {
-    return { statusCode: 503, headers: JSON_HEADERS, body: JSON.stringify({ error: "Allowlist unavailable" }) };
+  const fileUrl = `https://api.github.com/repos/${ghRepo}/contents/revoked-keys.json?ref=${encodeURIComponent(ghBranch)}`;
+  const headers = {
+    Authorization: `Bearer ${ghToken}`,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "smartbillinginvoice-webhook"
+  };
+
+  const getRes = await fetch(fileUrl, { headers, signal: AbortSignal.timeout(8000) });
+  if (!getRes.ok) {
+    throw new Error(`GitHub GET revoked-keys.json failed: HTTP ${getRes.status}`);
   }
-  const clientIp = getClientIp(event.headers);
-  if (!ipInCidrs(clientIp, cidrs)) {
-    console.warn(`Rejected webhook from non-Paddle IP: ${clientIp || "unknown"}`);
-    return { statusCode: 403, headers: JSON_HEADERS, body: JSON.stringify({ error: "Forbidden" }) };
+  const fileMeta = await getRes.json();
+  const currentContent = Buffer.from(fileMeta.content || "", "base64").toString("utf8");
+  const json = JSON.parse(currentContent || "{}");
+
+  const licSet = new Set(Array.isArray(json.revokedLicenseIds) ? json.revokedLicenseIds.map((x) => String(x).toUpperCase()) : []);
+  const sidSet = new Set(Array.isArray(json.revokedStoreIds) ? json.revokedStoreIds.map((x) => String(x).toUpperCase()) : []);
+
+  let changed = false;
+  for (const s of addStoreIds) {
+    const clean = String(s || "").trim().toUpperCase();
+    if (clean && !sidSet.has(clean)) { sidSet.add(clean); changed = true; }
+  }
+  for (const l of addLicenseIds) {
+    const clean = String(l || "").trim().toUpperCase();
+    if (clean && !licSet.has(clean)) { licSet.add(clean); changed = true; }
+  }
+
+  if (!changed) {
+    return { committed: false, alreadyRevoked: true };
+  }
+
+  const updatedObj = {
+    version: Number(json.version) || 1,
+    updatedAt: new Date().toISOString(),
+    note: json.note || "Revoked Store IDs and License/Bonus IDs.",
+    revokedLicenseIds: Array.from(licSet),
+    revokedStoreIds: Array.from(sidSet)
+  };
+  const encoded = Buffer.from(JSON.stringify(updatedObj, null, 2) + "\n", "utf8").toString("base64");
+
+  const putRes = await fetch(`https://api.github.com/repos/${ghRepo}/contents/revoked-keys.json`, {
+    method: "PUT",
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: `Auto-revoke on ${reason}`,
+      content: encoded,
+      sha: fileMeta.sha,
+      branch: ghBranch
+    }),
+    signal: AbortSignal.timeout(8000)
+  });
+
+  if (!putRes.ok) {
+    const errTxt = await putRes.text().catch(() => "");
+    throw new Error(`GitHub PUT revoked-keys.json failed: HTTP ${putRes.status} ${errTxt.slice(0, 200)}`);
+  }
+  return { committed: true, revokedStoreIds: addStoreIds, revokedLicenseIds: addLicenseIds };
+}
+
+async function handleTransactionCompleted(txnData) {
+  const ownerEmail = String(process.env.OWNER_SUPPORT_EMAIL || "smartpocketledger@gmail.com").trim();
+  const txnId = String(txnData?.id || "").trim();
+  const customData = txnData?.custom_data || {};
+  const storeId = String(customData.storeId || customData.store_id || "").trim().toUpperCase();
+  const referredBy = String(customData.referredBy || customData.referred_by || "").trim().toUpperCase();
+  const referrerEmailRaw = String(customData.referrerEmail || customData.referrer_email || "").trim().toLowerCase();
+  const referrerEmail = EMAIL_REGEX.test(referrerEmailRaw) ? referrerEmailRaw : "";
+  const buyerEmail = await resolveBuyerEmail(txnData);
+  const { plan, days } = detectPlanFromTransaction(txnData);
+
+  const expiryDate = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+  const expiryYyyyMmDd = formatUtcYyyyMmDd(expiryDate);
+  const expiryReadable = `${expiryYyyyMmDd.slice(0, 4)}-${expiryYyyyMmDd.slice(4, 6)}-${expiryYyyyMmDd.slice(6, 8)}`;
+
+  // 1. Fulfill Buyer's Primary License Key
+  if (STORE_ID_REGEX.test(storeId) && buyerEmail) {
+    const sb5Key = generateSb5LicenseKey({ storeId, plan, expiryYyyyMmDd });
+    await sendResendEmail({
+      to: buyerEmail,
+      subject: `Your Smart Retail POS License Key (${plan} — ${storeId})`,
+      html: `
+        <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#0f172a;color:#f1f5f9;border-radius:16px;">
+          <h2 style="margin:0 0 8px;color:#2dd4bf;">Smart Billing &amp; Retail POS — License Activated</h2>
+          <p style="font-size:14px;color:#cbd5e1;">Thank you for upgrading to <strong>${escapeHtml(plan)} Pro</strong>. Your store-bound ECDSA <code>SB5</code> license key is ready:</p>
+          <div style="background:#020617;border:1px dashed #334155;border-radius:12px;padding:14px;margin:16px 0;font-family:monospace;font-size:13px;color:#fcd34d;word-break:break-all;">${escapeHtml(sb5Key)}</div>
+          <p style="font-size:13px;color:#cbd5e1;"><strong>Store ID:</strong> <code>${escapeHtml(storeId)}</code><br><strong>Valid Until:</strong> ${escapeHtml(expiryReadable)}<br><strong>Order Ref:</strong> ${escapeHtml(txnId)}</p>
+          <ol style="font-size:13px;color:#e2e8f0;padding-left:18px;line-height:1.6;">
+            <li>Open <a href="https://smartretailergrocery.netlify.app" style="color:#2dd4bf;">smartretailergrocery.netlify.app</a> on your shop device.</li>
+            <li>Tap <strong>Plans / Manage Subscription</strong>.</li>
+            <li>Paste your <code>SB5</code> key into <strong>Step 3</strong> and tap <strong>Verify &amp; Activate</strong>.</li>
+          </ol>
+          <p style="font-size:12px;color:#94a3b8;margin-top:20px;">Need help? Reply to this email or write to ${escapeHtml(ownerEmail)}.</p>
+        </div>
+      `,
+      text: `Smart Billing & Retail POS (${plan} Pro)\nStore ID: ${storeId}\nValid Until: ${expiryReadable}\nOrder Ref: ${txnId}\n\nYour SB5 License Key:\n${sb5Key}\n\nActivate at https://smartretailergrocery.netlify.app -> Plans -> Step 3 -> Verify & Activate.`
+    });
+  } else {
+    // Buyer checked out without a Store ID — alert owner for manual handover
+    await sendResendEmail({
+      to: ownerEmail,
+      subject: `[Action Required] Paddle Paid Order Missing Store ID (${txnId})`,
+      html: `<p>A paid <strong>${escapeHtml(plan)}</strong> order completed without a valid Store ID.</p><p><strong>Txn:</strong> ${escapeHtml(txnId)}<br><strong>Buyer Email:</strong> ${escapeHtml(buyerEmail || "Unknown")}<br><strong>Provided Store ID:</strong> ${escapeHtml(storeId || "(blank)")}</p><p>Reply to the buyer to request their <code>RTL-XXXX-XXXX</code> Store ID and issue their key using your personal SB5 generator.</p>`,
+      text: `Paid ${plan} order missing Store ID.\nTxn: ${txnId}\nBuyer Email: ${buyerEmail || "Unknown"}\nStore ID: ${storeId || "(blank)"}`
+    });
+  }
+
+  // 2. Automated Stackable BONUS30 Referral Fulfillment (Strict Self-Referral Block)
+  if (STORE_ID_REGEX.test(referredBy) && referredBy !== storeId && txnId) {
+    const bonusNonce = getDeterministicBonusNonce(txnId);
+    const redeemByYyyyMmDd = formatUtcYyyyMmDd(new Date(Date.now() + 365 * 24 * 60 * 60 * 1000));
+    const bonusKey = generateSb5LicenseKey({
+      storeId: referredBy,
+      plan: "BONUS30",
+      expiryYyyyMmDd: redeemByYyyyMmDd,
+      nonce: bonusNonce
+    });
+    const bonusRevTag = getDeterministicBonusRevocationTag(referredBy, txnId);
+
+    if (referrerEmail) {
+      await sendResendEmail({
+        to: referrerEmail,
+        subject: `🎁 You Earned +30 Free Days! Stackable Referral Key (${referredBy})`,
+        html: `
+          <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#0f172a;color:#f1f5f9;border-radius:16px;">
+            <h2 style="margin:0 0 8px;color:#fbbf24;">You Earned +30 Free Days!</h2>
+            <p style="font-size:14px;color:#cbd5e1;">A fellow shopkeeper just subscribed using your referral link! Here is your <strong>stackable +30-day bonus key</strong> bound to <code>${escapeHtml(referredBy)}</code>:</p>
+            <div style="background:#020617;border:1px dashed #334155;border-radius:12px;padding:14px;margin:16px 0;font-family:monospace;font-size:13px;color:#fcd34d;word-break:break-all;">${escapeHtml(bonusKey)}</div>
+            <p style="font-size:13px;color:#cbd5e1;">This key automatically <strong>stacks +30 days onto your current expiry date</strong> (whether you are on a Free Trial, Monthly, or Annual Pro plan). Refer 10 shops to stack +300 free days!</p>
+            <ol style="font-size:13px;color:#e2e8f0;padding-left:18px;line-height:1.6;">
+              <li>Open <a href="https://smartretailergrocery.netlify.app" style="color:#2dd4bf;">smartretailergrocery.netlify.app</a>.</li>
+              <li>Tap <strong>Plans / Manage Subscription</strong>.</li>
+              <li>Paste the <code>SB5-BONUS30</code> key into <strong>Step 3</strong> and tap <strong>Verify &amp; Activate</strong>.</li>
+            </ol>
+            <p style="font-size:11px;color:#94a3b8;margin-top:16px;">Note: If the referred order is refunded within the 14-day refund window, these +30 bonus days are automatically reversed while your own paid plan remains unaffected. Ref: ${escapeHtml(bonusRevTag)}</p>
+          </div>
+        `,
+        text: `You Earned +30 Free Days on Smart Retail POS!\nStore ID: ${referredBy}\nStackable SB5-BONUS30 Key:\n${bonusKey}\n\nPaste into Plans -> Step 3 -> Verify & Activate. It adds +30 days on top of your current expiry date. Ref: ${bonusRevTag}`
+      });
+    } else {
+      // Buyer entered referredBy manually without referrerEmail in link -> send pre-signed key to owner
+      await sendResendEmail({
+        to: ownerEmail,
+        subject: `[Referral Ready to Forward] +30d BONUS30 Key for ${referredBy}`,
+        html: `<p>Order <code>${escapeHtml(txnId)}</code> (Buyer: <code>${escapeHtml(storeId || "N/A")}</code>) credited referrer <code>${escapeHtml(referredBy)}</code>, but no referrer email was in the checkout link.</p><p><strong>Pre-signed Stackable Key:</strong><br><code>${escapeHtml(bonusKey)}</code></p><p><strong>Revocation Tag:</strong> <code>${escapeHtml(bonusRevTag)}</code></p>`,
+        text: `Referral earned for ${referredBy} (Order ${txnId}).\nPre-signed BONUS30 key:\n${bonusKey}\nRevocation Tag: ${bonusRevTag}`
+      });
+    }
+  }
+}
+
+async function handleAdjustmentEvent(adjData) {
+  const ownerEmail = String(process.env.OWNER_SUPPORT_EMAIL || "smartpocketledger@gmail.com").trim();
+  const action = String(adjData?.action || "").toLowerCase();
+  const status = String(adjData?.status || "").toLowerCase();
+  const txnId = String(adjData?.transaction_id || "").trim();
+
+  if (!["refund", "chargeback"].includes(action)) {
+    return { ignored: true, reason: `action=${action}` };
+  }
+  if (status && status !== "approved") {
+    return { ignored: true, reason: `status=${status} (waiting for approved)` };
+  }
+  if (!txnId) {
+    return { ignored: true, reason: "missing transaction_id" };
+  }
+
+  const txnResp = await fetchPaddleJson(`/transactions/${encodeURIComponent(txnId)}`);
+  const customData = txnResp?.data?.custom_data || {};
+  const buyerStoreId = String(customData.storeId || customData.store_id || "").trim().toUpperCase();
+  const referredBy = String(customData.referredBy || customData.referred_by || "").trim().toUpperCase();
+
+  const addStoreIds = STORE_ID_REGEX.test(buyerStoreId) ? [buyerStoreId] : [];
+  const addLicenseIds = [];
+  if (STORE_ID_REGEX.test(referredBy) && referredBy !== buyerStoreId) {
+    const bonusTag = getDeterministicBonusRevocationTag(referredBy, txnId);
+    if (bonusTag) addLicenseIds.push(bonusTag);
+  }
+
+  let ghResult = { committed: false, skippedReason: "no IDs found" };
+  if (addStoreIds.length > 0 || addLicenseIds.length > 0) {
+    ghResult = await appendToGitHubRevokedKeys({
+      addStoreIds,
+      addLicenseIds,
+      reason: `Paddle ${action} (${txnId})`
+    });
+  }
+
+  await sendResendEmail({
+    to: ownerEmail,
+    subject: `[Auto-Revoke ${ghResult.committed ? "DONE" : "ACTION"}] Paddle ${action.toUpperCase()} (${txnId})`,
+    html: `
+      <p>A Paddle <strong>${escapeHtml(action)}</strong> was approved for transaction <code>${escapeHtml(txnId)}</code>.</p>
+      <p><strong>Buyer Store ID to revoke:</strong> <code>${escapeHtml(addStoreIds.join(", ") || "None found")}</code><br>
+      <strong>Referral Bonus Tag to subtract (-30d):</strong> <code>${escapeHtml(addLicenseIds.join(", ") || "None")}</code></p>
+      <p><strong>GitHub Auto-Commit Status:</strong> ${ghResult.committed ? "✅ Automatically committed to revoked-keys.json" : escapeHtml(ghResult.alreadyRevoked ? "Already revoked" : (ghResult.skippedReason || "Manual update required"))}</p>
+    `,
+    text: `Paddle ${action} approved for ${txnId}.\nRevoke Store IDs: ${addStoreIds.join(", ") || "None"}\nRevoke Bonus Tags: ${addLicenseIds.join(", ") || "None"}\nGitHub Auto-Commit: ${ghResult.committed ? "DONE" : (ghResult.skippedReason || "Skipped")}`
+  });
+
+  return { revoked: ghResult.committed, addStoreIds, addLicenseIds };
+}
+
+exports.handler = async function handler(event) {
+  if (event.httpMethod !== "POST") {
+    return { statusCode: 405, headers: JSON_HEADERS, body: JSON.stringify({ error: "Method not allowed" }) };
   }
 
   const rawBody = event.isBase64Encoded
     ? Buffer.from(event.body || "", "base64").toString("utf8")
-    : (event.body || "");
+    : String(event.body || "");
 
-  const sigHeader = event.headers["paddle-signature"] || event.headers["Paddle-Signature"] || "";
+  const headers = event.headers || {};
+  const sigHeader = headers["paddle-signature"] || headers["Paddle-Signature"] || "";
   const webhookSecret = getWebhookSecret();
-  if (!webhookSecret) {
-    console.error("PADDLE_WEBHOOK_SECRET missing or invalid; rejecting webhook.");
-  }
 
   if (!verifyPaddleSignature(rawBody, sigHeader, webhookSecret)) {
-    return { statusCode: 401, headers: JSON_HEADERS, body: JSON.stringify({ error: "Invalid Paddle-Signature" }) };
+    console.warn("Invalid Paddle webhook signature");
+    return { statusCode: 401, headers: JSON_HEADERS, body: JSON.stringify({ error: "Invalid webhook signature" }) };
+  }
+
+  // Optional IP CIDR allow-list check (fail-open only if Paddle /ips is temporarily unreachable)
+  const clientIp = getClientIp(headers);
+  if (clientIp && !IS_SANDBOX) {
+    const cidrs = await getPaddleWebhookCidrs();
+    if (Array.isArray(cidrs) && cidrs.length > 0 && !ipInCidrs(clientIp, cidrs)) {
+      console.warn("Blocked webhook from non-Paddle IP:", clientIp);
+      return { statusCode: 403, headers: JSON_HEADERS, body: JSON.stringify({ error: "Unauthorized source IP" }) };
+    }
   }
 
   let payload;
   try {
     payload = JSON.parse(rawBody);
-  } catch {
-    return { statusCode: 400, headers: JSON_HEADERS, body: JSON.stringify({ error: "Invalid JSON" }) };
+  } catch (_) {
+    return { statusCode: 400, headers: JSON_HEADERS, body: JSON.stringify({ error: "Invalid JSON payload" }) };
   }
 
-  console.log(`Paddle webhook received: ${payload.event_type} (${payload.data?.id || "no id"})`);
-
-  if (payload.event_type !== "transaction.completed") {
-    return {
-      statusCode: 200,
-      headers: JSON_HEADERS,
-      body: JSON.stringify({ ok: true, ignored: payload.event_type || "unknown" })
-    };
-  }
-
-  const tx = payload.data || {};
-  const txId = tx.id || "unknown";
-  const plan = detectPlan(tx);
-  const storeIdRaw = tx.custom_data?.storeActivationId || tx.custom_data?.store_activation_id || "";
-  const storeId = String(storeIdRaw).trim().toUpperCase();
-  const isValidStoreId = /^RTL-[0-9A-F]{4}-[0-9A-F]{4}$/.test(storeId);
-
-  const referredByRaw = tx.custom_data?.referredByStoreId || tx.custom_data?.referred_by_store_id || "";
-  const referredBy = String(referredByRaw).trim().toUpperCase();
-  const isRecurringRenewal = tx.origin === "subscription_recurring";
-  const referralHtml = referredBy && !isRecurringRenewal
-    ? `<p style="padding:10px;background:#fef3c7;border-radius:6px;color:#92400e;"><strong>Referral Alert:</strong> Referred by Store ID <code>${escapeHtml(referredBy)}</code> &mdash; issue +30-day bonus SB5 key.</p>`
-    : "";
-
-  let customerEmail = tx.customer?.email || tx.details?.customer?.email || "";
-  if (!customerEmail && tx.customer_id) {
-    customerEmail = await fetchPaddleCustomerEmail(tx.customer_id);
-  }
-
-  const ownerEmail = String(process.env.OWNER_ALERT_EMAIL || "").trim() || "smartpocketledger@gmail.com";
-  const hasSb5PrivateKey = Boolean(normalizePem(process.env.SB5_PRIVATE_KEY_PEM));
+  const eventType = String(payload?.event_type || "");
+  const data = payload?.data || {};
+  console.log(`Paddle webhook received: ${eventType} (${data?.id || "no-id"})`);
 
   try {
-    if (plan && isValidStoreId && hasSb5PrivateKey && customerEmail) {
-      const expiryYyyyMmDd = addDaysYyyyMmDd(plan === "MONTHLY" ? 32 : 367);
-      const licenseKey = generateSb5LicenseKey({ storeId, plan, expiryYyyyMmDd });
-      await sendResendEmail({
-        to: customerEmail,
-        bcc: ownerEmail,
-        subject: `Your Smart Billing & Retail POS Pro License Key (${storeId})`,
-        html: `
-          <h2>Thank you for subscribing to Smart Billing &amp; Retail POS!</h2>
-          <p>Your <strong>${escapeHtml(plan)}</strong> Pro license is ready.</p>
-          <p><strong>Store Activation ID:</strong> <code>${escapeHtml(storeId)}</code><br/>
-          <strong>Valid Until:</strong> ${escapeHtml(expiryYyyyMmDd)}<br/>
-          <strong>License Key:</strong></p>
-          <pre style="padding:12px;background:#f1f5f9;border-radius:8px;font-size:15px;word-break:break-all;white-space:pre-wrap;">${escapeHtml(licenseKey)}</pre>
-          <p>Open your POS app at <a href="https://smartretailergrocery.netlify.app">smartretailergrocery.netlify.app</a>, go to <strong>Manage Subscription / Enter License Key</strong>, paste the key above, and tap <strong>Verify &amp; Activate</strong>.</p>
-          <p style="font-size:12px;color:#64748b;">Transaction ID: ${escapeHtml(txId)}</p>
-          ${referralHtml}
-        `
-      });
-      return { statusCode: 200, headers: JSON_HEADERS, body: JSON.stringify({ ok: true, issued: true, keyVersion: "SB5", storeId, plan, referredBy: referredBy || null }) };
-    } else {
-      const missingNote = !hasSb5PrivateKey
-        ? "<p style=\"color:#b91c1c;\"><strong>Setup Note:</strong> <code>SB5_PRIVATE_KEY_PEM</code> is not yet set in Netlify Environment Variables, so automatic SB5 signing was skipped.</p>"
-        : "";
-      await sendResendEmail({
-        to: ownerEmail,
-        subject: `[Action Needed] Paddle Payment Completed (${txId})`,
-        html: `
-          <h3>Paddle Payment Received</h3>
-          <p><strong>Transaction ID:</strong> ${escapeHtml(txId)}<br/>
-          <strong>Plan:</strong> ${escapeHtml(plan || "UNKNOWN — check Paddle dashboard")}<br/>
-          <strong>Customer Email:</strong> ${escapeHtml(customerEmail || "Not provided (check Paddle dashboard)")}<br/>
-          <strong>Store Activation ID:</strong> ${escapeHtml(storeId || "Not entered at checkout")}</p>
-          ${missingNote}
-          ${referralHtml}
-          <p>Generate the <strong>SB5</strong> key in your Owner Private Key Generator (v4.5) once verified.</p>
-        `
-      });
-      return { statusCode: 200, headers: JSON_HEADERS, body: JSON.stringify({ ok: true, issued: false, fallbackAlertSent: true, referredBy: referredBy || null }) };
+    if (eventType === "transaction.completed") {
+      await handleTransactionCompleted(data);
+    } else if (eventType === "adjustment.created" || eventType === "adjustment.updated") {
+      await handleAdjustmentEvent(data);
     }
+    return { statusCode: 200, headers: JSON_HEADERS, body: JSON.stringify({ ok: true, eventType }) };
   } catch (err) {
     console.error("Webhook fulfillment error:", err);
-    return { statusCode: 500, headers: JSON_HEADERS, body: JSON.stringify({ error: "Fulfillment error", detail: err.message }) };
+    return { statusCode: 500, headers: JSON_HEADERS, body: JSON.stringify({ error: err.message || "Fulfillment failed" }) };
   }
 };
 
-exports._test = { generateSb5LicenseKey, generateStoreBoundKey, verifyPaddleSignature, detectPlan, ipInCidrs, escapeHtml };
+exports._test = {
+  generateSb5LicenseKey,
+  getDeterministicBonusNonce,
+  getDeterministicBonusRevocationTag,
+  verifyPaddleSignature
+};
