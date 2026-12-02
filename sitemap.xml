@@ -1,10 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://smartbillinginvoice.in/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://smartbillinginvoice.in/pos-receipt-qr.webp</image:loc>
+      <image:title>Smart Retail POS Tax Invoice with UPI QR Code and Bluetooth Print Toolbar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://smartbillinginvoice.in/pos-checkout.webp</image:loc>
+      <image:title>1-Tap Quick Add Retail Catalog and 4-Mode Barcode Scanner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://smartbillinginvoice.in/pos-thermal.webp</image:loc>
+      <image:title>80mm Thermal and Bluetooth RawBT Receipt Mode with UPI QR</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://smartbillinginvoice.in/pos-dashboard.webp</image:loc>
+      <image:title>Smart Retail POS Counter Dashboard and Customer Credit Khata Tracker</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://smartbillinginvoice.in/pos-catalog.webp</image:loc>
+      <image:title>Retail Goods Inventory and EAN-13 Barcode Catalog</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://smartbillinginvoice.in/pos-gst-slabs.webp</image:loc>
+      <image:title>Global GST and VAT Tax Slabs Configurator for 12 Countries</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://smartbillinginvoice.in/pricing.html</loc>
