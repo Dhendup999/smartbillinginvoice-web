@@ -12,6 +12,15 @@
 /hotel-billing   /hotel-billing.html    301
 /garment         /garment-pos.html      301
 /garment-pos     /garment-pos.html      301
+/pharmacy        /pharmacy-pos.html     301
+/medical         /pharmacy-pos.html     301
+/pharmacy-pos    /pharmacy-pos.html     301
+/electronics     /electronics-pos.html  301
+/hardware        /electronics-pos.html  301
+/electronics-pos /electronics-pos.html  301
+/gym             /gym-salon-pos.html    301
+/salon           /gym-salon-pos.html    301
+/gym-salon-pos   /gym-salon-pos.html    301
 /cash-memo       /cash-memo-app.html    301
 /cash-memo-app   /cash-memo-app.html    301
 /terms           /terms.html            301

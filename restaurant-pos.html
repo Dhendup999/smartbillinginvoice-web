@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Restaurant, Cafe & Dhaba POS Billing App (v4.5.1) | Smart Billing</title>
-  <meta name="description" content="Fast 100% offline POS billing app for restaurants, cafes, bakeries, tea stalls, and dhabas. Print 80mm Bluetooth thermal bills, split Cash + UPI, track daily profit, and export GST or 0% Cash Memo receipts. 60 days free.">
-  <meta name="keywords" content="restaurant billing app offline, cafe pos software india, dhaba thermal bill app, bakery billing software, 80mm bluetooth thermal receipt app">
+  <title>Restaurant, Cafe & Dhaba POS Billing App with KOT (v4.5.2) | Smart Billing</title>
+  <meta name="description" content="100% offline POS billing app for restaurants, cafes, bakeries & dhabas. Hold table orders, print Kitchen Order Tickets (KOT) without prices, 80mm Bluetooth thermal receipts & split Cash/UPI. 60 days free.">
+  <meta name="keywords" content="restaurant billing app offline, cafe pos software india, dhaba thermal bill app, kot print app android, bakery billing software">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0f172a">
   <link rel="canonical" href="https://smartbillinginvoice.in/restaurant-pos.html">
@@ -13,13 +13,13 @@
   <link rel="apple-touch-icon" href="/icon-192.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Smart Billing &amp; Retail POS">
-  <meta property="og:title" content="Restaurant, Cafe & Dhaba POS Billing App (v4.5.1) | Smart Billing">
-  <meta property="og:description" content="Fast 100% offline POS billing app for restaurants, cafes, bakeries, tea stalls, and dhabas. Print 80mm Bluetooth thermal bills, split Cash + UPI, track daily profit, and export GST or 0% Cash Memo receipts. 60 days free.">
+  <meta property="og:title" content="Restaurant, Cafe & Dhaba POS Billing App with KOT (v4.5.2) | Smart Billing">
+  <meta property="og:description" content="100% offline POS billing app for restaurants, cafes, bakeries & dhabas. Hold table orders, print Kitchen Order Tickets (KOT) without prices, 80mm Bluetooth thermal receipts & split Cash/UPI. 60 days free.">
   <meta property="og:url" content="https://smartbillinginvoice.in/restaurant-pos.html">
   <meta property="og:image" content="https://smartbillinginvoice.in/icon-512.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Restaurant, Cafe & Dhaba POS Billing App (v4.5.1) | Smart Billing">
-  <meta name="twitter:description" content="Fast 100% offline POS billing app for restaurants, cafes, bakeries, tea stalls, and dhabas. Print 80mm Bluetooth thermal bills, split Cash + UPI, track daily profit, and export GST or 0% Cash Memo receipts. 60 days free.">
+  <meta name="twitter:title" content="Restaurant, Cafe & Dhaba POS Billing App with KOT (v4.5.2) | Smart Billing">
+  <meta name="twitter:description" content="100% offline POS billing app for restaurants, cafes, bakeries & dhabas. Hold table orders, print Kitchen Order Tickets (KOT) without prices, 80mm Bluetooth thermal receipts & split Cash/UPI. 60 days free.">
   <meta name="twitter:image" content="https://smartbillinginvoice.in/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +66,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://smartbillinginvoice.in/restaurant-pos.html#software",
       "name": "Smart Grocery & Retail POS",
-      "softwareVersion": "4.5.1",
+      "softwareVersion": "4.5.2",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux, Web PWA",
       "url": "https://smartbillinginvoice.in/restaurant-pos.html",
@@ -76,7 +76,7 @@
         "https://smartbillinginvoice.in/pos-thermal.webp",
         "https://smartbillinginvoice.in/pos-checkout.webp"
       ],
-      "description": "Fast 100% offline POS billing app for restaurants, cafes, bakeries, tea stalls, and dhabas. Print 80mm Bluetooth thermal bills, split Cash + UPI, track daily profit, and export GST or 0% Cash Memo receipts. 60 days free.",
+      "description": "100% offline POS billing app for restaurants, cafes, bakeries & dhabas. Hold table orders, print Kitchen Order Tickets (KOT) without prices, 80mm Bluetooth thermal receipts & split Cash/UPI. 60 days free.",
       "publisher": {
         "@id": "https://smartbillinginvoice.in/#organization"
       },
@@ -113,6 +113,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Can it print Kitchen Order Tickets (KOT) without prices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes—click Print KOT on the counter bar (or from any Held Table order) to print a monospace kitchen slip showing only items, quantities, and kitchen notes."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Does it support 5% restaurant GST or 0% Cash Memo?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -121,18 +129,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do I need an expensive touch-screen POS terminal?",
+          "name": "Can I hold multiple running table orders at once?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No—any existing Android phone, iPhone, tablet, or Windows/Mac laptop works out of the box as an installable offline app."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I print on a 58mm or 80mm Bluetooth thermal printer?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes—pair your Bluetooth thermal printer with the free RawBT app on Android and tap BT Print on any receipt preview."
+            "text": "Yes—tap Hold Bill to park as many tables or takeaway orders as needed and resume any order in 1 tap when the guest is ready to pay."
           }
         }
       ]
@@ -155,7 +155,7 @@
         <img src="/icon-192.png" alt="Smart Billing POS" width="36" height="36" class="w-9 h-9 rounded-xl border border-teal-500/30">
         <div>
           <span class="font-extrabold text-sm sm:text-base text-white leading-none block">Smart Billing <span class="text-teal-400">POS</span></span>
-          <span class="text-[10px] font-mono text-slate-400">v4.5.1 Offline PWA</span>
+          <span class="text-[10px] font-mono text-slate-400">v4.5.2 Offline PWA</span>
         </div>
       </a>
       <nav aria-label="Primary Navigation" class="flex items-center space-x-3 sm:space-x-4 text-xs font-semibold text-slate-300">
@@ -177,8 +177,8 @@
 
     <section class="text-center space-y-4">
       <span class="inline-block bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-bold px-3.5 py-1 rounded-full">Restaurants • Cafes • Bakeries • Dhabas</span>
-      <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">Fast Restaurant, Cafe &amp; Dhaba POS Billing App</h1>
-      <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">Generate quick counter bills in seconds without expensive monthly POS hardware. Works 100% offline on any Android phone, tablet, or counter PC with built-in Restaurant/Cafe preset.</p>
+      <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">Fast Restaurant, Cafe &amp; Dhaba POS with KOT</h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">Hold running table orders, print Kitchen Order Tickets (KOT) with zero prices, and ring up 80mm thermal counter bills in seconds—100% offline on any Android phone, tablet, or counter PC.</p>
       <div class="flex flex-wrap justify-center gap-3 pt-3">
         <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-2xl transition shadow-lg shadow-emerald-500/20">
           Launch 60-Day Free Trial &rarr;
@@ -192,27 +192,27 @@
 
     <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
       <div class="bg-slate-900/90 border border-slate-800 hover:border-teal-500/40 rounded-2xl p-5 space-y-2 transition">
+        <div class="flex items-center space-x-2 text-teal-400 font-bold text-sm"><i class="fa-solid fa-circle-check"></i><span>Hold Table Orders &amp; Print KOT</span></div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Park running dine-in orders by Table No. and print clean Kitchen Order Tickets (KOT) showing quantities and kitchen notes—without prices.</p>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 hover:border-teal-500/40 rounded-2xl p-5 space-y-2 transition">
         <div class="flex items-center space-x-2 text-teal-400 font-bold text-sm"><i class="fa-solid fa-circle-check"></i><span>1-Tap Menu Item Billing</span></div>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Pin your top-selling dishes, thalis, combos, and beverages for instant 1-tap counter checkout with Plate, Cup, Bowl, and Portion units.</p>
       </div>
       <div class="bg-slate-900/90 border border-slate-800 hover:border-teal-500/40 rounded-2xl p-5 space-y-2 transition">
-        <div class="flex items-center space-x-2 text-teal-400 font-bold text-sm"><i class="fa-solid fa-circle-check"></i><span>80mm Thermal Counter Receipts</span></div>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Print clear customer bills and kitchen counter slips fast via Android Bluetooth (RawBT) or USB thermal printers.</p>
+        <div class="flex items-center space-x-2 text-teal-400 font-bold text-sm"><i class="fa-solid fa-circle-check"></i><span>80mm Thermal &amp; Split Payments</span></div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Print receipts via Android Bluetooth (RawBT), accept Cash + UPI split payments with dynamic UPI QR, and track net daily profit.</p>
       </div>
       <div class="bg-slate-900/90 border border-slate-800 hover:border-teal-500/40 rounded-2xl p-5 space-y-2 transition">
-        <div class="flex items-center space-x-2 text-teal-400 font-bold text-sm"><i class="fa-solid fa-circle-check"></i><span>Daily Profit &amp; Split Payments</span></div>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Accept Cash + UPI split payments, display dynamic UPI QR codes on every bill, and see exact net daily profit at closing time.</p>
-      </div>
-      <div class="bg-slate-900/90 border border-slate-800 hover:border-teal-500/40 rounded-2xl p-5 space-y-2 transition">
-        <div class="flex items-center space-x-2 text-teal-400 font-bold text-sm"><i class="fa-solid fa-circle-check"></i><span>Works With Zero Wi-Fi</span></div>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Never pause billing if mobile data or shop Wi-Fi drops—every bill saves locally with weekly signed Vault backups.</p>
+        <div class="flex items-center space-x-2 text-teal-400 font-bold text-sm"><i class="fa-solid fa-circle-check"></i><span>100% Offline &amp; Zero-Wi-Fi Ready</span></div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Never pause lunch or dinner service if mobile data or shop Wi-Fi drops—every bill saves locally with signed Vault backups.</p>
       </div>
     </section>
 
     <!-- REAL APP SCREENSHOTS -->
     <section class="space-y-4">
       <div class="text-center space-y-1">
-        <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold">Real Live POS Screens (v4.5.1)</span>
+        <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold">Real Live POS Screens (v4.5.2)</span>
         <h2 class="text-xl sm:text-2xl font-black text-white">Built for Speed on Any Phone or PC</h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -222,31 +222,38 @@
           </div>
           <figcaption class="space-y-1 px-1">
             <h3 class="font-bold text-sm text-white">80mm Thermal & Bluetooth Slip Mode</h3>
-            <p class="text-xs text-slate-400">Print crisp monospace 80mm receipts via RawBT Bluetooth printers during rush hours.</p>
+            <p class="text-xs text-slate-400">Print crisp monospace 80mm customer bills and price-free KOT slips via RawBT Bluetooth printers.</p>
           </figcaption>
         </figure>
         <figure class="bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-3 flex flex-col items-center text-center">
           <div class="bg-slate-950 rounded-2xl p-2 border border-slate-800 w-full flex justify-center">
-            <img src="/pos-checkout.webp" alt="1-Tap Menu & Quick Counter Checkout" width="450" height="894" loading="lazy" class="w-full max-w-[240px] h-auto rounded-xl shadow-lg">
+            <img src="/pos-checkout.webp" alt="1-Tap Menu, Hold Table & Kitchen Notes" width="450" height="894" loading="lazy" class="w-full max-w-[240px] h-auto rounded-xl shadow-lg">
           </div>
           <figcaption class="space-y-1 px-1">
-            <h3 class="font-bold text-sm text-white">1-Tap Menu & Quick Counter Checkout</h3>
-            <p class="text-xs text-slate-400">Pin your top dishes, thalis, tea/coffee, and combos for instant 1-tap billing.</p>
+            <h3 class="font-bold text-sm text-white">1-Tap Menu, Hold Table & Kitchen Notes</h3>
+            <p class="text-xs text-slate-400">Pin your top dishes, add kitchen notes (e.g. less spicy), and park running table orders.</p>
           </figcaption>
         </figure>
       </div>
     </section>
 
     <section class="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5">
-      <h2 class="text-lg sm:text-xl font-extrabold text-white">Fast Counter &amp; Takeaway Workflow</h2>
+      <h2 class="text-lg sm:text-xl font-extrabold text-white">Fast Dine-In &amp; Takeaway Workflow</h2>
       <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-300">
-        <li><strong>1-Tap Menu Grid:</strong> Select the Restaurant/Cafe preset in Store Profile and pin your top 20 dishes, thalis, tea/coffee, and combos so cashiers ring up orders in under 5 seconds.</li>
-        <li><strong>Print Counter Receipt:</strong> Add optional Table No. or Takeaway reference, then send crisp 80mm thermal receipts to your Bluetooth or USB printer.</li>
-        <li><strong>Closing Reconciliation:</strong> Review exact Cash vs. UPI totals and daily net profit in the Manager/Admin Shift Reconciliation panel before closing the register.</li>
+        <li><strong>Take Order &amp; Print KOT:</strong> Tap 1-tap menu chips, add optional kitchen notes (e.g. 'No onion / Less spicy'), and click Print KOT to send a price-free slip to the kitchen.</li>
+        <li><strong>Hold Running Tables:</strong> Click Hold Bill with the Table No. (e.g. Table 4) to serve the next customer while guests dine, then resume the table in 1 tap at checkout.</li>
+        <li><strong>Bill &amp; Reconcile Shift:</strong> Accept Cash, UPI QR, or Split payment, print an 80mm receipt, and review exact daily profit before closing.</li>
       </ol>
       <div class="border-t border-slate-800 pt-5 space-y-3">
         <h3 class="text-sm font-bold text-teal-300">Restaurant &amp; Cafe FAQ</h3>
         <div class="space-y-2.5">
+        <details class="group bg-slate-950/70 border border-slate-800 rounded-2xl p-4 open:border-teal-500/40 transition">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-xs sm:text-sm text-white">
+            <span>Can it print Kitchen Order Tickets (KOT) without prices?</span>
+            <i class="fa-solid fa-chevron-down text-[11px] text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">Yes—click Print KOT on the counter bar (or from any Held Table order) to print a monospace kitchen slip showing only items, quantities, and kitchen notes.</p>
+        </details>
         <details class="group bg-slate-950/70 border border-slate-800 rounded-2xl p-4 open:border-teal-500/40 transition">
           <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-xs sm:text-sm text-white">
             <span>Does it support 5% restaurant GST or 0% Cash Memo?</span>
@@ -256,17 +263,10 @@
         </details>
         <details class="group bg-slate-950/70 border border-slate-800 rounded-2xl p-4 open:border-teal-500/40 transition">
           <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-xs sm:text-sm text-white">
-            <span>Do I need an expensive touch-screen POS terminal?</span>
+            <span>Can I hold multiple running table orders at once?</span>
             <i class="fa-solid fa-chevron-down text-[11px] text-slate-400 group-open:rotate-180 transition-transform"></i>
           </summary>
-          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">No—any existing Android phone, iPhone, tablet, or Windows/Mac laptop works out of the box as an installable offline app.</p>
-        </details>
-        <details class="group bg-slate-950/70 border border-slate-800 rounded-2xl p-4 open:border-teal-500/40 transition">
-          <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-xs sm:text-sm text-white">
-            <span>Can I print on a 58mm or 80mm Bluetooth thermal printer?</span>
-            <i class="fa-solid fa-chevron-down text-[11px] text-slate-400 group-open:rotate-180 transition-transform"></i>
-          </summary>
-          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">Yes—pair your Bluetooth thermal printer with the free RawBT app on Android and tap BT Print on any receipt preview.</p>
+          <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">Yes—tap Hold Bill to park as many tables or takeaway orders as needed and resume any order in 1 tap when the guest is ready to pay.</p>
         </details>
         </div>
       </div>
@@ -293,6 +293,15 @@
         <a href="/garment-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-3.5 text-xs font-bold text-teal-300 hover:text-teal-200 flex items-center space-x-2 transition">
           <i class="fa-solid fa-shirt"></i><span>Garment &amp; Boutique POS</span>
         </a>
+        <a href="/pharmacy-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-3.5 text-xs font-bold text-teal-300 hover:text-teal-200 flex items-center space-x-2 transition">
+          <i class="fa-solid fa-circle-check"></i><span>Medical &amp; Pharmacy POS</span>
+        </a>
+        <a href="/electronics-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-3.5 text-xs font-bold text-teal-300 hover:text-teal-200 flex items-center space-x-2 transition">
+          <i class="fa-solid fa-desktop"></i><span>Electronics &amp; Hardware</span>
+        </a>
+        <a href="/gym-salon-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-3.5 text-xs font-bold text-teal-300 hover:text-teal-200 flex items-center space-x-2 transition">
+          <i class="fa-solid fa-chart-line"></i><span>Gym, Salon &amp; Services</span>
+        </a>
         <a href="/cash-memo-app.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-3.5 text-xs font-bold text-teal-300 hover:text-teal-200 flex items-center space-x-2 transition">
           <i class="fa-solid fa-receipt"></i><span>No-Tax Cash Memo App</span>
         </a>
@@ -306,7 +315,10 @@
       <a href="/kirana-pos.html" class="hover:text-teal-400">Kirana &amp; Grocery</a>
       <a href="/restaurant-pos.html" class="hover:text-teal-400">Restaurants &amp; Cafes</a>
       <a href="/hotel-billing.html" class="hover:text-teal-400">Hotels &amp; Lodges</a>
-      <a href="/garment-pos.html" class="hover:text-teal-400">Garment &amp; Retail</a>
+      <a href="/garment-pos.html" class="hover:text-teal-400">Garment &amp; Boutique</a>
+      <a href="/pharmacy-pos.html" class="hover:text-teal-400">Medical &amp; Pharmacy</a>
+      <a href="/electronics-pos.html" class="hover:text-teal-400">Electronics &amp; Hardware</a>
+      <a href="/gym-salon-pos.html" class="hover:text-teal-400">Gym &amp; Salon</a>
       <a href="/cash-memo-app.html" class="hover:text-teal-400">Cash Memo App</a>
       <a href="/tools.html" class="hover:text-teal-400">Free Calculators</a>
       <a href="/pricing.html" class="hover:text-teal-400">Pricing</a>
@@ -314,7 +326,7 @@
       <a href="/privacy.html" class="hover:text-teal-400">Privacy</a>
       <a href="/refund.html" class="hover:text-teal-400">Refund Policy</a>
     </div>
-    <p>&copy; 2026 Lakpa Nupu Bhutia &bull; Smart Billing POS (v4.5.1) &bull; <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">smartpocketledger@gmail.com</a></p>
+    <p>&copy; 2026 Lakpa Nupu Bhutia &bull; Smart Billing POS (v4.5.2) &bull; <a href="mailto:smartpocketledger@gmail.com" class="text-teal-400 underline">smartpocketledger@gmail.com</a></p>
   </footer>
 </body>
 </html>

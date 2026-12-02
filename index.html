@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="Smart Billing &amp; Retail POS">
   <meta property="og:locale" content="en_IN">
   <meta property="og:url" content="https://smartbillinginvoice.in/">
-  <meta property="og:title" content="Smart Billing &amp; Retail POS (v4.5.1) — Offline GST, Cash Memo &amp; Thermal Print">
+  <meta property="og:title" content="Smart Billing &amp; Retail POS (v4.5.2) — Offline GST, Cash Memo &amp; Thermal Print">
   <meta property="og:description" content="60-day free trial. Works 100% offline on Android, iPhone &amp; PC for grocery, kirana, restaurant, hotel, pharmacy &amp; retail counters with 80mm thermal/Bluetooth print, barcode scanner &amp; Khata.">
   <meta property="og:image" content="https://smartbillinginvoice.in/icon-512.png">
   <meta property="og:image:width" content="512">
@@ -87,7 +87,7 @@
       "@id": "https://smartbillinginvoice.in/#software",
       "name": "Smart Grocery & Retail POS",
       "alternateName": "SmartBilling Retail POS",
-      "softwareVersion": "4.5.1",
+      "softwareVersion": "4.5.2",
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "Point of Sale & Billing Software",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux, Web PWA",
@@ -119,7 +119,11 @@
         "4-Mode Barcode Scanner (USB/Bluetooth Gun, Camera, Photo, 1-Tap Catalog)",
         "80mm Thermal & Android Bluetooth (RawBT) Printing, A4 PDF & WhatsApp Sharing",
         "Dynamic UPI QR Payments, Local SHA-256 Receipt Hash & GSTR-1 CSV Export",
-        "Editable Customer Credit (Khata) Ledger, Staff PIN Lock (RBAC) & 10-Year Offline Vault"
+        "Editable Customer Credit (Khata) Ledger, Staff PIN Lock (RBAC) & 10-Year Offline Vault",
+        "Hold / Park Orders & Kitchen Order Ticket (KOT) Printing Without Prices",
+        "Quotation / Proforma Estimate Mode with 1-Click Conversion to Final Invoice",
+        "1-Click Return / Exchange & Credit Notes with Automatic Stock Restoration",
+        "Industry Item Fields (Batch/Expiry, IMEI/Warranty, Size/Color, Gym Renewals) & Quick Stock-In"
       ],
       "publisher": {
         "@id": "https://smartbillinginvoice.in/#organization"
@@ -247,7 +251,7 @@
   <!-- TOP ANNOUNCEMENT BAR -->
   <div class="bg-gradient-to-r from-teal-900 via-emerald-900 to-teal-900 border-b border-teal-500/30 text-xs py-2 px-4 text-center">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
-      <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider">v4.5.1 Global Release</span>
+      <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider">v4.5.2 Global Release</span>
       <span class="text-teal-100 font-medium">60-Day Unrestricted Free Trial • Works 100% Offline on Android, iPhone &amp; PC</span>
       <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 font-extrabold underline inline-flex items-center space-x-1 ml-1">
         <span>Launch Live POS App</span>
@@ -264,7 +268,7 @@
         <div>
           <div class="flex items-center space-x-1.5">
             <span class="font-black text-base sm:text-lg text-white tracking-tight">Smart Retail POS</span>
-            <span class="text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full border border-teal-500/30">v4.5.1</span>
+            <span class="text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full border border-teal-500/30">v4.5.2</span>
           </div>
           <span class="text-[11px] text-slate-400 block">Global Grocery, Restaurant, Hotel &amp; Retail Billing</span>
         </div>
@@ -349,7 +353,7 @@
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               <span class="text-[11px] font-mono text-slate-400 ml-1">Real Live App Preview</span>
             </div>
-            <span class="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30 font-bold">v4.5.1</span>
+            <span class="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30 font-bold">v4.5.2</span>
           </div>
 
           <!-- Interactive Real Screenshot Tabs -->
@@ -384,7 +388,7 @@
     <section id="screenshots" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto space-y-10 border-b border-slate-800/80">
       <div class="text-center max-w-3xl mx-auto space-y-2.5">
         <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">Real App Interface • No Mockups</span>
-        <h2 class="text-2xl sm:text-4xl font-black text-white">See Smart Retail POS (v4.5.1) in Action</h2>
+        <h2 class="text-2xl sm:text-4xl font-black text-white">See Smart Retail POS (v4.5.2) in Action</h2>
         <p class="text-xs sm:text-sm text-slate-400">Actual mobile counter screens from <span class="text-teal-300 font-mono">smartretailergrocery.netlify.app</span>—designed for fast thumb tapping, barcode scanning, and instant 80mm/A4 printing.</p>
       </div>
 
@@ -506,6 +510,30 @@
           </div>
           <h3 class="font-bold text-base text-white">5-to-10 Year Offline Data Vault</h3>
           <p class="text-xs text-slate-400 leading-relaxed">Hybrid LocalStorage + IndexedDB engine handles 50,000+ bills with 100-row instant pagination, signed JSON backups, multi-counter smart merge, and GSTR-1 / Excel CSV export.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-3xl p-6 space-y-3 transition">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl border border-amber-500/30">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="font-bold text-base text-white">Hold / Park Orders &amp; Print KOT</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Park running table, room, or counter orders and resume them in 1 tap. Print clean Kitchen Order Tickets (KOT) with quantities and kitchen notes—no prices shown.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-3xl p-6 space-y-3 transition">
+          <div class="w-12 h-12 rounded-2xl bg-teal-500/15 text-teal-400 flex items-center justify-center text-xl border border-teal-500/30">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+          <h3 class="font-bold text-base text-white">Estimates, Returns &amp; Quick Stock-In</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Create non-tax Quotations and convert them to GST bills in 1 click, process partial/full Return Credit Notes that auto-restore stock, and restock multiple items at once via Stock-In.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-3xl p-6 space-y-3 transition">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl border border-emerald-500/30">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="font-bold text-base text-white">Smart Industry Fields &amp; Renewal Alerts</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Auto-adapts line items by sector: Batch &amp; Expiry for Pharmacies, IMEI/Warranty for Electronics, Size/Color for Garments, and Valid-Till dates with 1-click WhatsApp reminders for Gyms &amp; Salons.</p>
         </div>
       </div>
     </section>
@@ -699,22 +727,34 @@
             <h2 class="text-2xl sm:text-3xl font-black text-white">Built for Every Counter &amp; Shop Type</h2>
             <p class="text-xs sm:text-sm text-slate-400 mt-1">Explore tailored offline billing workflows for your business:</p>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <a href="/kirana-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
               <div class="text-teal-400 font-bold"><i class="fa-solid fa-basket-shopping mr-1.5"></i>Kirana &amp; Grocery</div>
-              <p class="text-slate-400 text-[11px]">Barcode scan, Khata &amp; 80mm thermal receipts.</p>
+              <p class="text-slate-400 text-[11px]">Barcode scan, Stock-In, Khata &amp; 80mm receipts.</p>
             </a>
             <a href="/restaurant-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
               <div class="text-teal-400 font-bold"><i class="fa-solid fa-utensils mr-1.5"></i>Restaurants &amp; Cafes</div>
-              <p class="text-slate-400 text-[11px]">Fast counter bills, split cash/UPI &amp; profit.</p>
+              <p class="text-slate-400 text-[11px]">Hold table orders, KOT slips &amp; split cash/UPI.</p>
             </a>
             <a href="/hotel-billing.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
               <div class="text-teal-400 font-bold"><i class="fa-solid fa-bed mr-1.5"></i>Hotels &amp; Lodges</div>
-              <p class="text-slate-400 text-[11px]">Clean A4 guest invoices &amp; room/food billing.</p>
+              <p class="text-slate-400 text-[11px]">Hold room tabs, estimates &amp; A4 guest invoices.</p>
             </a>
             <a href="/garment-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
-              <div class="text-teal-400 font-bold"><i class="fa-solid fa-shirt mr-1.5"></i>Garment &amp; Retail</div>
-              <p class="text-slate-400 text-[11px]">Discounts, SKU stock alerts &amp; A4/thermal slips.</p>
+              <div class="text-teal-400 font-bold"><i class="fa-solid fa-shirt mr-1.5"></i>Garment &amp; Boutique</div>
+              <p class="text-slate-400 text-[11px]">Size/color tags, 1-click returns &amp; credit notes.</p>
+            </a>
+            <a href="/pharmacy-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+              <div class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check mr-1.5"></i>Medical &amp; Pharmacy</div>
+              <p class="text-slate-400 text-[11px]">Batch/expiry fields, 60-day alerts &amp; strip units.</p>
+            </a>
+            <a href="/electronics-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+              <div class="text-sky-400 font-bold"><i class="fa-solid fa-desktop mr-1.5"></i>Electronics &amp; Hardware</div>
+              <p class="text-slate-400 text-[11px]">IMEI/warranty, estimates &amp; contractor Khata.</p>
+            </a>
+            <a href="/gym-salon-pos.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
+              <div class="text-purple-400 font-bold"><i class="fa-solid fa-chart-line mr-1.5"></i>Gyms, Salons &amp; Services</div>
+              <p class="text-slate-400 text-[11px]">Plan validity &amp; 1-click WhatsApp renewal alerts.</p>
             </a>
             <a href="/cash-memo-app.html" class="bg-slate-900/90 hover:border-teal-500/60 border border-slate-800 rounded-2xl p-4 space-y-1.5 transition block">
               <div class="text-amber-300 font-bold"><i class="fa-solid fa-receipt mr-1.5"></i>No-Tax Cash Memo</div>
@@ -834,7 +874,7 @@
         <div class="flex items-center space-x-3">
           <img src="/favicon-64.png" alt="Smart Billing &amp; Retail POS Logo" width="32" height="32" class="w-8 h-8 rounded-lg border border-slate-700">
           <div>
-            <p class="font-bold text-white">Smart Grocery &amp; Retail POS (v4.5.1 Global Edition)</p>
+            <p class="font-bold text-white">Smart Grocery &amp; Retail POS (v4.5.2 Global Edition)</p>
             <p class="text-[11px] text-slate-500">&copy; 2026 Lakpa Nupu Bhutia (Kurseong, Darjeeling, WB, India-734224 • smartpocketledger@gmail.com). All rights reserved.</p>
           </div>
         </div>
@@ -846,6 +886,9 @@
           <a href="/restaurant-pos.html" class="hover:text-white">Restaurant POS</a>
           <a href="/hotel-billing.html" class="hover:text-white">Hotel Billing</a>
           <a href="/garment-pos.html" class="hover:text-white">Garment POS</a>
+          <a href="/pharmacy-pos.html" class="hover:text-white">Pharmacy POS</a>
+          <a href="/electronics-pos.html" class="hover:text-white">Electronics &amp; Hardware</a>
+          <a href="/gym-salon-pos.html" class="hover:text-white">Gym &amp; Salon</a>
           <a href="/cash-memo-app.html" class="hover:text-white">Cash Memo App</a>
           <a href="/terms.html" class="hover:text-white">Terms</a>
           <a href="/privacy.html" class="hover:text-white">Privacy</a>
