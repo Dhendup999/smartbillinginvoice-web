@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Help Center &amp; Complete User Guide (v4.6.0) — Smart Billing &amp; Retail POS</title>
+  <meta name="description" content="Complete step-by-step user manual for Smart Grocery &amp; Retail POS (v4.6.0): installation, store profile, barcode catalog, POS billing, 80mm Bluetooth printing, KOT, returns, GSTR-2B tax recon, weighing scale, Khata, backups &amp; staff PINs.">
+  <meta name="keywords" content="Smart Billing POS user guide, offline POS help manual, RawBT Bluetooth thermal print setup, GSTR-2B reconciliation guide, weighing scale POS setup, EAN-13 weight barcode guide, Khata credit ledger help, SB5 license activation guide">
+  <meta name="author" content="Lakpa Nupu Bhutia">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://smartbillinginvoice.in/help.html">
+  <link rel="icon" type="image/png" href="/favicon-64.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Billing &amp; Retail POS">
+  <meta property="og:url" content="https://smartbillinginvoice.in/help.html">
+  <meta property="og:title" content="Help Center &amp; Complete User Guide (v4.6.0) — Smart Billing &amp; Retail POS">
+  <meta property="og:description" content="Step-by-step section guide for every screen in Smart Retail POS: counter billing, 80mm thermal printing, KOT, estimates, returns, GSTR-2B reconciliation, weighing scale, Khata &amp; encrypted backups.">
+  <meta property="og:image" content="https://smartbillinginvoice.in/icon-512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Help Center &amp; Complete User Guide (v4.6.0) — Smart Billing POS">
+  <meta name="twitter:description" content="Detailed section-by-section guide to installing and running Smart Grocery &amp; Retail POS (v4.6.0) offline on Android, iPhone &amp; PC.">
+  <meta name="twitter:image" content="https://smartbillinginvoice.in/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://smartbillinginvoice.in/#organization",
+      "name": "Smart Billing & Retail POS",
+      "url": "https://smartbillinginvoice.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://smartbillinginvoice.in/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "mailto:smartpocketledger@gmail.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Lakpa Nupu Bhutia"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://smartbillinginvoice.in/help.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://smartbillinginvoice.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Help & User Guide",
+          "item": "https://smartbillinginvoice.in/help.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://smartbillinginvoice.in/help.html#guide",
+      "headline": "Smart Grocery & Retail POS (v4.6.0) — Complete Step-by-Step User Guide",
+      "description": "Detailed section-by-section documentation covering installation, store profile, catalog & tax slabs, counter POS billing, 80mm thermal/Bluetooth printing, Pro counter modules, GSTR-2B reconciliation, weighing scales, Khata credit, Vault backups, RBAC staff PINs, and SB5 activation.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Lakpa Nupu Bhutia"
+      },
+      "publisher": {
+        "@id": "https://smartbillinginvoice.in/#organization"
+      },
+      "mainEntityOfPage": "https://smartbillinginvoice.in/help.html"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Dedicated Help Center Layout & Components (Self-Contained) */
+    .help-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .help-grid {
+        grid-template-columns: 270px minmax(0, 1fr);
+      }
+    }
+    .help-toc {
+      position: sticky;
+      top: 5.25rem;
+      max-height: calc(100vh - 6.5rem);
+      overflow-y: auto;
+    }
+    .help-toc a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .help-toc a:hover,
+    .help-toc a.toc-active {
+      background-color: rgba(20, 184, 166, 0.15);
+      color: #5eead4;
+    }
+    .help-section {
+      scroll-margin-top: 5.5rem;
+      background-color: rgba(15, 23, 42, 0.92);
+      border: 1px solid #1e293b;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .help-section { padding: 2rem; }
+    }
+    .help-section.search-hidden { display: none !important; }
+    .help-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid #1e293b;
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+    }
+    .help-step-num {
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 0.5rem;
+      background: rgba(20, 184, 166, 0.18);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #5eead4;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .help-callout {
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+    .help-callout-tip {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #d1fae5;
+    }
+    .help-callout-warn {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fef3c7;
+    }
+    .help-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    .help-table th,
+    .help-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #1e293b;
+      text-align: left;
+      vertical-align: top;
+    }
+    .help-table th {
+      background: #020617;
+      color: #94a3b8;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+    .help-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.5rem;
+      background: #020617;
+      border: 1px solid #334155;
+      color: #fcd34d;
+    }
+    .mobile-toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    @media (min-width: 1024px) {
+      .mobile-toc-strip { display: none; }
+    }
+    .desktop-only-toc { display: none; }
+    @media (min-width: 1024px) {
+      .desktop-only-toc { display: block; }
+    }
+    html[dir="rtl"] .help-table th,
+    html[dir="rtl"] .help-table td { text-align: right; }
+    @media print {
+      header, footer, .no-print, .desktop-only-toc, .mobile-toc-strip { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .help-section { background: #ffffff !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center space-x-3">
+        <img src="/favicon-64.png" alt="Smart Retail POS Logo" width="36" height="36" class="w-9 h-9 rounded-xl border border-teal-500/40">
+        <div>
+          <span class="font-black text-base text-white block leading-tight">Smart Retail POS <span class="text-teal-400">Help</span></span>
+          <span class="text-[11px] font-mono text-slate-400">v4.6.0 Complete User Manual</span>
+        </div>
+      </a>
+      <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-300">
+        <a href="/" data-site-i18n="nav_home" class="hover:text-teal-400 transition">Home</a>
+        <a href="/help.html" data-site-i18n="nav_help" class="text-teal-400 transition">Help Guide</a>
+        <a href="/pricing.html" data-site-i18n="nav_pricing" class="hover:text-teal-400 transition">Pricing</a>
+        <a href="/tools.html" data-site-i18n="nav_tools" class="hidden sm:inline hover:text-teal-400 transition">Free Tools</a>
+        <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3.5 py-2 rounded-xl transition">Open Live POS App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+
+    <!-- BREADCRUMB & HERO -->
+    <div class="space-y-4 border-b border-slate-800 pb-8">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-400 flex items-center space-x-2">
+        <a href="/" class="hover:text-teal-400">Home</a>
+        <span>/</span>
+        <span class="text-slate-200 font-semibold">Help &amp; User Guide</span>
+      </nav>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center space-x-1.5 bg-teal-500/15 border border-teal-500/30 text-teal-300 text-xs font-bold px-3 py-1 rounded-full">
+              <i class="fa-solid fa-book-open"></i>
+              <span>Official Step-by-Step Guide</span>
+            </span>
+            <span class="text-[11px] font-mono bg-slate-900 border border-slate-700 text-amber-300 px-2.5 py-1 rounded-full font-bold">POS v4.6.0</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-black text-white leading-tight">How to Use Smart Grocery &amp; Retail POS</h1>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            A complete section-by-section handbook hosted here on <span class="font-mono text-teal-300">smartbillinginvoice.in</span> so your POS app stays fast and lightweight offline. Learn every screen—from first-time setup and barcode billing to 80mm Bluetooth printing, GSTR-2B tax reconciliation, weighing scales, Khata, and encrypted backups.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
+          <button type="button" id="btn-help-print-guide" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer transition">
+            <i class="fa-solid fa-print text-teal-400 mr-1.5"></i>Print / Save PDF Guide
+          </button>
+          <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">
+            Launch Live POS &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- INSTANT GUIDE SEARCH BAR -->
+      <div class="max-w-2xl pt-2 no-print">
+        <div class="flex items-center bg-slate-900 border border-slate-700 rounded-2xl px-3.5 py-2.5 gap-2.5">
+          <i class="fa-solid fa-magnifying-glass text-teal-400 text-sm"></i>
+          <input type="text" id="help-search-input" placeholder="Search any feature: RawBT Bluetooth, KOT, GSTR-2B, weighing scale, PIN, Khata, backup, SB5 key..." class="w-full bg-transparent text-xs sm:text-sm text-white focus:outline-none">
+          <button type="button" id="btn-help-search-clear" class="hidden text-xs font-bold text-slate-400 hover:text-white px-2 py-0.5 rounded-lg cursor-pointer">Clear</button>
+        </div>
+        <p id="help-search-status" class="text-[11px] text-slate-400 mt-1.5 hidden"></p>
+      </div>
+
+      <!-- MOBILE QUICK JUMP PILLS -->
+      <div class="mobile-toc-strip pt-1 no-print">
+        <a href="#sec-install" class="help-pill">1. Install &amp; Setup</a>
+        <a href="#sec-home" class="help-pill">2. Store Home</a>
+        <a href="#sec-profile" class="help-pill">3. Store Profile &amp; QR</a>
+        <a href="#sec-catalog" class="help-pill">4. Catalog &amp; Tax</a>
+        <a href="#sec-billing" class="help-pill">5. POS Billing</a>
+        <a href="#sec-printing" class="help-pill">6. Print &amp; RawBT</a>
+        <a href="#sec-pro-tools" class="help-pill">7. Hold, KOT, Returns</a>
+        <a href="#sec-recon" class="help-pill">8. Tax Recon</a>
+        <a href="#sec-scale" class="help-pill">9. Weighing Scale</a>
+        <a href="#sec-history-khata" class="help-pill">10. History &amp; Khata</a>
+        <a href="#sec-vault" class="help-pill">11. Vault, E2EE &amp; FX</a>
+        <a href="#sec-security-license" class="help-pill">12. PINs &amp; SB5 Keys</a>
+      </div>
+    </div>
+
+    <!-- MAIN 2-COLUMN LAYOUT: STICKY TOC + DETAILED CHAPTERS -->
+    <div class="help-grid">
+
+      <!-- DESKTOP STICKY SIDEBAR TOC -->
+      <aside class="desktop-only-toc no-print">
+        <div class="help-toc bg-slate-900/90 border border-slate-800 rounded-3xl p-4 space-y-1">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-teal-400 font-bold px-2.5 pb-2 border-b border-slate-800 mb-2">
+            Table of Contents (12 Sections)
+          </div>
+          <a href="#sec-install"><span class="font-mono text-teal-400">01</span> Install, Offline &amp; Languages</a>
+          <a href="#sec-home"><span class="font-mono text-teal-400">02</span> Store Home &amp; Top Bar</a>
+          <a href="#sec-profile"><span class="font-mono text-teal-400">03</span> Store Profile, Presets &amp; QR</a>
+          <a href="#sec-catalog"><span class="font-mono text-teal-400">04</span> Catalog, Barcodes &amp; Tax</a>
+          <a href="#sec-billing"><span class="font-mono text-teal-400">05</span> Counter POS Billing</a>
+          <a href="#sec-printing"><span class="font-mono text-teal-400">06</span> 80mm Print, RawBT &amp; Share</a>
+          <a href="#sec-pro-tools"><span class="font-mono text-teal-400">07</span> Hold, KOT, Quotes &amp; Returns</a>
+          <a href="#sec-recon"><span class="font-mono text-teal-400">08</span> Purchase &amp; Tax Recon</a>
+          <a href="#sec-scale"><span class="font-mono text-teal-400">09</span> 3-Mode Weighing Scale</a>
+          <a href="#sec-history-khata"><span class="font-mono text-teal-400">10</span> Bills History &amp; Khata</a>
+          <a href="#sec-vault"><span class="font-mono text-teal-400">11</span> Vault Backup, E2EE &amp; FX</a>
+          <a href="#sec-security-license"><span class="font-mono text-teal-400">12</span> Staff PINs, Plans &amp; Fixes</a>
+
+          <div class="pt-3 mt-3 border-t border-slate-800 px-2 space-y-2 text-[11px] text-slate-400">
+            <p class="font-bold text-slate-200">Need Personal Help?</p>
+            <a href="mailto:smartpocketledger@gmail.com" style="padding:0;background:transparent;" class="text-teal-400 underline font-mono">smartpocketledger@gmail.com</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- GUIDE CONTENT CHAPTERS -->
+      <div id="help-chapters-container" class="space-y-6">
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 1: INSTALL, OFFLINE MODE & GLOBAL LANGUAGES -->
+        <!-- ============================================================ -->
+        <article id="sec-install" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-teal-400">Section 01 • Getting Started</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Installing Offline (Android, iPhone &amp; PC) + Country &amp; Language</h2>
+            </div>
+            <span class="help-pill">First 2 Minutes</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Smart Grocery &amp; Retail POS is an installable offline Progressive Web App (PWA) hosted at <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-teal-300 underline font-mono">smartretailergrocery.netlify.app</a>. Once installed, it opens full-screen from your home screen or desktop taskbar and bills normally with zero internet connection.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <div class="font-bold text-emerald-400 flex items-center space-x-2"><i class="fa-brands fa-android text-base"></i><span>Android Phone / POS Tablet</span></div>
+              <ol class="list-decimal list-inside space-y-1 text-slate-300">
+                <li>Open the live POS URL in <strong>Chrome</strong> or <strong>Edge</strong> (not Incognito).</li>
+                <li>Tap <strong>Install App</strong> in the top bar (or Browser Menu <strong>&#8942; &rarr; Install App</strong>).</li>
+                <li>Confirm <strong>Install</strong> to place the SmartBilling icon on your home screen.</li>
+              </ol>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <div class="font-bold text-sky-400 flex items-center space-x-2"><i class="fa-brands fa-apple text-base"></i><span>iPhone &amp; iPad (iOS Safari)</span></div>
+              <ol class="list-decimal list-inside space-y-1 text-slate-300">
+                <li>Open the live POS URL in <strong>Safari</strong>.</li>
+                <li>Tap the <strong>Share</strong> icon at the bottom bar.</li>
+                <li>Scroll down, tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+              </ol>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <div class="font-bold text-amber-400 flex items-center space-x-2"><i class="fa-solid fa-desktop text-sm"></i><span>Windows, Mac &amp; Linux PC</span></div>
+              <ol class="list-decimal list-inside space-y-1 text-slate-300">
+                <li>Open the live POS URL in <strong>Chrome</strong> or <strong>Edge</strong>.</li>
+                <li>Click the <strong>Install</strong> icon inside the right side of the URL bar (or click <strong>Install App</strong>).</li>
+                <li>Launch it anytime from your desktop or taskbar like native software.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="help-step">
+              <span class="help-step-num">A</span>
+              <div>
+                <strong class="text-white block">Choose Your Country Tax Regime (12 Countries)</strong>
+                <p class="text-slate-300 mt-0.5">Use the top-right country dropdown to select <strong>India (GST ₹), USA ($), UK (£), EU (€), UAE (AED), Canada (C$), Australia (A$), Singapore (S$), Japan (¥), South Africa (R), Bangladesh (৳), or Nepal (Rs)</strong>. Currency symbols, tax ID labels (GSTIN, VAT, TRN, ABN, EIN, PAN), and default tax slabs adapt instantly.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">B</span>
+              <div>
+                <strong class="text-white block">Switch Language (14 Languages Including Full Arabic &amp; Urdu RTL)</strong>
+                <p class="text-slate-300 mt-0.5">Tap the language switcher beside the country selector to switch between English, Hindi, Bengali, Nepali, Tamil, Marathi, <strong>Arabic (RTL)</strong>, <strong>Urdu (RTL)</strong>, Japanese, Chinese, Spanish, French, German, and Portuguese. Arabic and Urdu automatically mirror the entire layout right-to-left while keeping prices, barcodes, and Store IDs cleanly readable.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="help-callout help-callout-warn">
+            <strong><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Important Data Safety Tip (Especially iPhone &amp; PC Cleaners):</strong>
+            Because 100% of your records stay privately on your device, never bill in Incognito/Private mode and always install to the Home Screen on iPhone/iPad (Safari clears uninstalled browser tab storage after 7 days of inactivity). Download a weekly backup from <strong>Vault &rarr; Download Signed Vault</strong> before running phone/PC storage cleaners.
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 2: STORE HOME & TOP NAVIGATION BAR -->
+        <!-- ============================================================ -->
+        <article id="sec-home" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-teal-400">Section 02 • App Layout</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Store Home, Header Controls &amp; Navigation</h2>
+            </div>
+            <span class="help-pill">Navigation Map</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            When you open the POS, you land on <strong>Store Home</strong>—a clean launchpad that lets you jump straight into Counter Billing or open Store, Customer, and Vault utilities in 1 tap.
+          </p>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-800">
+            <table class="help-table">
+              <thead>
+                <tr>
+                  <th>Top Bar / Menu Control</th>
+                  <th>What It Does</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="font-bold text-white">Store Title &amp; Logo (Top Left)</td>
+                  <td>Displays your shop name and Tax ID. Tap it anytime to open <strong>4. Store Profile &amp; QR</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-emerald-300">Eco Tracker Badge (Desktop)</td>
+                  <td>Counts paperless bills issued and estimated sheets of paper / CO2 saved.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-indigo-300">E2EE Sync • vN</td>
+                  <td>Opens the AES-256-GCM End-to-End Encrypted Vault Sync dialog and shows your Lamport Vector Clock revision.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-teal-300">ROLE_ADMIN / MANAGER / CASHIER</td>
+                  <td>Shows the active staff security role. Tap to switch roles, lock the counter for staff, or change Admin/Manager PINs.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-amber-300">Crown / Trial Badge</td>
+                  <td>Shows remaining Free Trial, Pro Plan, or Grace Period days. Tap to view your <strong>Store ID</strong> (<code>RTL-XXXX-XXXX</code>) or activate an <code>SB5</code> license key.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-white">v4.6.0 Update Check &amp; FAQ/Legal</td>
+                  <td>Checks the offline Service Worker for new releases and opens the interactive 10-question FAQ &amp; Legal terms drawer.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-white">6 Main Workspace Tabs</td>
+                  <td><strong>1. POS Counter Billing</strong>, <strong>2. Bills History</strong>, <strong>3. Catalog &amp; Tax Slabs</strong>, <strong>4. Store Profile &amp; QR</strong>, <strong>5. Backup, FX &amp; Updates</strong>, and <strong>6. Customers &amp; Credit</strong>. (On mobile phones, the bottom navigation bar gives 1-thumb access to Home, POS Bill, Catalog, Customers, and Vault.)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 3: STORE PROFILE, INDUSTRY PRESETS & PAYMENT QR -->
+        <!-- ============================================================ -->
+        <article id="sec-profile" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-teal-400">Section 03 • Tab 4: Store Profile &amp; QR</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Setting Up Your Store Profile, Industry Preset &amp; UPI QR</h2>
+            </div>
+            <span class="help-pill">One-Time Setup</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Before printing your first customer bill, tap the <strong>Store</strong> icon on Store Home (or <strong>4. Store Profile &amp; QR</strong>) and enter your real shop details once. Everything saves locally and appears on all A4 and 80mm receipts.
+          </p>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="help-step">
+              <span class="help-step-num">1</span>
+              <div>
+                <strong class="text-white block">Pick Your Business Type / Industry Preset (8 Modes)</strong>
+                <p class="text-slate-300 mt-0.5">Select from <strong>General Business, Hotel/Homestay, Restaurant/Cafe, Medical Store/Pharmacy, Garments/Boutique, Grocery/Kirana, Electronics/Hardware, or Gym/Salon/Service</strong>. This automatically adapts receipt titles (e.g., <em>HOTEL BILL</em>, <em>PHARMACY BILL</em>), order reference hints (Room No., Table No., Doctor Ref, IMEI), and smart line-item fields. Click <strong>Load Sample Items</strong> if you want starter products tailored for that industry.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">2</span>
+              <div>
+                <strong class="text-white block">Choose Tax Registered vs. Unregistered (0% Cash Memo) Mode</strong>
+                <p class="text-slate-300 mt-0.5">Select <strong>Tax Registered</strong> to print your GSTIN/VAT/TRN and calculate tax on invoices, or choose <strong>Unregistered Shop / No-Tax (Cash Memo)</strong> to charge 0% tax, hide Tax ID lines, and print clean <em>CASH MEMO</em> receipts. Switching modes only affects new bills—past invoices keep their original tax status.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">3</span>
+              <div>
+                <strong class="text-white block">Configure Bill Prefix, Address, Bank Details &amp; Verified UPI QR</strong>
+                <p class="text-slate-300 mt-0.5">Set your shop name, tagline, bill prefix (e.g., <code>RET-2026-</code> or <code>HTL-2026-</code>), phone, store address, and bank details. Enter your <strong>Verified Merchant UPI ID (VPA)</strong> (e.g., <code>yourshop@sbi</code>) so every receipt prints a scannable QR code pre-filled with the exact bill amount.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">4</span>
+              <div>
+                <strong class="text-white block">Set POS Counter Terminal ID (For Multi-Counter Shops)</strong>
+                <p class="text-slate-300 mt-0.5">If you run two counters, label Counter 1 as <code>C1</code> and Counter 2 as <code>C2</code>. This keeps invoice numbers and SHA-256 IRN chains cleanly separated when you merge backups later. Click <strong>Save Retail Store Profile</strong> when done.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 4: CATALOG, BARCODES, STOCK-IN & TAX SLABS -->
+        <!-- ============================================================ -->
+        <article id="sec-catalog" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-teal-400">Section 04 • Tab 3: Catalog &amp; Tax Slabs</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Managing Products, EAN-13 Barcodes, Stock-In &amp; Tax Slabs</h2>
+            </div>
+            <span class="help-pill">Inventory &amp; Tax</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="help-step">
+              <span class="help-step-num">1</span>
+              <div>
+                <strong class="text-white block">Add or Edit Products &amp; Auto-Generate EAN-13 Barcodes</strong>
+                <p class="text-slate-300 mt-0.5">Click <strong>Add Retail Product</strong> to enter Product Name, existing Barcode (or click <strong>Auto EAN</strong> to generate one), HSN/SAC/SKU code, Unit (25 units supported: <code>Pcs</code>, <code>Pkt</code>, <code>Kg</code>, <code>Gram</code>, <code>Litre</code>, <code>Box</code>, <code>Strip</code>, <code>Night</code>, <code>Plate</code>, <code>Pair</code>, <code>Meter</code>, <code>Service</code>, etc.), <strong>Retail Selling Price</strong>, <strong>Purchase / Cost Price</strong> (used to calculate real daily profit), <strong>Stock Qty</strong>, <strong>Low Stock Alert threshold</strong>, and Default Tax Slab.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">2</span>
+              <div>
+                <strong class="text-white block">Quick Stock-In / Supplier Purchase Entry</strong>
+                <p class="text-slate-300 mt-0.5">When wholesale stock arrives, click <strong>+ Stock-In / Purchase</strong> (also available on the POS counter toolbar). Enter Supplier Name, Supplier GSTIN/Tax ID, Supplier Invoice #, Invoice Date, and Input Tax %. Type the incoming quantity in <strong>+ Qty In</strong> and updated Cost Price across as many products as needed, then click <strong>Save Stock-In &amp; Update Stock</strong>. Stock increases immediately and the supplier bill is automatically saved to your Purchase Register for <strong>Tax Recon</strong>.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">3</span>
+              <div>
+                <strong class="text-white block">Customize Tax Slabs (Budget / Rate Changes)</strong>
+                <p class="text-slate-300 mt-0.5">In the <strong>Tax Slabs Configurator</strong> table above the catalog, click <strong>Add Tax Slab</strong> (or edit/delete existing slabs) whenever government tax slabs change. Updated rates immediately appear inside all POS billing dropdowns and automatically split CGST + SGST for Intra-State Indian GST bills.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 5: POS COUNTER BILLING & 4-MODE BARCODE SCANNING -->
+        <!-- ============================================================ -->
+        <article id="sec-billing" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-teal-400">Section 05 • Tab 1: POS Counter Billing</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Creating Bills, 1-Tap Chips, 4-Mode Barcode Scanner &amp; Payment Modes</h2>
+            </div>
+            <span class="help-pill">Daily Counter</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="help-step">
+              <span class="help-step-num">1</span>
+              <div>
+                <strong class="text-white block">Select or Inline-Edit Customer + Set Tax Regime &amp; MRP Mode</strong>
+                <p class="text-slate-300 mt-0.5">Keep <strong>Walk-in Customer</strong> for fast cash sales, pick a registered Khata customer from the dropdown, or type a custom name, phone, and address directly into the inline fields. Choose Intra-State vs. Inter-State tax regime, and check <strong>MRP Mode (Tax-Inclusive Prices)</strong> if your prices already include GST/VAT (the POS automatically back-calculates the taxable base and tax split so totals never overshoot MRP).</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">2</span>
+              <div>
+                <strong class="text-white block">Add Items via 1-Tap Quick Catalog (Editable on Counter)</strong>
+                <p class="text-slate-300 mt-0.5">Tap any product chip under <strong>Quick Add Retail Catalog (1-Tap POS)</strong> to add it to the bill (tapping again increments Qty by +1). Click <strong>Edit / Customize 1-Tap Items</strong> right on the counter to rename items, change prices/stock/units, add rows, and click <strong>Save 1-Tap Catalog</strong> without leaving checkout.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">3</span>
+              <div>
+                <strong class="text-white block">Scan Barcodes in 4 Ways</strong>
+                <p class="text-slate-300 mt-0.5">Click the dark barcode bar or tap <strong>Camera</strong> to use: (1) a <strong>USB or Bluetooth barcode scanner gun</strong> (plug-and-play keyboard input), (2) <strong>Live Phone/Webcam Camera Scanner</strong>, (3) <strong>Photo Upload Scan</strong> inside the camera modal, or (4) typing/tapping catalog EAN/SKU codes directly. A crisp POS beep confirms every scan.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">4</span>
+              <div>
+                <strong class="text-white block">Line-Item Details, Industry Metadata &amp; AI Rate Anomaly Guard</strong>
+                <p class="text-slate-300 mt-0.5">Adjust Qty (supports decimals like <code>0.250</code> Kg), Disc %, or Tax Slab per row. Directly below each item name is an industry-aware field: <strong>Batch No. &amp; Expiry Date</strong> (Pharmacy), <strong>IMEI / Serial &amp; Warranty</strong> (Electronics), <strong>Size / Color</strong> (Garments), <strong>Kitchen Note</strong> (Restaurant), <strong>Room Note</strong> (Hotel), or <strong>Plan &amp; Valid Till Date</strong> (Gym/Salon). If a cashier accidentally types a wildly off price (typo guard), an amber <strong>AI Anomaly Banner</strong> appears with 1-click <strong>Auto-Correct to Catalog Rate</strong>.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">5</span>
+              <div>
+                <strong class="text-white block">Choose Payment Mode &amp; Click Generate &amp; Print</strong>
+                <p class="text-slate-300 mt-0.5">Select <strong>Cash</strong>, <strong>UPI / QR</strong>, <strong>Card/Online</strong>, <strong>Split Payment (Cash + UPI/Card)</strong>—which opens two exact split fields—or <strong>Credit / Customer Account Due</strong> (automatically adds the amount to the customer's Khata ledger). Add an optional Order/Room/Table Reference and click <strong>Generate &amp; Print</strong> to save the bill, deduct live stock, compute its chained SHA-256 hash, and open the Receipt Preview.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 6: PRINTING, 80MM THERMAL / RAWBT & WHATSAPP SHARE -->
+        <!-- ============================================================ -->
+        <article id="sec-printing" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-teal-400">Section 06 • Receipt Output</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Printing Receipts, 80mm Bluetooth (RawBT), WhatsApp Share &amp; ISO E-Invoice</h2>
+            </div>
+            <span class="help-pill">Thermal &amp; A4</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Every saved bill opens in the <strong>Invoice Receipt Preview</strong> modal with a mobile-friendly 3&times;2 action toolbar at the top and a <strong>Back to Billing</strong> button so you can serve the next customer immediately.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-1">
+              <strong class="text-teal-300 block"><i class="fa-solid fa-print mr-1.5"></i>1. Print (A4 / USB Thermal / PDF)</strong>
+              <p class="text-slate-400">Opens your device's native print dialog. Choose any A4 inkjet/laser printer, USB 80mm thermal printer, or <em>Save as PDF</em>.</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-1">
+              <strong class="text-amber-300 block"><i class="fa-brands fa-bluetooth-b mr-1.5"></i>2. BT Print (Android Bluetooth)</strong>
+              <p class="text-slate-400">Sends clean ESC/POS formatted receipt text directly to 58mm/80mm Bluetooth thermal printers via the free <strong>RawBT</strong> Android app.</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-1">
+              <strong class="text-emerald-300 block"><i class="fa-solid fa-share-nodes mr-1.5"></i>3. Share (WhatsApp / Mobile Sheet)</strong>
+              <p class="text-slate-400">Opens your phone's Share Sheet or pre-fills a WhatsApp message to the customer's phone number with itemized bill details and total.</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-1">
+              <strong class="text-white block"><i class="fa-solid fa-receipt text-teal-400 mr-1.5"></i>4. Thermal 80mm / A4 Toggle</strong>
+              <p class="text-slate-400">Switches the preview layout instantly between full-width A4 Tax Invoice and compact 80mm monospace thermal slip (including QR).</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-1">
+              <strong class="text-white block"><i class="fa-solid fa-terminal text-teal-400 mr-1.5"></i>5. POS Text</strong>
+              <p class="text-slate-400">Copies raw monospace receipt text to your clipboard for pasting into any third-party Bluetooth printer utility or SMS.</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-1">
+              <strong class="text-indigo-300 block"><i class="fa-solid fa-file-code mr-1.5"></i>6. ISO E-Invoice</strong>
+              <p class="text-slate-400">Downloads a machine-readable ISO 20022 / PEPPOL-style JSON e-invoice file containing the local SHA-256 verification hash.</p>
+            </div>
+          </div>
+
+          <div class="help-callout help-callout-tip">
+            <strong><i class="fa-brands fa-bluetooth-b mr-1.5"></i>Quick Android Bluetooth Thermal Printer Setup (RawBT):</strong>
+            1) Pair your 58mm or 80mm Bluetooth thermal printer in Android Bluetooth Settings (usually PIN <code>0000</code> or <code>1234</code>).
+            2) Install <strong>RawBT Print Service</strong> from the Play Store, open it once, and select your paired Bluetooth printer + paper width (58mm/80mm).
+            3) Return to Smart Retail POS and tap <strong>BT Print</strong> on any invoice for 1-tap wireless printing!
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 7: PRO COUNTER MODULES -->
+        <!-- ============================================================ -->
+        <article id="sec-pro-tools" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-teal-400">Section 07 • Pro Counter Toolbar</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Hold Bills, Kitchen Order Tickets (KOT), Estimates, Returns &amp; Renewal Alerts</h2>
+            </div>
+            <span class="help-pill">Industry Power Tools</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Right above the line-items table on the POS counter sits the <strong>Pro Counter Toolbar</strong>—providing 100% offline industry workflows without cluttering checkout:
+          </p>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="help-step">
+              <span class="help-step-num">1</span>
+              <div>
+                <strong class="text-white block">Hold Bill &amp; Held (N) — Park Running Tables, Rooms, or Walk-Ins</strong>
+                <p class="text-slate-300 mt-0.5">Click <strong>Hold Bill</strong> and enter a label (e.g., <em>Table 4</em>, <em>Room 204</em>, or a shopper's name). The counter clears so you can bill the next customer. Click <strong>Held (N)</strong> anytime to <strong>Resume Bill</strong> back into the counter or print a KOT directly from a held order.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">2</span>
+              <div>
+                <strong class="text-white block">Print KOT — Kitchen / Counter Order Ticket (Zero Prices)</strong>
+                <p class="text-slate-300 mt-0.5">Click <strong>Print KOT</strong> to generate a clean monospace order slip listing only Store, Time, Table/Order Ref, Guest Name, Quantities, Item Names, and Kitchen Notes—with no prices shown. Print it directly, copy text, or share to kitchen staff on WhatsApp.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">3</span>
+              <div>
+                <strong class="text-white block">Save Estimate &amp; Estimates (N) — Non-Tax Quotations</strong>
+                <p class="text-slate-300 mt-0.5">Click <strong>Save Estimate</strong> to issue a numbered Proforma Estimate (<code>EST-2026-XXX</code>) without deducting inventory or adding to tax sales. When the client approves, open <strong>Estimates (N)</strong> and click <strong>Convert to Bill &rarr;</strong> to load every item straight into the POS counter.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">4</span>
+              <div>
+                <strong class="text-white block">1-Click Return / Exchange &amp; Credit Notes</strong>
+                <p class="text-slate-300 mt-0.5">Open <strong>2. Bills History</strong> and tap the orange <strong>Return (<i class="fa-solid fa-rotate-left"></i>)</strong> icon on any active bill. Check the items being returned, enter exact return quantities (supports partial returns), pick settlement mode (<strong>Cash/UPI Refund</strong>, <strong>Khata Credit Note</strong>, or <strong>Exchange Voucher</strong>), and confirm. Stock restores automatically, Khata updates if selected, and a printable Credit Note (<code>CN-2026-XXX</code>) opens.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">5</span>
+              <div>
+                <strong class="text-white block">Expiry / Renewals (N) — 60-Day Alerts &amp; WhatsApp Reminders</strong>
+                <p class="text-slate-300 mt-0.5">Whenever you enter an <strong>Expiry Date</strong> (Pharmacy) or <strong>Valid Till Date</strong> (Gym/Salon/Subscriptions) on a billed item, <strong>Expiry / Renewals</strong> automatically flags items expiring within 60 days (or recently expired) with a 1-click <strong>WhatsApp Reminder</strong> button pre-filled with the customer's name and date.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 8: PURCHASE & INPUT TAX RECONCILIATION -->
+        <!-- ============================================================ -->
+        <article id="sec-recon" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-sky-400">Section 08 • New in v4.6.0</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Purchase &amp; Input Tax Reconciliation (India GSTR-2B JSON + Global CSV)</h2>
+            </div>
+            <span class="help-pill">100% Browser-Side</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Tap <strong>Tax Recon</strong> on the POS counter toolbar to match your recorded supplier purchase bills against your official <strong>India GSTR-2B JSON</strong> (downloaded from the GST portal) or any <strong>Supplier Statement / Tax Portal CSV</strong> across all 12 countries. Matching runs 100% inside your browser—your purchase register never leaves your device.
+          </p>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="help-step">
+              <span class="help-step-num">1</span>
+              <div>
+                <strong class="text-white block">Build Your Purchase Register (Books)</strong>
+                <p class="text-slate-300 mt-0.5">Every supplier entry recorded through <strong>Stock-In</strong> is automatically added to your Books Purchase Register. You can also expand <strong>Add Purchase Bill Manually</strong> inside Tax Recon to log service or expense bills directly.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">2</span>
+              <div>
+                <strong class="text-white block">Upload Official GSTR-2B.json or Supplier CSV</strong>
+                <p class="text-slate-300 mt-0.5">Click <strong>Upload GSTR-2B JSON / CSV</strong> and select one or multiple files. Not sure about CSV column names? Click <strong>Sample CSV</strong> to download a pre-formatted template tailored to your selected country. Adjust the rounding tolerance (<code>Tol &plusmn;2</code> by default) to allow minor rounding differences.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">3</span>
+              <div>
+                <strong class="text-white block">Review the 5 Audit Statuses &amp; Export CA-Ready CSV</strong>
+                <p class="text-slate-300 mt-0.5">The engine separates <strong>Eligible Input Tax</strong> from <strong>Tax at Risk / Review</strong> and classifies every invoice into 5 color-coded buckets: <strong>MATCHED</strong> (exact within tolerance), <strong>MISMATCHED</strong> (same invoice, different taxable/tax amounts), <strong>PROBABLE</strong> (same supplier and amount, different invoice # prefix/format), <strong>MISSING PORTAL</strong> (in your books only—follow up with supplier), and <strong>ONLY IN PORTAL</strong> (missing from your books). Large statements paginate cleanly at 100 rows per page (with <strong>Load 100 More</strong>) while <strong>Export CSV</strong> always exports 100% of reconciled rows.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 9: 3-MODE WEIGHING SCALE INTEGRATION -->
+        <!-- ============================================================ -->
+        <article id="sec-scale" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-purple-400">Section 09 • New in v4.6.0</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Connecting a Digital Weighing Scale (3 Modes + Simulator)</h2>
+            </div>
+            <span class="help-pill">Grocery &amp; Produce</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Tap <strong>Scale</strong> on the POS counter toolbar to connect a commercial digital weighing scale—or test weight capture immediately using the built-in Simulator.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <div class="font-bold text-purple-300">Mode 1: Live Web Serial Stream</div>
+              <p class="text-slate-400"><strong>Supported on:</strong> Chrome &amp; Edge (Windows, Mac, Linux, Android).</p>
+              <ol class="list-decimal list-inside space-y-1 text-slate-300">
+                <li>Plug in your USB, RS-232-to-USB, or Bluetooth SPP scale.</li>
+                <li>Pick Baud Rate (usually <code>9600</code>) &amp; Unit (<code>Kg</code> or <code>Gram</code>), then click <strong>Connect Scale</strong>.</li>
+                <li>Tap the <strong>Weigh</strong> button under any <code>Kg</code>/<code>Gram</code> row to capture live weight in 1 tap.</li>
+                <li>Click <strong>Disconnect</strong> before unplugging the USB cable.</li>
+              </ol>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <div class="font-bold text-teal-300">Mode 2: EAN-13 Weight Barcodes</div>
+              <p class="text-slate-400"><strong>Supported on:</strong> All devices including iPhone &amp; iPad.</p>
+              <ol class="list-decimal list-inside space-y-1 text-slate-300">
+                <li>Use a printing label scale that outputs 13-digit barcodes starting with <code>20</code>–<code>29</code> (<code>PP + 5-digit PLU + 5-digit weight/price + check</code>).</li>
+                <li>Set <strong>EAN-13 Label (20–29)</strong> to <em>Weight in Grams</em> or <em>Total Price (&divide;100)</em>.</li>
+                <li>Scan the sticker into the normal POS Barcode box—weight &amp; price fill automatically!</li>
+              </ol>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <div class="font-bold text-amber-300">Mode 3: HID Wedge &amp; Simulator</div>
+              <p class="text-slate-400"><strong>Zero Driver Setup:</strong></p>
+              <ul class="list-disc list-inside space-y-1 text-slate-300">
+                <li>For USB keyboard-wedge scales that type weight directly, click any Qty box and press Send—units like <code>0.750kg</code> or <code>500g</code> are auto-cleaned.</li>
+                <li>Want to practice without hardware? Tap <code>0.250 Kg</code>, <code>0.500 Kg</code>, <code>1.250 Kg</code>, or <code>2.750 Kg</code> in the <strong>Test Scale Simulator</strong>, then tap <strong>Weigh</strong> on a <code>Kg</code> row.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 10: BILLS HISTORY & CUSTOMERS / CREDIT KHATA -->
+        <!-- ============================================================ -->
+        <article id="sec-history-khata" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-teal-400">Section 10 • Tabs 2 &amp; 6</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Bills History Register &amp; Customer Credit (Khata) Accounts</h2>
+            </div>
+            <span class="help-pill">Ledger &amp; Dues</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <h3 class="font-bold text-sm text-amber-300"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i>2. Bills History Register</h3>
+              <ul class="list-disc list-inside space-y-1.5 text-slate-300 leading-relaxed">
+                <li>Search instantly by <strong>Bill #</strong> or <strong>Customer Name</strong>.</li>
+                <li>Tap <strong>View / Print</strong> on any historical bill to reprint A4, 80mm thermal, or resend on WhatsApp.</li>
+                <li>Tap <strong>Edit / Revise</strong> (Admin/Manager) to load an invoice back into billing; the original stays preserved as <em>Revised</em> for clean audit trails.</li>
+                <li>Tap <strong>Return (<i class="fa-solid fa-rotate-left"></i>)</strong> to issue a partial or full Credit Note and auto-restore stock.</li>
+                <li>Tap <strong>Void / Cancel</strong> (Admin/Manager) to cancel an erroneous bill without deleting the sequence number.</li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <h3 class="font-bold text-sm text-teal-300"><i class="fa-solid fa-users mr-1.5"></i>6. Customers &amp; Credit (Khata)</h3>
+              <ul class="list-disc list-inside space-y-1.5 text-slate-300 leading-relaxed">
+                <li>Click <strong>+ Add Customer</strong> to save Name, Phone, Tax ID (optional), Address, <strong>Credit Limit</strong>, and opening due.</li>
+                <li>Whenever you bill a customer using <strong>Credit</strong> payment mode, their due balance updates automatically—and an amber alert warns you if they approach their credit limit.</li>
+                <li>When a customer pays back cash or UPI later, tap <strong>Settle Due</strong> on their card to record a partial or full payment with receipt note.</li>
+                <li>Tap <strong>Edit</strong> anytime to update phone/limit details, or tap <strong>Quick Bill</strong> to jump straight to POS billing with that customer pre-selected.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 11: DATA VAULT, BACKUP, E2EE SYNC & FX ESTIMATOR -->
+        <!-- ============================================================ -->
+        <article id="sec-vault" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-teal-400">Section 11 • Tab 5: Backup, FX &amp; Updates</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">10-Year Offline Vault, Multi-Counter Smart Merge, E2EE Sync &amp; Currency Converter</h2>
+            </div>
+            <span class="help-pill">Data Protection</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="help-step">
+              <span class="help-step-num">1</span>
+              <div>
+                <strong class="text-white block">Download Signed Vault Backup (JSON) &amp; Set Reminder Schedule</strong>
+                <p class="text-slate-300 mt-0.5">Open <strong>5. Backup, FX &amp; Updates</strong> (or tap <strong>Vault</strong> on Store Home) and click <strong>Download Signed Vault</strong>. This saves a tamper-sealed <code>.json</code> archive containing all bills, customers, Khata payments, catalog barcodes, tax slabs, and store settings. Choose <strong>Weekly</strong>, <strong>Every 10 Bills</strong>, or <strong>Monthly</strong> reminders so you never forget to back up to Google Drive or a USB stick.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">2</span>
+              <div>
+                <strong class="text-white block">Restore or Smart Merge Across Devices</strong>
+                <p class="text-slate-300 mt-0.5">Click <strong>Upload Backup File</strong> to restore onto a new phone/PC or merge two checkout counters (<code>C1</code> + <code>C2</code>). Smart Merge verifies the cryptographic Vault seal, combines unique invoice IDs without overwriting newer bills, and recalculates customer Khata balances automatically.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">3</span>
+              <div>
+                <strong class="text-white block">Export Tax / GSTR-1 CSV &amp; Spreadsheet CSV Ledger</strong>
+                <p class="text-slate-300 mt-0.5">Click <strong>Export Tax / GSTR-1 CSV</strong> to generate a clean tax-filing sheet (automatically excludes voided bills and 0% unregistered Cash Memos), or click <strong>Export CSV Ledger</strong> for a full Excel spreadsheet of all sales.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">4</span>
+              <div>
+                <strong class="text-white block">AES-256-GCM Encrypted Sync (E2EE) &amp; Multi-Currency Estimator</strong>
+                <p class="text-slate-300 mt-0.5">Tap <strong>E2EE Sync</strong> in the top bar (Admin role) to encrypt your entire Vault with a Master Passphrase (PBKDF2 100,000 iterations + 256-bit AES-GCM) before exporting or sending to a private relay. In Panel 5, use the <strong>Global Retail Multi-Currency Estimator</strong> to convert local bill amounts into 12 currencies with live daily FX rates (and offline fallback) for tourist or border-market shoppers.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 12: STAFF PINS (RBAC), LICENSING, REFERRALS & FIXES -->
+        <!-- ============================================================ -->
+        <article id="sec-security-license" class="help-section space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase text-teal-400">Section 12 • Security, Licensing &amp; Troubleshooting</span>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Staff PINs (RBAC), Shift Reconciliation, SB5 Keys &amp; Quick Fixes</h2>
+            </div>
+            <span class="help-pill">Owner Controls</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-800">
+            <table class="help-table">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Default PIN</th>
+                  <th>Allowed Actions</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="font-bold text-slate-200">ROLE_CASHIER</td>
+                  <td class="font-mono text-slate-400">No PIN needed to lock</td>
+                  <td>Scan barcodes, create today's bills, and print receipts. Price overrides, discounts, backdating, bill voids, and Vault exports are locked.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-amber-300">ROLE_MANAGER</td>
+                  <td class="font-mono text-amber-300">0000 (Change ASAP)</td>
+                  <td>Everything in Cashier + price/discount overrides, voiding/editing bills, and viewing Daily Shift Reconciliation totals (Cash, UPI, Credit, Net &amp; Profit).</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-teal-300">ROLE_ADMIN</td>
+                  <td class="font-mono text-teal-300">1234 (Change ASAP)</td>
+                  <td>Full unrestricted master control including Store Profile, Tax Slabs, Vault Backup/Restore, E2EE Sync, and changing PINs.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="help-step">
+              <span class="help-step-num">1</span>
+              <div>
+                <strong class="text-white block">Change Default PINs Immediately</strong>
+                <p class="text-slate-300 mt-0.5">Tap <strong>Change Admin / Manager PIN</strong> on Store Home (or tap the active role badge in the top bar). Enter your current PIN (<code>1234</code> for Admin, <code>0000</code> for Manager) and set your own 4–8 digit private PIN. PINs are stored as salted SHA-256 hashes.</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">2</span>
+              <div>
+                <strong class="text-white block">Activating Your Store-Bound SB5 License Key &amp; Stacking Referrals</strong>
+                <p class="text-slate-300 mt-0.5">Tap the <strong>Crown / Trial Badge</strong> in the top bar to view your unique <strong>Store ID</strong> (<code>RTL-XXXX-XXXX</code>). Purchase a Monthly or Annual plan on <a href="/pricing.html" class="text-teal-300 underline">smartbillinginvoice.in/pricing.html</a> with your Store ID to receive your signed <code>SB5</code> key automatically by email. Paste it into <strong>Step 3</strong> and tap <strong>Verify &amp; Activate</strong>. You can also paste stackable <code>SB5-BONUS30</code> referral keys (+30 free days each) into the exact same box—they automatically stack on top of your existing expiry date!</p>
+              </div>
+            </div>
+            <div class="help-step">
+              <span class="help-step-num">3</span>
+              <div>
+                <strong class="text-white block">Quick Troubleshooting Tips</strong>
+                <ul class="list-disc list-inside space-y-1 text-slate-300 mt-1">
+                  <li><strong>Old version showing after an update?</strong> Open <strong>5. Backup, FX &amp; Updates &rarr; Check for Updates</strong>, or click the green <strong>Update Now (Instant Reload)</strong> banner when it appears.</li>
+                  <li><strong>Camera barcode scanner won't open?</strong> Grant Camera permission in browser site settings, or use the <strong>Upload Barcode Photo</strong> option inside the camera popup.</li>
+                  <li><strong>Moved to a new phone/laptop?</strong> Download a Signed Vault JSON from the old device, open the POS on the new device, and upload it in <strong>5. Backup, FX &amp; Updates &rarr; Restore / Smart Merge</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 border border-teal-500/30 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <strong class="text-white text-sm block">Still have a question about setting up your counter?</strong>
+              <p class="text-xs text-slate-400">Email our support team anytime with your Store ID or screenshot—we respond promptly at zero extra cost.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <a href="mailto:smartpocketledger@gmail.com" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">
+                <i class="fa-solid fa-envelope mr-1.5"></i>Email Support
+              </a>
+              <a href="/pricing.html#faq" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">
+                View Billing FAQ
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-8 px-4 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 Lakpa Nupu Bhutia (Kurseong, Darjeeling, WB, India-734224) &bull; Smart Billing POS (v4.6.0)</p>
+      <div class="flex flex-wrap items-center gap-4 font-semibold">
+        <a href="/" class="hover:text-white">Home</a>
+        <a href="/help.html" class="text-teal-400">Help Guide</a>
+        <a href="/pricing.html" class="hover:text-white">Pricing</a>
+        <a href="/tools.html" class="hover:text-white">Free Tools</a>
+        <a href="/terms.html" class="hover:text-white">Terms</a>
+        <a href="/privacy.html" class="hover:text-white">Privacy</a>
+        <a href="/refund.html" class="hover:text-white">Refund Policy</a>
+        <a href="mailto:smartpocketledger@gmail.com" class="hover:text-white">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/site-i18n.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("help-search-input");
+      const clearBtn = document.getElementById("btn-help-search-clear");
+      const statusEl = document.getElementById("help-search-status");
+      const sections = Array.from(document.querySelectorAll("#help-chapters-container .help-section"));
+      const tocLinks = Array.from(document.querySelectorAll(".help-toc a[href^='#']"));
+
+      function runSearch() {
+        const q = (searchInput?.value || "").trim().toLowerCase();
+        if (clearBtn) clearBtn.classList.toggle("hidden", !q);
+        let shown = 0;
+        sections.forEach((sec) => {
+          const match = !q || sec.textContent.toLowerCase().includes(q);
+          sec.classList.toggle("search-hidden", !match);
+          if (match) shown++;
+        });
+        if (statusEl) {
+          if (!q) {
+            statusEl.classList.add("hidden");
+          } else {
+            statusEl.classList.remove("hidden");
+            statusEl.textContent = shown > 0
+              ? `Showing ${shown} of ${sections.length} guide section(s) matching "${q}".`
+              : `No guide sections matched "${q}". Try keywords like "barcode", "RawBT", "GSTR-2B", "scale", "Khata", or "PIN".`;
+          }
+        }
+      }
+
+      searchInput?.addEventListener("input", runSearch);
+      clearBtn?.addEventListener("click", () => {
+        if (searchInput) searchInput.value = "";
+        runSearch();
+        searchInput?.focus();
+      });
+
+      document.getElementById("btn-help-print-guide")?.addEventListener("click", () => {
+        if (searchInput && searchInput.value) {
+          searchInput.value = "";
+          runSearch();
+        }
+        window.print();
+      });
+
+      // Highlight active TOC link on scroll
+      if ("IntersectionObserver" in window && tocLinks.length) {
+        const map = new Map(tocLinks.map((a) => [a.getAttribute("href").slice(1), a]));
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              tocLinks.forEach((a) => a.classList.remove("toc-active"));
+              map.get(en.target.id)?.classList.add("toc-active");
+            }
+          });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 });
+        sections.forEach((s) => io.observe(s));
+      }
+    });
+  </script>
+</body>
+</html>
