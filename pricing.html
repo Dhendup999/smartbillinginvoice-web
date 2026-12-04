@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.5.3)</title>
+  <title>Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.6.0)</title>
   <meta name="theme-color" content="#0f172a">
   <link rel="canonical" href="https://smartbillinginvoice.in/pricing.html">
-  <meta name="description" content="Simple pricing for Smart Grocery &amp; Retail POS (v4.5.3): 60-day free trial, ₹300/month ($3.99) or ₹2,200/year ($28.99 — Save 39%) with store-bound SB5 keys.">
+  <meta name="description" content="Simple pricing for Smart Grocery &amp; Retail POS (v4.6.0): 60-day free trial, ₹300/month ($3.99) or ₹2,200/year ($28.99 — Save 39%) with store-bound SB5 keys.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="icon" type="image/png" href="/favicon-64.png">
   <link rel="apple-touch-icon" href="/icon-192.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Smart Billing &amp; Retail POS">
   <meta property="og:url" content="https://smartbillinginvoice.in/pricing.html">
-  <meta property="og:title" content="Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.5.3)">
+  <meta property="og:title" content="Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.6.0)">
   <meta property="og:description" content="Start with a 60-day free trial. Upgrade anytime for ₹300/month ($3.99) or ₹2,200/year ($28.99 — Save 39%).">
   <meta property="og:image" content="https://smartbillinginvoice.in/icon-512.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.5.3)">
+  <meta name="twitter:title" content="Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.6.0)">
   <meta name="twitter:description" content="60-day free trial, then ₹300/month ($3.99) or ₹2,200/year ($28.99 — Save 39%).">
   <meta name="twitter:image" content="https://smartbillinginvoice.in/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,7 +60,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://smartbillinginvoice.in/pricing.html#software",
       "name": "Smart Grocery & Retail POS",
-      "softwareVersion": "4.5.3",
+      "softwareVersion": "4.6.0",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux, Web PWA",
       "url": "https://smartbillinginvoice.in/pricing.html",
@@ -163,6 +163,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Enter your Store Activation ID (RTL-XXXX-XXXX) and email in the Referral section on smartbillinginvoice.in to copy your personal referral link. Whenever another shopkeeper subscribes to a paid Monthly or Annual plan through your link, you automatically receive a stackable SB5-BONUS30 key (+30 free days) by email. You can stack unlimited referrals—for example, 10 paid referrals add +300 days on top of your current trial, monthly, or annual expiry date. Self-referrals (using your own Store ID) are blocked, free trials do not qualify, and if a referred buyer refunds within the 14-day refund window, only that specific +30-day bonus is automatically subtracted while your own paid plan and other valid referrals stay active."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Purchase and Input Tax Reconciliation (GSTR-2B / Global CSV) work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Supplier deliveries saved via Stock-In or added manually in Tax Recon are stored in your offline Purchase Register. Upload an official GSTR-2B.json file (India) or any Supplier or Tax Portal CSV (across all 12 countries) inside Tax Recon to match Tax IDs and invoice numbers locally in your browser, separate Eligible Input Tax from Tax at Risk, and export a CA-ready Reconciliation CSV."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I connect a digital weighing scale to Smart Retail POS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Smart Retail POS supports 3 weighing modes: direct live streaming via the Web Serial API (USB, RS-232-to-USB, and Bluetooth SPP scales in Chrome/Edge on Desktop and Android), EAN-13 variable-weight label-scale barcodes (prefix 20-29, compatible with all devices including iPhone and iPad), and USB HID keyboard-wedge scales with automatic unit cleanup."
           }
         }
       ]
@@ -416,6 +432,26 @@
             Enter your <strong>Store Activation ID</strong> (<code>RTL-XXXX-XXXX</code>) and email in the <a href="#referral" class="text-amber-300 underline">Referral section</a> above to copy your personal referral link. Whenever another shopkeeper subscribes to a paid Monthly or Annual plan using your link, you automatically receive a stackable <code>SB5-BONUS30</code> key (<strong>+30 free days</strong>) by email. Paste each key into <strong>Plans &raquo; Step 3</strong> to stack unlimited rewards on top of your existing trial, monthly, or annual expiry date (for example, <strong>10 paid referrals = +300 free days</strong>). Self-referrals and free trials do not qualify, and if a referred buyer refunds within the 14-day refund window, only those specific +30 bonus days are automatically adjusted while your own paid plan and other valid referrals stay active.
           </p>
         </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>9. How does Purchase &amp; Input Tax Reconciliation (GSTR-2B / Global CSV) work?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Every supplier delivery saved via <strong>Stock-In</strong> (or added manually in <strong>Tax Recon</strong>) is logged in your offline Purchase Register. Open <strong>Tax Recon</strong> on the POS counter toolbar and upload your official <code>GSTR-2B.json</code> (India) or any <strong>Supplier / Tax Portal CSV</strong> (all 12 countries). The 100% browser-side matcher reconciles Tax IDs and invoice numbers within your rounding tolerance (default <code>&plusmn;2</code>), flags probable format mismatches, separates <strong>Eligible Input Tax</strong> from <strong>Tax at Risk</strong>, and exports a CA-ready CSV without uploading your financial records to any server.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>10. Can I connect a digital weighing scale to the POS?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Yes—tap <strong>Scale</strong> on the POS counter toolbar for 3-mode weighing support: (1) <strong>Web Serial Live Stream</strong> for USB, RS-232-to-USB, and Bluetooth SPP scales in Chrome/Edge on Desktop &amp; Android with 1-tap <strong>Weigh</strong> capture on <code>Kg</code>/<code>Gram</code> rows; (2) <strong>EAN-13 Weight Barcodes (<code>20</code>–<code>29</code>)</strong> printed by label scales, which work across all devices including iPhone and iPad; and (3) <strong>USB Keyboard-Wedge Scales</strong> plus a built-in Test Scale Simulator.
+            </p>
+          </details>
       </div>
     </div>
   </section>

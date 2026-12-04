@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="Smart Billing &amp; Retail POS">
   <meta property="og:locale" content="en_IN">
   <meta property="og:url" content="https://smartbillinginvoice.in/">
-  <meta property="og:title" content="Smart Billing &amp; Retail POS (v4.5.3) — Offline GST, Cash Memo &amp; Thermal Print">
+  <meta property="og:title" content="Smart Billing &amp; Retail POS (v4.6.0) — Offline GST, Cash Memo &amp; Thermal Print">
   <meta property="og:description" content="60-day free trial. Works 100% offline on Android, iPhone &amp; PC for grocery, kirana, restaurant, hotel, pharmacy &amp; retail counters with 80mm thermal/Bluetooth print, barcode scanner &amp; Khata.">
   <meta property="og:image" content="https://smartbillinginvoice.in/icon-512.png">
   <meta property="og:image:width" content="512">
@@ -87,7 +87,7 @@
       "@id": "https://smartbillinginvoice.in/#software",
       "name": "Smart Grocery & Retail POS",
       "alternateName": "SmartBilling Retail POS",
-      "softwareVersion": "4.5.3",
+      "softwareVersion": "4.6.0",
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "Point of Sale & Billing Software",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux, Web PWA",
@@ -132,7 +132,9 @@
         "1-Click Return / Exchange & Credit Notes with Automatic Stock Restoration",
         "Industry Item Fields (Batch/Expiry, IMEI/Warranty, Size/Color, Gym Renewals) & Quick Stock-In",
         "14 Languages Including Full Arabic & Urdu Right-to-Left (RTL) Support",
-        "12 Global Currencies with Live Daily FX Rates & Localized Paddle Checkout"
+        "12 Global Currencies with Live Daily FX Rates & Localized Paddle Checkout",
+        "Universal Purchase & Input Tax Reconciliation (India GSTR-2B JSON + Global CSV)",
+        "3-Mode Native Weighing Scale Integration (Web Serial Live Stream, EAN-13 Weight Barcodes & HID Wedge)"
       ],
       "publisher": {
         "@id": "https://smartbillinginvoice.in/#organization"
@@ -247,6 +249,22 @@
             "@type": "Answer",
             "text": "Enter your Store Activation ID (RTL-XXXX-XXXX) and email in the Referral section on smartbillinginvoice.in to copy your personal referral link. Whenever another shopkeeper subscribes to a paid Monthly or Annual plan through your link, you automatically receive a stackable SB5-BONUS30 key (+30 free days) by email. You can stack unlimited referrals—for example, 10 paid referrals add +300 days on top of your current trial, monthly, or annual expiry date. Self-referrals (using your own Store ID) are blocked, free trials do not qualify, and if a referred buyer refunds within the 14-day refund window, only that specific +30-day bonus is automatically subtracted while your own paid plan and other valid referrals stay active."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Purchase and Input Tax Reconciliation (GSTR-2B / Global CSV) work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Supplier deliveries saved via Stock-In or added manually in Tax Recon are stored in your offline Purchase Register. Upload an official GSTR-2B.json file (India) or any Supplier or Tax Portal CSV (across all 12 countries) inside Tax Recon to match Tax IDs and invoice numbers locally in your browser, separate Eligible Input Tax from Tax at Risk, and export a CA-ready Reconciliation CSV."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I connect a digital weighing scale to Smart Retail POS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Smart Retail POS supports 3 weighing modes: direct live streaming via the Web Serial API (USB, RS-232-to-USB, and Bluetooth SPP scales in Chrome/Edge on Desktop and Android), EAN-13 variable-weight label-scale barcodes (prefix 20-29, compatible with all devices including iPhone and iPad), and USB HID keyboard-wedge scales with automatic unit cleanup."
+          }
         }
       ]
     }
@@ -268,7 +286,7 @@
   <!-- TOP ANNOUNCEMENT BAR -->
   <div class="bg-gradient-to-r from-teal-900 via-emerald-900 to-teal-900 border-b border-teal-500/30 text-xs py-2 px-4 text-center">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
-      <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider">v4.5.3 Global Release</span>
+      <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider">v4.6.0 Global Release</span>
       <span data-site-i18n="ann_text" class="text-teal-100 font-medium">60-Day Unrestricted Free Trial • Works 100% Offline on Android, iPhone &amp; PC • 14 Languages (RTL Ready)</span>
       <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 font-extrabold underline inline-flex items-center space-x-1 ml-1">
         <span data-site-i18n="ann_cta">Launch Live POS App</span>
@@ -285,7 +303,7 @@
         <div>
           <div class="flex items-center space-x-1.5">
             <span class="font-black text-base sm:text-lg text-white tracking-tight">Smart Retail POS</span>
-            <span class="text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full border border-teal-500/30">v4.5.3</span>
+            <span class="text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full border border-teal-500/30">v4.6.0</span>
           </div>
           <span class="text-[11px] text-slate-400 block">Global Grocery, Restaurant, Hotel &amp; Retail Billing</span>
         </div>
@@ -370,7 +388,7 @@
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               <span class="text-[11px] font-mono text-slate-400 ml-1">Real Live App Preview</span>
             </div>
-            <span class="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30 font-bold">v4.5.3</span>
+            <span class="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30 font-bold">v4.6.0</span>
           </div>
 
           <!-- Interactive Real Screenshot Tabs -->
@@ -405,7 +423,7 @@
     <section id="screenshots" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto space-y-10 border-b border-slate-800/80">
       <div class="text-center max-w-3xl mx-auto space-y-2.5">
         <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">Real App Interface • No Mockups</span>
-        <h2 class="text-2xl sm:text-4xl font-black text-white">See Smart Retail POS (v4.5.3) in Action</h2>
+        <h2 class="text-2xl sm:text-4xl font-black text-white">See Smart Retail POS (v4.6.0) in Action</h2>
         <p class="text-xs sm:text-sm text-slate-400">Actual mobile counter screens from <span class="text-teal-300 font-mono">smartretailergrocery.netlify.app</span>—designed for fast thumb tapping, barcode scanning, and instant 80mm/A4 printing.</p>
       </div>
 
@@ -892,6 +910,26 @@
               Enter your <strong>Store Activation ID</strong> (<code>RTL-XXXX-XXXX</code>) and email in the <a href="#referral" class="text-amber-300 underline">Referral section</a> to copy your personal referral link. Whenever another shopkeeper subscribes to a paid Monthly or Annual plan using your link, you automatically receive a stackable <code>SB5-BONUS30</code> key (<strong>+30 free days</strong>) by email. Paste each key into <strong>Plans &raquo; Step 3</strong> to stack unlimited rewards on top of your existing trial, monthly, or annual expiry date (for example, <strong>10 paid referrals = +300 free days</strong>). Self-referrals and free trials do not qualify, and if a referred buyer refunds within the 14-day refund window, only those specific +30 bonus days are automatically adjusted while your own paid plan and other valid referrals stay active.
             </p>
           </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>9. How does Purchase &amp; Input Tax Reconciliation (GSTR-2B / Global CSV) work?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Every supplier delivery saved via <strong>Stock-In</strong> (or added manually in <strong>Tax Recon</strong>) is logged in your offline Purchase Register. Open <strong>Tax Recon</strong> on the POS counter toolbar and upload your official <code>GSTR-2B.json</code> (India) or any <strong>Supplier / Tax Portal CSV</strong> (all 12 countries). The 100% browser-side matcher reconciles Tax IDs and invoice numbers within your rounding tolerance (default <code>&plusmn;2</code>), flags probable format mismatches, separates <strong>Eligible Input Tax</strong> from <strong>Tax at Risk</strong>, and exports a CA-ready CSV without uploading your financial records to any server.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>10. Can I connect a digital weighing scale to the POS?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Yes—tap <strong>Scale</strong> on the POS counter toolbar for 3-mode weighing support: (1) <strong>Web Serial Live Stream</strong> for USB, RS-232-to-USB, and Bluetooth SPP scales in Chrome/Edge on Desktop &amp; Android with 1-tap <strong>Weigh</strong> capture on <code>Kg</code>/<code>Gram</code> rows; (2) <strong>EAN-13 Weight Barcodes (<code>20</code>–<code>29</code>)</strong> printed by label scales, which work across all devices including iPhone and iPad; and (3) <strong>USB Keyboard-Wedge Scales</strong> plus a built-in Test Scale Simulator.
+            </p>
+          </details>
         </div>
       </div>
     </section>
@@ -905,7 +943,7 @@
         <div class="flex items-center space-x-3">
           <img src="/favicon-64.png" alt="Smart Billing &amp; Retail POS Logo" width="32" height="32" class="w-8 h-8 rounded-lg border border-slate-700">
           <div>
-            <p class="font-bold text-white">Smart Grocery &amp; Retail POS (v4.5.3 Global Edition)</p>
+            <p class="font-bold text-white">Smart Grocery &amp; Retail POS (v4.6.0 Global Edition)</p>
             <p class="text-[11px] text-slate-500">&copy; 2026 Lakpa Nupu Bhutia (Kurseong, Darjeeling, WB, India-734224 • smartpocketledger@gmail.com). All rights reserved.</p>
           </div>
         </div>
