@@ -222,6 +222,89 @@
     }
     html[dir="rtl"] .help-table th,
     html[dir="rtl"] .help-table td { text-align: right; }
+    
+    /* Fix dark search bar & missing utility classes not compiled in styles.css */
+    #help-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background-color: #020617 !important;
+      border: 1px solid #334155 !important;
+      border-radius: 1rem;
+      padding: 0.65rem 0.9rem;
+      color-scheme: dark;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #help-search-wrap:focus-within {
+      border-color: #2dd4bf !important;
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.22);
+    }
+    #help-search-input {
+      width: 100%;
+      background-color: transparent !important;
+      background: transparent !important;
+      color: #f8fafc !important;
+      border: 0 !important;
+      outline: none !important;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color-scheme: dark;
+      -webkit-appearance: none;
+    }
+    #help-search-input::placeholder {
+      color: #94a3b8 !important;
+      opacity: 1;
+    }
+    #btn-help-search-clear {
+      background-color: #1e293b !important;
+      color: #cbd5e1 !important;
+      border: 1px solid #334155;
+      border-radius: 0.5rem;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    #btn-help-search-clear:hover {
+      background-color: #334155 !important;
+      color: #ffffff !important;
+    }
+    .help-lang-summary {
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #ccfbf1;
+      border-radius: 0.9rem;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .help-lang-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: 1rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.78rem;
+      color: #fef3c7;
+    }
+    .list-disc { list-style-type: disc; }
+    .overflow-x-auto { overflow-x: auto; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-8 { padding-bottom: 2rem; }
+    .text-indigo-300 { color: #a5b4fc; }
+    .text-purple-300 { color: #d8b4fe; }
+    @media (min-width: 1024px) {
+      .lg\:items-end { align-items: flex-end; }
+    }
+
     @media print {
       header, footer, .no-print, .desktop-only-toc, .mobile-toc-strip { display: none !important; }
       body { background: #ffffff !important; color: #0f172a !important; }
@@ -266,32 +349,38 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center space-x-1.5 bg-teal-500/15 border border-teal-500/30 text-teal-300 text-xs font-bold px-3 py-1 rounded-full">
               <i class="fa-solid fa-book-open"></i>
-              <span>Official Step-by-Step Guide</span>
+              <span id="help-hero-badge">Official Step-by-Step Guide</span>
             </span>
             <span class="text-[11px] font-mono bg-slate-900 border border-slate-700 text-amber-300 px-2.5 py-1 rounded-full font-bold">POS v4.6.0</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-black text-white leading-tight">How to Use Smart Grocery &amp; Retail POS</h1>
-          <p class="text-sm text-slate-300 leading-relaxed">
+          <h1 id="help-hero-h1" class="text-3xl sm:text-4xl font-black text-white leading-tight">How to Use Smart Grocery &amp; Retail POS</h1>
+          <p id="help-hero-intro" class="text-sm text-slate-300 leading-relaxed">
             A complete section-by-section handbook hosted here on <span class="font-mono text-teal-300">smartbillinginvoice.in</span> so your POS app stays fast and lightweight offline. Learn every screen—from first-time setup and barcode billing to 80mm Bluetooth printing, GSTR-2B tax reconciliation, weighing scales, Khata, and encrypted backups.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
           <button type="button" id="btn-help-print-guide" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer transition">
-            <i class="fa-solid fa-print text-teal-400 mr-1.5"></i>Print / Save PDF Guide
+            <i class="fa-solid fa-print text-teal-400 mr-1.5"></i><span id="help-btn-print-label">Print / Save PDF Guide</span>
           </button>
           <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">
-            Launch Live POS &rarr;
+            <span id="help-btn-launch-label">Launch Live POS &rarr;</span>
           </a>
         </div>
       </div>
 
-      <!-- INSTANT GUIDE SEARCH BAR -->
+      <!-- NON-ENGLISH LANGUAGE SUMMARY & 1-CLICK FULL TRANSLATE BAR -->
+      <div id="help-lang-banner" class="hidden help-lang-banner no-print">
+        <span id="help-lang-note"></span>
+        <a id="help-lang-full-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-3.5 py-1.5 rounded-xl transition whitespace-nowrap"></a>
+      </div>
+
+      <!-- INSTANT GUIDE SEARCH BAR (DARK-THEMED) -->
       <div class="max-w-2xl pt-2 no-print">
-        <div class="flex items-center bg-slate-900 border border-slate-700 rounded-2xl px-3.5 py-2.5 gap-2.5">
-          <i class="fa-solid fa-magnifying-glass text-teal-400 text-sm"></i>
-          <input type="text" id="help-search-input" placeholder="Search any feature: RawBT Bluetooth, KOT, GSTR-2B, weighing scale, PIN, Khata, backup, SB5 key..." class="w-full bg-transparent text-xs sm:text-sm text-white focus:outline-none">
-          <button type="button" id="btn-help-search-clear" class="hidden text-xs font-bold text-slate-400 hover:text-white px-2 py-0.5 rounded-lg cursor-pointer">Clear</button>
+        <div id="help-search-wrap">
+          <i class="fa-solid fa-magnifying-glass text-teal-400 text-sm" style="flex-shrink:0;"></i>
+          <input type="text" id="help-search-input" autocomplete="off" spellcheck="false" placeholder="Search any feature: RawBT Bluetooth, KOT, GSTR-2B, weighing scale, PIN, Khata, backup, SB5 key...">
+          <button type="button" id="btn-help-search-clear" class="hidden cursor-pointer">Clear</button>
         </div>
         <p id="help-search-status" class="text-[11px] text-slate-400 mt-1.5 hidden"></p>
       </div>
@@ -319,7 +408,7 @@
       <!-- DESKTOP STICKY SIDEBAR TOC -->
       <aside class="desktop-only-toc no-print">
         <div class="help-toc bg-slate-900/90 border border-slate-800 rounded-3xl p-4 space-y-1">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-teal-400 font-bold px-2.5 pb-2 border-b border-slate-800 mb-2">
+          <div id="help-toc-title" class="text-[11px] font-mono uppercase tracking-wider text-teal-400 font-bold px-2.5 pb-2 border-b border-slate-800 mb-2">
             Table of Contents (12 Sections)
           </div>
           <a href="#sec-install"><span class="font-mono text-teal-400">01</span> Install, Offline &amp; Languages</a>
@@ -950,15 +1039,15 @@
 
           <div class="bg-slate-950 border border-teal-500/30 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
-              <strong class="text-white text-sm block">Still have a question about setting up your counter?</strong>
-              <p class="text-xs text-slate-400">Email our support team anytime with your Store ID or screenshot—we respond promptly at zero extra cost.</p>
+              <strong id="help-support-title" class="text-white text-sm block">Still have a question about setting up your counter?</strong>
+              <p id="help-support-desc" class="text-xs text-slate-400">Email our support team anytime with your Store ID or screenshot—we respond promptly at zero extra cost.</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
               <a href="mailto:smartpocketledger@gmail.com" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">
-                <i class="fa-solid fa-envelope mr-1.5"></i>Email Support
+                <i class="fa-solid fa-envelope mr-1.5"></i><span id="help-btn-email-label">Email Support</span>
               </a>
               <a href="/pricing.html#faq" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">
-                View Billing FAQ
+                <span id="help-btn-faq-label">View Billing FAQ</span>
               </a>
             </div>
           </div>
@@ -986,6 +1075,7 @@
   </footer>
 
   <script src="/site-i18n.js" defer></script>
+  <script src="/help-i18n.js" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const searchInput = document.getElementById("help-search-input");
