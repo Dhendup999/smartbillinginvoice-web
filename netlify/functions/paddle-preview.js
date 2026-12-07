@@ -16,8 +16,9 @@ const ZERO_DECIMAL_CURRENCIES = new Set([
   "PYG", "RWF", "UGX", "VND", "VUV", "XAF", "XOF", "XPF"
 ]);
 
-function parseAmount(item, currencyCode) {
-  const minor = Number(item?.totals?.subtotal ?? 0);
+function parseAmount(item, currencyCode, field = "total") {
+  const raw = item?.totals?.[field] ?? item?.totals?.total ?? item?.totals?.subtotal ?? 0;
+  const minor = Number(raw);
   if (!Number.isFinite(minor)) return 0;
   if (ZERO_DECIMAL_CURRENCIES.has(String(currencyCode || "").toUpperCase())) {
     return Math.round(minor);
@@ -82,6 +83,11 @@ exports.handler = async function (event) {
     const mItem = items.find((li) => li.price?.id === MONTHLY_PRICE_ID);
     const yItem = items.find((li) => li.price?.id === YEARLY_PRICE_ID);
 
+    const monthlyFormatted = mItem?.formatted_totals?.total || mItem?.formatted_totals?.subtotal || "$3.99";
+    const yearlyFormatted = yItem?.formatted_totals?.total || yItem?.formatted_totals?.subtotal || "$28.99";
+    const monthlyNum = mItem ? parseAmount(mItem, currencyCode, "total") : 3.99;
+    const yearlyNum = yItem ? parseAmount(yItem, currencyCode, "total") : 28.99;
+
     return {
       statusCode: 200,
       headers: { ...CORS_HEADERS, "Cache-Control": "public, max-age=300" },
@@ -89,10 +95,16 @@ exports.handler = async function (event) {
         ok: true,
         countryCode: country,
         currencyCode,
-        monthly: mItem?.formatted_totals?.subtotal || "$3.99",
-        yearly: yItem?.formatted_totals?.subtotal || "$28.99",
-        monthlyNum: mItem ? parseAmount(mItem, currencyCode) : 3.99,
-        yearlyNum: yItem ? parseAmount(yItem, currencyCode) : 28.99
+        monthly: monthlyFormatted,
+        yearly: yearlyFormatted,
+        monthlyTotal: monthlyFormatted,
+        yearlyTotal: yearlyFormatted,
+        monthlySubtotal: mItem?.formatted_totals?.subtotal || monthlyFormatted,
+        yearlySubtotal: yItem?.formatted_totals?.subtotal || yearlyFormatted,
+        monthlyNum,
+        yearlyNum,
+        monthlyTotalNum: monthlyNum,
+        yearlyTotalNum: yearlyNum
       })
     };
   } catch (err) {
