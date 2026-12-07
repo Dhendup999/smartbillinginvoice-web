@@ -43,16 +43,20 @@ function initPaddleBilling() {
     }
     Paddle.Initialize({
       token: PADDLE_CONFIG.clientToken,
-      pwCustomer: {},
       checkout: {
         settings: { displayMode: "overlay", theme: "dark", locale: "en" }
       },
       eventCallback: function (event) {
-        if (event && event.name === "checkout.completed") {
+        if (!event || !event.name) return;
+        if (event.name === "checkout.completed") {
           showStatusModal(
             "Payment Completed via Paddle!",
             "Thank you for subscribing to Smart Grocery & Retail POS. Your store-bound SB5 license key will be delivered to your checkout email shortly."
           );
+        } else if (event.name === "checkout.error") {
+          const detail = event.detail || event.error?.detail || "Unable to open Paddle Checkout. Please verify your domain approval and price configuration in Paddle.";
+          console.error("Paddle checkout.error:", event);
+          showStatusModal("Paddle Checkout Error", detail);
         }
       }
     });
@@ -137,14 +141,13 @@ async function refreshLivePaddlePrices(selectedCountry) {
   }
 }
 
-function launchPaddleCheckout(planType, storeId, referredBy, selectedCountry) {
+function launchPaddleCheckout(planType, storeId, referredBy) {
   const priceId = planType === "monthly" ? PADDLE_CONFIG.monthlyPriceId : PADDLE_CONFIG.yearlyPriceId;
 
   if (paddleReady && typeof Paddle !== "undefined" && priceId) {
+    // Note: Paddle.js v2 rejects customer.address without customer.email or customer.id;
+    // Paddle Checkout automatically detects country & INR/UPI from IP or buyer's country selection.
     const payload = { items: [{ priceId, quantity: 1 }] };
-    if (selectedCountry && selectedCountry !== "AUTO") {
-      payload.customer = { address: { countryCode: selectedCountry } };
-    }
     if (storeId || referredBy) {
       payload.customData = {};
       if (storeId) payload.customData.storeActivationId = storeId;
@@ -183,7 +186,7 @@ function openPaddlePlanCheckout(planType, skipEmptyStoreGuard = false) {
       "For automatic instant email delivery of your SB5 license key, open the POS app, copy your Store ID (RTL-XXXX-XXXX) from the Subscription screen, and paste it in the 'Your Store ID' box first. Or continue now and we will email your key after verifying your Store ID.",
       {
         label: "Continue to Checkout Anyway →",
-        onClick: () => launchPaddleCheckout(planType, "", referredBy, selectedCountry)
+        onClick: () => launchPaddleCheckout(planType, "", referredBy)
       }
     );
     if (storeInput) storeInput.focus();
@@ -193,7 +196,7 @@ function openPaddlePlanCheckout(planType, skipEmptyStoreGuard = false) {
   if (storeId) {
     try { sessionStorage.setItem(SESSION_STORE_ID_KEY, storeId); } catch (_) {}
   }
-  launchPaddleCheckout(planType, storeId, referredBy, selectedCountry);
+  launchPaddleCheckout(planType, storeId, referredBy);
 }
 
 function hydrateCheckoutParamsFromUrlAndSession() {
@@ -272,6 +275,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   const curSelect = document.getElementById("pricing-currency-select");
   refreshLivePaddlePrices(curSelect ? curSelect.value : "AUTO");
   curSelect?.addEventListener("change", () => refreshLivePaddlePrices(curSelect.value));
+
+  // Auto-open Paddle Checkout immediately when arriving from POS app with Store ID + Plan
+  const params = new URLSearchParams(window.location.search);
+  const deepPlan = (params.get("plan") || "").trim().toLowerCase();
+  const deepStore = (params.get("storeId") || params.get("storeActivationId") || "").trim().toUpperCase();
+  if ((deepPlan === "monthly" || deepPlan === "yearly") && STORE_ID_REGEX.test(deepStore) && paddleReady) {
+    setTimeout(() => openPaddlePlanCheckout(deepPlan, true), 250);
+  }
 
   document.getElementById("btn-paddle-monthly")?.addEventListener("click", () => openPaddlePlanCheckout("monthly"));
   document.getElementById("btn-paddle-yearly")?.addEventListener("click", () => openPaddlePlanCheckout("yearly"));
