@@ -1,37 +1,8 @@
-/**
- * Smart Billing & Retail POS — Paddle Billing v2 Checkout, 12-Currency Live Pricing & Automated Referral Engine (v4.5.3)
- * Supports:
- *   - Live localized currency preview via Paddle.PricePreview across 12 countries
- *   - Automatic live daily FX fallback (open.er-api.com, 12h cache) for currencies Paddle settles in USD (e.g. AED, BDT, NPR) or offline/ad-block fallback
- *   - Syncs Free Trial ($0) + Monthly + Annual price cards and Paddle Checkout locale with selected language & country
- *   - Direct POS handoff (?storeId=RTL-XXXX-XXXX&plan=yearly|monthly)
- *   - Automated referral links (?ref=RTL-XXXX-XXXX&rc=<base64url(referrerEmail)>)
- *   - Self-referral blocking & customData passthrough { storeId, referredBy, referrerEmail }
- */
-
-const BASE_USD = {
-  monthly: 3.99,
-  yearly: 28.99
+const BASE_USD_FALLBACK = {
+  monthly: "$3.99",
+  yearly: "$28.99",
+  sub: "per year (Save 39% • Live local currency at checkout)"
 };
-
-const COUNTRY_CURRENCY_INFO = {
-  IN: { code: "INR", symbol: "₹", integer: true,  locale: "en-IN", fallbackFx: 85.0 },
-  US: { code: "USD", symbol: "$", integer: false, locale: "en-US", fallbackFx: 1.0 },
-  GB: { code: "GBP", symbol: "£", integer: false, locale: "en-GB", fallbackFx: 0.79 },
-  DE: { code: "EUR", symbol: "€", integer: false, locale: "de-DE", fallbackFx: 0.94 },
-  AE: { code: "AED", symbol: "AED ", integer: false, locale: "en-US", fallbackFx: 3.6725 },
-  CA: { code: "CAD", symbol: "C$", integer: false, locale: "en-CA", fallbackFx: 1.40 },
-  AU: { code: "AUD", symbol: "A$", integer: false, locale: "en-AU", fallbackFx: 1.54 },
-  SG: { code: "SGD", symbol: "S$", integer: false, locale: "en-SG", fallbackFx: 1.34 },
-  JP: { code: "JPY", symbol: "¥", integer: true,  locale: "en-US", fallbackFx: 152.0 },
-  ZA: { code: "ZAR", symbol: "R ", integer: false, locale: "en-US", fallbackFx: 18.2 },
-  BD: { code: "BDT", symbol: "৳", integer: true,  locale: "en-IN", fallbackFx: 120.0 },
-  NP: { code: "NPR", symbol: "Rs ", integer: true, locale: "en-IN", fallbackFx: 136.0 }
-};
-
-const PADDLE_SUPPORTED_LOCALES = new Set([
-  "en", "ar", "de", "es", "fr", "ja", "pt", "zh-Hans"
-]);
 
 const PADDLE_CONFIG = {
   environment: "production",
@@ -42,107 +13,10 @@ const PADDLE_CONFIG = {
 };
 
 const STORE_ID_REGEX = /^RTL-[0-9A-F]{4}-[0-9A-F]{4}$/;
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SESSION_STORE_ID_KEY = "sb_checkout_store_id";
 const SESSION_REF_ID_KEY = "sb_checkout_ref_id";
-const SESSION_REF_EMAIL_KEY = "sb_checkout_ref_email";
-const FX_CACHE_KEY = "sb_web_fx_rates_v1";
 
 let paddleReady = false;
-let liveFxRates = null;
-
-function getPaddleLocale() {
-  const siteLang = (typeof window.getSiteLang === "function")
-    ? window.getSiteLang()
-    : (document.documentElement.getAttribute("lang") || "en");
-  if (siteLang === "zh") return "zh-Hans";
-  return PADDLE_SUPPORTED_LOCALES.has(siteLang) ? siteLang : "en";
-}
-
-function encodeBase64UrlUtf8(str) {
-  try {
-    const bytes = new TextEncoder().encode(String(str || "").trim());
-    let bin = "";
-    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-  } catch (_) {
-    return "";
-  }
-}
-
-function decodeBase64UrlUtf8(token) {
-  try {
-    if (!token) return "";
-    const b64 = String(token).replace(/-/g, "+").replace(/_/g, "/");
-    const pad = "=".repeat((4 - (b64.length % 4)) % 4);
-    const bin = atob(b64 + pad);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes).trim();
-  } catch (_) {
-    return "";
-  }
-}
-
-function sanitizeStoreId(raw) {
-  return String(raw || "").trim().toUpperCase();
-}
-
-function sanitizeEmail(raw) {
-  const e = String(raw || "").trim().toLowerCase();
-  return EMAIL_REGEX.test(e) ? e : "";
-}
-
-function formatLocalAmount(usdAmount, countryCode, rateOverride) {
-  const info = COUNTRY_CURRENCY_INFO[countryCode] || COUNTRY_CURRENCY_INFO.US;
-  const fx = Number(rateOverride) || (liveFxRates && Number(liveFxRates[info.code])) || info.fallbackFx || 1;
-  const converted = usdAmount * fx;
-  if (info.integer) {
-    const rounded = Math.round(converted);
-    return `${info.symbol}${rounded.toLocaleString(info.locale)}`;
-  }
-  return `${info.symbol}${converted.toFixed(2)}`;
-}
-
-function updateTrialCurrencyLabel(countryCode, paddleCurrencyCode) {
-  const tEl = document.getElementById("web-price-trial");
-  if (!tEl) return;
-  let info = COUNTRY_CURRENCY_INFO[countryCode];
-  if (!info && paddleCurrencyCode) {
-    info = Object.values(COUNTRY_CURRENCY_INFO).find((c) => c.code === paddleCurrencyCode);
-  }
-  info = info || COUNTRY_CURRENCY_INFO.US;
-  tEl.textContent = info.integer ? `${info.symbol}0` : `${info.symbol}0.00`;
-}
-
-async function ensureLiveFxRates() {
-  if (liveFxRates) return liveFxRates;
-  try {
-    const cachedRaw = localStorage.getItem(FX_CACHE_KEY);
-    if (cachedRaw) {
-      const parsed = JSON.parse(cachedRaw);
-      if (parsed && parsed.rates && (Date.now() - (parsed.ts || 0) < 12 * 60 * 60 * 1000)) {
-        liveFxRates = parsed.rates;
-        return liveFxRates;
-      }
-    }
-  } catch (_) {}
-
-  try {
-    const res = await fetch("https://open.er-api.com/v6/latest/USD");
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.rates) {
-        liveFxRates = data.rates;
-        try {
-          localStorage.setItem(FX_CACHE_KEY, JSON.stringify({ ts: Date.now(), rates: liveFxRates }));
-        } catch (_) {}
-        return liveFxRates;
-      }
-    }
-  } catch (_) {}
-  return null;
-}
 
 async function loadPaddleConfig() {
   try {
@@ -171,13 +45,13 @@ function initPaddleBilling() {
       token: PADDLE_CONFIG.clientToken,
       pwCustomer: {},
       checkout: {
-        settings: { displayMode: "overlay", theme: "dark", locale: getPaddleLocale() }
+        settings: { displayMode: "overlay", theme: "dark", locale: "en" }
       },
       eventCallback: function (event) {
         if (event && event.name === "checkout.completed") {
           showStatusModal(
             "Payment Completed via Paddle!",
-            "Thank you for subscribing to Smart Grocery & Retail POS. Your store-bound SB5 license key is on its way to your checkout email from license@smartbillinginvoice.in."
+            "Thank you for subscribing to Smart Grocery & Retail POS. Your store-bound SB5 license key will be delivered to your checkout email shortly."
           );
         }
       }
@@ -197,6 +71,7 @@ function showStatusModal(titleText, msgText, actionBtnConfig = null) {
   title.textContent = titleText;
   msg.textContent = msgText;
 
+  // Remove any previously injected temporary action button
   const prevBtn = document.getElementById("btn-paddle-status-continue");
   if (prevBtn) prevBtn.remove();
 
@@ -219,46 +94,15 @@ function showStatusModal(titleText, msgText, actionBtnConfig = null) {
   modal.classList.remove("hidden");
 }
 
-async function applyFxConvertedEstimate(selectedCountry) {
-  const mEl = document.getElementById("web-price-monthly");
-  const yEl = document.getElementById("web-price-yearly");
-  const sEl = document.getElementById("web-price-yearly-sub");
-
-  const cc = (selectedCountry && selectedCountry !== "AUTO" && COUNTRY_CURRENCY_INFO[selectedCountry])
-    ? selectedCountry
-    : "US";
-  const info = COUNTRY_CURRENCY_INFO[cc];
-
-  await ensureLiveFxRates();
-  const hasLive = Boolean(liveFxRates && liveFxRates[info.code]);
-  const monthlyStr = formatLocalAmount(BASE_USD.monthly, cc);
-  const yearlyStr = formatLocalAmount(BASE_USD.yearly, cc);
-
-  if (mEl) mEl.textContent = monthlyStr;
-  if (yEl) yEl.textContent = yearlyStr;
-  updateTrialCurrencyLabel(cc, info.code);
-
-  if (sEl) {
-    if (info.code === "USD") {
-      sEl.textContent = "per year (Save 39% • ~$0.08/day • Live Paddle rate)";
-    } else {
-      const rateTag = hasLive ? `Live ${info.code} FX` : `Est. ${info.code}`;
-      sEl.textContent = `per year (Save 39% • ${rateTag} • ~$28.99 USD via Paddle)`;
-    }
-  }
-}
-
 async function refreshLivePaddlePrices(selectedCountry) {
   const mEl = document.getElementById("web-price-monthly");
   const yEl = document.getElementById("web-price-yearly");
   const sEl = document.getElementById("web-price-yearly-sub");
 
-  const requestedInfo = (selectedCountry && selectedCountry !== "AUTO")
-    ? COUNTRY_CURRENCY_INFO[selectedCountry]
-    : null;
-
   if (!paddleReady || typeof Paddle === "undefined" || !PADDLE_CONFIG.monthlyPriceId || !PADDLE_CONFIG.yearlyPriceId) {
-    await applyFxConvertedEstimate(selectedCountry);
+    if (mEl) mEl.textContent = BASE_USD_FALLBACK.monthly;
+    if (yEl) yEl.textContent = BASE_USD_FALLBACK.yearly;
+    if (sEl) sEl.textContent = BASE_USD_FALLBACK.sub;
     return;
   }
 
@@ -272,226 +116,175 @@ async function refreshLivePaddlePrices(selectedCountry) {
     if (selectedCountry && selectedCountry !== "AUTO") {
       req.address = { countryCode: selectedCountry };
     }
-    const preview = await Paddle.PricePreview(req);
-    const items = preview?.data?.details?.lineItems || [];
-    let monthlyFormatted = "";
-    let yearlyFormatted = "";
-    const currencyCode = preview?.data?.currencyCode || "";
-
-    items.forEach((li) => {
-      const pid = li?.price?.id;
-      const formatted = li?.formattedTotals?.subtotal || li?.formattedTotals?.total || "";
-      if (pid === PADDLE_CONFIG.monthlyPriceId) monthlyFormatted = formatted;
-      if (pid === PADDLE_CONFIG.yearlyPriceId) yearlyFormatted = formatted;
-    });
-
-    // If user explicitly chose a non-USD country (like AE, BD, NP) where Paddle settles in USD,
-    // show the live local FX equivalent with a transparent USD settlement note instead of raw USD.
-    if (requestedInfo && requestedInfo.code !== "USD" && currencyCode === "USD") {
-      await applyFxConvertedEstimate(selectedCountry);
-      return;
+    const res = await Paddle.PricePreview(req);
+    const details = res?.data?.details?.lineItems || [];
+    const detectedCountry = res?.data?.address?.countryCode || (selectedCountry !== "AUTO" ? selectedCountry : "Local");
+    const currencyCode = res?.data?.currencyCode || "";
+    const mItem = details.find((li) => li.price?.id === PADDLE_CONFIG.monthlyPriceId);
+    const yItem = details.find((li) => li.price?.id === PADDLE_CONFIG.yearlyPriceId);
+    if (mEl && mItem?.formattedTotals) {
+      mEl.textContent = mItem.formattedTotals.total || mItem.formattedTotals.subtotal;
     }
-
-    if (mEl && monthlyFormatted) mEl.textContent = monthlyFormatted;
-    if (yEl && yearlyFormatted) yEl.textContent = yearlyFormatted;
-    updateTrialCurrencyLabel(selectedCountry, currencyCode);
-
-    if (sEl && yearlyFormatted) {
-      sEl.textContent = `per year (Save 39% • Live ${currencyCode || "local"} Paddle rate)`;
+    if (yEl && yItem?.formattedTotals) {
+      yEl.textContent = yItem.formattedTotals.total || yItem.formattedTotals.subtotal;
     }
-  } catch (err) {
-    console.warn("Paddle PricePreview fallback to live FX:", err);
-    await applyFxConvertedEstimate(selectedCountry);
+    if (sEl) sEl.textContent = `per year (${detectedCountry}${currencyCode ? " • " + currencyCode : ""} live Paddle rate • Save 39%)`;
+  } catch (e) {
+    console.warn("Paddle PricePreview fallback:", e);
+    if (mEl) mEl.textContent = BASE_USD_FALLBACK.monthly;
+    if (yEl) yEl.textContent = BASE_USD_FALLBACK.yearly;
+    if (sEl) sEl.textContent = BASE_USD_FALLBACK.sub;
   }
 }
 
-function captureUrlAndSessionParams() {
-  const params = new URLSearchParams(window.location.search || "");
-  const urlStoreId = sanitizeStoreId(params.get("storeId") || params.get("store_id") || "");
-  const urlRef = sanitizeStoreId(params.get("ref") || params.get("referredBy") || "");
-  const urlRc = params.get("rc") || "";
-  const decodedRefEmail = sanitizeEmail(decodeBase64UrlUtf8(urlRc) || params.get("refEmail") || "");
-  const urlPlan = String(params.get("plan") || "").trim().toLowerCase();
-  const urlCountry = String(params.get("country") || "").trim().toUpperCase();
-
-  try {
-    if (STORE_ID_REGEX.test(urlStoreId)) sessionStorage.setItem(SESSION_STORE_ID_KEY, urlStoreId);
-    if (STORE_ID_REGEX.test(urlRef)) sessionStorage.setItem(SESSION_REF_ID_KEY, urlRef);
-    if (decodedRefEmail) sessionStorage.setItem(SESSION_REF_EMAIL_KEY, decodedRefEmail);
-  } catch (_) {}
-
-  let storedId = "";
-  let storedRef = "";
-  try {
-    storedId = sanitizeStoreId(sessionStorage.getItem(SESSION_STORE_ID_KEY) || "");
-    storedRef = sanitizeStoreId(sessionStorage.getItem(SESSION_REF_ID_KEY) || "");
-  } catch (_) {}
-
-  const storeInp = document.getElementById("paddle-store-id-input");
-  const refInp = document.getElementById("paddle-referred-by-input");
-  const curSel = document.getElementById("pricing-currency-select");
-  if (storeInp && !storeInp.value && (urlStoreId || storedId)) {
-    storeInp.value = urlStoreId || storedId;
-  }
-  if (refInp && !refInp.value && (urlRef || storedRef)) {
-    refInp.value = urlRef || storedRef;
-  }
-  if (curSel && urlCountry) {
-    const mapped = urlCountry === "EU" ? "DE" : urlCountry;
-    if (COUNTRY_CURRENCY_INFO[mapped]) curSel.value = mapped;
-  }
-
-  return { urlStoreId: urlStoreId || storedId, urlRef: urlRef || storedRef, urlPlan };
-}
-
-function getEffectiveCheckoutCustomData() {
-  const storeInp = document.getElementById("paddle-store-id-input");
-  const refInp = document.getElementById("paddle-referred-by-input");
-  const storeId = sanitizeStoreId(storeInp ? storeInp.value : "");
-  let referredBy = sanitizeStoreId(refInp ? refInp.value : "");
-  let referrerEmail = "";
-
-  try {
-    if (STORE_ID_REGEX.test(storeId)) sessionStorage.setItem(SESSION_STORE_ID_KEY, storeId);
-    if (STORE_ID_REGEX.test(referredBy)) sessionStorage.setItem(SESSION_REF_ID_KEY, referredBy);
-    referrerEmail = sanitizeEmail(sessionStorage.getItem(SESSION_REF_EMAIL_KEY) || "");
-  } catch (_) {}
-
-  // Strict Self-Referral Guard: never pass referredBy if it equals buyer's own storeId
-  if (referredBy && storeId && referredBy === storeId) {
-    referredBy = "";
-    referrerEmail = "";
-  }
-
-  const customData = {};
-  if (STORE_ID_REGEX.test(storeId)) customData.storeId = storeId;
-  if (STORE_ID_REGEX.test(referredBy)) {
-    customData.referredBy = referredBy;
-    if (referrerEmail) customData.referrerEmail = referrerEmail;
-  }
-  return { storeId, referredBy, referrerEmail, customData };
-}
-
-function openPaddleOverlay(planType) {
-  if (!paddleReady || typeof Paddle === "undefined") {
-    showStatusModal(
-      "Checkout Initializing",
-      "Paddle Billing is loading or temporarily unavailable. Please refresh the page or email smartpocketledger@gmail.com for assistance."
-    );
-    return;
-  }
-
+function launchPaddleCheckout(planType, storeId, referredBy, selectedCountry) {
   const priceId = planType === "monthly" ? PADDLE_CONFIG.monthlyPriceId : PADDLE_CONFIG.yearlyPriceId;
-  if (!priceId) {
-    showStatusModal("Plan Unavailable", "This subscription price ID is not configured yet.");
-    return;
-  }
 
-  const { storeId, customData } = getEffectiveCheckoutCustomData();
-  const currencySel = document.getElementById("pricing-currency-select");
-  const chosenCountry = currencySel ? currencySel.value : "AUTO";
-
-  const launch = () => {
-    try {
-      const opts = {
-        items: [{ priceId, quantity: 1 }],
-        settings: {
-          displayMode: "overlay",
-          theme: "dark",
-          locale: getPaddleLocale()
-        }
-      };
-      if (chosenCountry && chosenCountry !== "AUTO" && COUNTRY_CURRENCY_INFO[chosenCountry]) {
-        opts.customer = { address: { countryCode: chosenCountry } };
-      }
-      if (Object.keys(customData).length > 0) {
-        opts.customData = customData;
-      }
-      Paddle.Checkout.open(opts);
-    } catch (err) {
-      showStatusModal("Checkout Error", "Unable to open Paddle Checkout: " + (err?.message || "Unknown error"));
+  if (paddleReady && typeof Paddle !== "undefined" && priceId) {
+    const payload = { items: [{ priceId, quantity: 1 }] };
+    if (selectedCountry && selectedCountry !== "AUTO") {
+      payload.customer = { address: { countryCode: selectedCountry } };
     }
-  };
-
-  // Gently remind buyer to paste Store ID for instant automated key email, while still allowing checkout
-  if (!STORE_ID_REGEX.test(storeId)) {
+    if (storeId || referredBy) {
+      payload.customData = {};
+      if (storeId) payload.customData.storeActivationId = storeId;
+      if (referredBy) payload.customData.referredByStoreId = referredBy;
+    }
+    Paddle.Checkout.open(payload);
+  } else {
     showStatusModal(
-      "Add Your Store ID for Instant Key Delivery",
-      "For automatic 1-second SB5 license key delivery, paste your Store ID (RTL-XXXX-XXXX) from the POS app's Plans screen first. Or continue anyway and we will email you to link it manually.",
-      { label: "Continue Without Store ID →", onClick: launch }
+      "Paddle Checkout Unavailable",
+      PADDLE_CONFIG.configured
+        ? "Unable to load Paddle Checkout right now. Please check your internet connection and try again."
+        : "Online checkout is not available yet. Please contact smartpocketledger@gmail.com to subscribe."
+    );
+  }
+}
+
+function openPaddlePlanCheckout(planType, skipEmptyStoreGuard = false) {
+  const storeInput = document.getElementById("paddle-store-id-input");
+  const storeId = (storeInput?.value || "").trim().toUpperCase();
+  const referredBy = (document.getElementById("paddle-referred-by-input")?.value || "").trim().toUpperCase();
+  const selectedCountry = document.getElementById("pricing-currency-select")?.value || "AUTO";
+
+  if (storeId && !STORE_ID_REGEX.test(storeId)) {
+    showStatusModal(
+      "Check Your Store Activation ID",
+      `The Store ID "${storeId}" does not match the format RTL-XXXX-XXXX. Please copy it from your POS app (or leave it blank to receive your key manually).`
     );
     return;
   }
 
-  launch();
+  // Empty Store ID Guard: nudge buyers to paste their Store ID for instant automated SB5 delivery,
+  // while still offering a 1-click "Continue Anyway" button so no sale is ever blocked.
+  if (!storeId && !skipEmptyStoreGuard) {
+    showStatusModal(
+      "Add Your Store ID for Instant SB5 Key Delivery",
+      "For automatic instant email delivery of your SB5 license key, open the POS app, copy your Store ID (RTL-XXXX-XXXX) from the Subscription screen, and paste it in the 'Your Store ID' box first. Or continue now and we will email your key after verifying your Store ID.",
+      {
+        label: "Continue to Checkout Anyway →",
+        onClick: () => launchPaddleCheckout(planType, "", referredBy, selectedCountry)
+      }
+    );
+    if (storeInput) storeInput.focus();
+    return;
+  }
+
+  if (storeId) {
+    try { sessionStorage.setItem(SESSION_STORE_ID_KEY, storeId); } catch (_) {}
+  }
+  launchPaddleCheckout(planType, storeId, referredBy, selectedCountry);
 }
 
-function wireReferralLinkBuilder() {
-  const btn = document.getElementById("btn-copy-ref-link");
-  const sidInp = document.getElementById("ref-link-store-id");
-  const emailInp = document.getElementById("ref-link-email");
-  if (!btn || !sidInp) return;
+function hydrateCheckoutParamsFromUrlAndSession() {
+  const params = new URLSearchParams(window.location.search);
 
-  btn.addEventListener("click", async () => {
-    const sid = sanitizeStoreId(sidInp.value);
-    const email = sanitizeEmail(emailInp ? emailInp.value : "");
+  // 1. Store Activation ID (?storeId=RTL-XXXX-XXXX or ?storeActivationId=...)
+  const urlStoreId = (params.get("storeId") || params.get("storeActivationId") || "").trim().toUpperCase();
+  let savedStoreId = "";
+  try { savedStoreId = (sessionStorage.getItem(SESSION_STORE_ID_KEY) || "").trim().toUpperCase(); } catch (_) {}
 
-    if (!STORE_ID_REGEX.test(sid)) {
-      showStatusModal(
-        "Enter Valid Store ID",
-        "Please enter your exact Store Activation ID in the format RTL-XXXX-XXXX (found in your POS app under Plans / Manage Subscription)."
-      );
-      sidInp.focus();
-      return;
+  const activeStoreId = STORE_ID_REGEX.test(urlStoreId)
+    ? urlStoreId
+    : (STORE_ID_REGEX.test(savedStoreId) ? savedStoreId : "");
+
+  const storeInput = document.getElementById("paddle-store-id-input");
+  if (activeStoreId && storeInput) {
+    storeInput.value = activeStoreId;
+    try { sessionStorage.setItem(SESSION_STORE_ID_KEY, activeStoreId); } catch (_) {}
+    storeInput.classList.add("ring-2", "ring-emerald-400");
+    if (!document.getElementById("store-id-linked-badge")) {
+      const badge = document.createElement("span");
+      badge.id = "store-id-linked-badge";
+      badge.className = "text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full whitespace-nowrap";
+      badge.textContent = "✓ Linked from POS";
+      storeInput.parentElement?.appendChild(badge);
     }
+  }
 
-    if (emailInp && emailInp.value.trim() && !email) {
-      showStatusModal("Check Email Address", "Please enter a valid email address so your stackable +30-day SB5-BONUS30 keys can be emailed automatically.");
-      emailInp.focus();
-      return;
-    }
-
-    let refUrl = `https://smartbillinginvoice.in/pricing.html?ref=${encodeURIComponent(sid)}`;
-    if (email) {
-      refUrl += `&rc=${encodeURIComponent(encodeBase64UrlUtf8(email))}`;
-    }
-
-    try {
-      await navigator.clipboard.writeText(refUrl);
-      const orig = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => { btn.textContent = orig; }, 2200);
-    } catch (_) {
-      showStatusModal("Your Personal Referral Link", refUrl);
+  // Persist manual Store ID edits across index.html <-> pricing.html navigation
+  storeInput?.addEventListener("change", () => {
+    const val = (storeInput.value || "").trim().toUpperCase();
+    storeInput.value = val;
+    if (STORE_ID_REGEX.test(val)) {
+      try { sessionStorage.setItem(SESSION_STORE_ID_KEY, val); } catch (_) {}
     }
   });
+
+  // 2. Referral Store ID (?ref=RTL-XXXX-XXXX)
+  const urlRef = (params.get("ref") || "").trim().toUpperCase();
+  let savedRef = "";
+  try { savedRef = (sessionStorage.getItem(SESSION_REF_ID_KEY) || "").trim().toUpperCase(); } catch (_) {}
+  const activeRef = urlRef || savedRef;
+  const refInput = document.getElementById("paddle-referred-by-input");
+  if (activeRef && refInput) {
+    refInput.value = activeRef;
+    try { sessionStorage.setItem(SESSION_REF_ID_KEY, activeRef); } catch (_) {}
+  }
+
+  // 3. Optional ?country=IN deep link from POS app (locks local currency & UPI AutoPay)
+  const urlCountry = (params.get("country") || "").trim().toUpperCase();
+  const curSelect = document.getElementById("pricing-currency-select");
+  if (/^[A-Z]{2}$/.test(urlCountry) && curSelect) {
+    const hasOpt = Array.from(curSelect.options || []).some((opt) => opt.value === urlCountry);
+    if (hasOpt) curSelect.value = urlCountry;
+  }
+
+  // 4. Optional ?plan=monthly or ?plan=yearly deep link from POS app
+  const urlPlan = (params.get("plan") || "").trim().toLowerCase();
+  if (urlPlan === "monthly" || urlPlan === "yearly") {
+    const pricingSection = document.getElementById("pricing");
+    if (pricingSection) {
+      setTimeout(() => pricingSection.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    }
+    const targetBtn = document.getElementById(urlPlan === "monthly" ? "btn-paddle-monthly" : "btn-paddle-yearly");
+    if (targetBtn) {
+      targetBtn.classList.add("ring-4", "ring-emerald-400/70");
+    }
+  }
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  const { urlStoreId, urlPlan } = captureUrlAndSessionParams();
-  wireReferralLinkBuilder();
-
-  const closeModalBtn = document.getElementById("btn-close-paddle-status");
-  if (closeModalBtn) {
-    closeModalBtn.addEventListener("click", () => {
-      document.getElementById("modal-paddle-status")?.classList.add("hidden");
-    });
-  }
-
-  const currencySel = document.getElementById("pricing-currency-select");
-  if (currencySel) {
-    currencySel.addEventListener("change", () => refreshLivePaddlePrices(currencySel.value));
-  }
-
-  document.getElementById("btn-paddle-monthly")?.addEventListener("click", () => openPaddleOverlay("monthly"));
-  document.getElementById("btn-paddle-yearly")?.addEventListener("click", () => openPaddleOverlay("yearly"));
+  hydrateCheckoutParamsFromUrlAndSession();
 
   await loadPaddleConfig();
   initPaddleBilling();
-  await refreshLivePaddlePrices(currencySel ? currencySel.value : "AUTO");
+  const curSelect = document.getElementById("pricing-currency-select");
+  refreshLivePaddlePrices(curSelect ? curSelect.value : "AUTO");
+  curSelect?.addEventListener("change", () => refreshLivePaddlePrices(curSelect.value));
 
-  // Auto-open checkout if redirected directly from POS app with valid storeId & plan
-  if (STORE_ID_REGEX.test(urlStoreId) && (urlPlan === "monthly" || urlPlan === "yearly")) {
-    setTimeout(() => openPaddleOverlay(urlPlan), 350);
-  }
+  document.getElementById("btn-paddle-monthly")?.addEventListener("click", () => openPaddlePlanCheckout("monthly"));
+  document.getElementById("btn-paddle-yearly")?.addEventListener("click", () => openPaddlePlanCheckout("yearly"));
+  document.getElementById("btn-close-paddle-status")?.addEventListener("click", () => {
+    document.getElementById("modal-paddle-status")?.classList.add("hidden");
+  });
+
+  const copyBtn = document.getElementById("btn-copy-ref-link");
+  copyBtn?.addEventListener("click", () => {
+    const sid = (document.getElementById("ref-link-store-id")?.value || "").trim().toUpperCase();
+    const link = sid ? `https://smartbillinginvoice.in/?ref=${encodeURIComponent(sid)}` : "https://smartbillinginvoice.in/";
+    navigator.clipboard?.writeText(link);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => { copyBtn.textContent = "Copy Referral Link"; }, 2000);
+  });
 });
