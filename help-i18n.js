@@ -1,5 +1,5 @@
 /**
- * Smart Billing & Retail POS — Help Center 14-Language Localization Engine (v4.6.0)
+ * Smart Billing & Retail POS — Help Center 14-Language Localization Engine (v4.6.4)
  * Syncs automatically with site-i18n.js language switcher + full Arabic/Urdu RTL support.
  */
 (function () {

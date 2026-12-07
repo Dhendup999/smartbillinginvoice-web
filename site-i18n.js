@@ -1,5 +1,5 @@
 /**
- * Smart Billing & Retail POS (smartbillinginvoice.in) — 14-Language & Full RTL Engine (v4.5.3)
+ * Smart Billing & Retail POS (smartbillinginvoice.in) — 14-Language & Full RTL Engine (v4.6.4)
  * - Supports 14 languages: en, hi, bn, ne, ta, mr, ar (RTL), ur (RTL), ja, zh, es, fr, de, pt
  * - Injects clean RTL layout fixes (space-x reversal, Cairo/Noto Sans Arabic font, zero ligature breakage)
  * - Syncs language preference with Paddle Checkout locale and POS App launch links (?lang=xx)
@@ -50,8 +50,7 @@
     "ref_h2": "Refer Shops & Stack Free Months Automatically",
     "ref_btn": "Copy Referral Link",
     "faq_badge": "Customer Support FAQ",
-    "faq_h2": "Frequently Asked Questions",
-    "nav_help": "Help Guide"
+    "faq_h2": "Frequently Asked Questions"
   },
   "ar": {
     "ann_text": "تجربة مجانية 60 يوماً بدون قيود • يعمل 100% بدون إنترنت على أندرويد وآيفون والكمبيوتر • 14 لغة (دعم كامل للعربية)",
@@ -93,8 +92,7 @@
     "ref_h2": "أحِل المتاجر واجمع أشهراً مجانية تلقائياً",
     "ref_btn": "نسخ رابط الإحالة",
     "faq_badge": "دعم العملاء والأسئلة الشائعة",
-    "faq_h2": "الأسئلة الأكثر شيوعاً",
-    "nav_help": "دليل الاستخدام"
+    "faq_h2": "الأسئلة الأكثر شيوعاً"
   },
   "ur": {
     "ann_text": "60 دن کا مفت ٹرائل • اینڈرائیڈ، آئی فون اور پی سی پر 100% آف لائن • 14 زبانیں (مکمل اردو اور عربی RTL)",
@@ -136,8 +134,7 @@
     "ref_h2": "دکانیں ریفر کریں اور خودکار مفت مہینے جمع کریں",
     "ref_btn": "ریفرل لنک کاپی کریں",
     "faq_badge": "کسٹمر سپورٹ اور سوالات",
-    "faq_h2": "اکثر پوچھے جانے والے سوالات",
-    "nav_help": "ہیلپ گائیڈ"
+    "faq_h2": "اکثر پوچھے جانے والے سوالات"
   },
   "hi": {
     "ann_text": "60 दिन का निःशुल्क ट्रायल • Android, iPhone और PC पर 100% ऑफ़लाइन • 14 भाषाएँ (RTL सपोर्ट सहित)",
@@ -179,8 +176,7 @@
     "ref_h2": "दुकानों को रेफ़र करें और मुफ़्त महीने स्वतः जोड़ें",
     "ref_btn": "रेफ़रल लिंक कॉपी करें",
     "faq_badge": "ग्राहक सहायता FAQ",
-    "faq_h2": "अक्सर पूछे जाने वाले प्रश्न",
-    "nav_help": "हेल्प गाइड"
+    "faq_h2": "अक्सर पूछे जाने वाले प्रश्न"
   },
   "bn": {
     "ann_text": "৬০ দিনের ফ্রি ট্রায়াল • Android, iPhone ও PC-তে ১০০% অফলাইন • ১৪টি ভাষা (RTL সহ)",
@@ -222,8 +218,7 @@
     "ref_h2": "দোকান রেফার করুন এবং স্বয়ংক্রিয় ফ্রি মাস জমান",
     "ref_btn": "রেফারেল লিংক কপি করুন",
     "faq_badge": "গ্রাহক সহায়তা প্রশ্নোত্তর",
-    "faq_h2": "সাধারণ জিজ্ঞাসাসমূহ",
-    "nav_help": "হেল্প গাইড"
+    "faq_h2": "সাধারণ জিজ্ঞাসাসমূহ"
   },
   "ne": {
     "ann_text": "६० दिनको निःशुल्क ट्रायल • Android, iPhone र PC मा १००% अफलाइन • १४ भाषाहरू",
@@ -265,8 +260,7 @@
     "ref_h2": "पसलहरू रेफर गर्नुहोस् र निःशुल्क महिनाहरू थप्नुहोस्",
     "ref_btn": "रेफरल लिंक कपी गर्नुहोस्",
     "faq_badge": "ग्राहक सहयोग प्रश्नोत्तर",
-    "faq_h2": "धेरै सोधिने प्रश्नहरू",
-    "nav_help": "हेल्प गाइड"
+    "faq_h2": "धेरै सोधिने प्रश्नहरू"
   },
   "ta": {
     "ann_text": "60 நாட்கள் இலவச சோதனை • Android, iPhone & PC-இல் 100% ஆஃப்லைன் • 14 மொழிகள்",
@@ -308,8 +302,7 @@
     "ref_h2": "கடைகளைப் பரிந்துரைத்து இலவச மாதங்களைச் சேருங்கள்",
     "ref_btn": "லிங்க் நகலெடு",
     "faq_badge": "வாடிக்கையாளர் ஆதரவு FAQ",
-    "faq_h2": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
-    "nav_help": "உதவி வழிகாட்டி"
+    "faq_h2": "அடிக்கடி கேட்கப்படும் கேள்விகள்"
   },
   "mr": {
     "ann_text": "60 दिवसांची मोफत चाचणी • Android, iPhone आणि PC वर 100% ऑफलाइन • 14 भाषा",
@@ -351,8 +344,7 @@
     "ref_h2": "दुकाने रेफर करा आणि मोफत महिने आपोआप मिळवा",
     "ref_btn": "रेफरल लिंक कॉपी करा",
     "faq_badge": "ग्राहक सहाय्य FAQ",
-    "faq_h2": "नेहमी विचारले जाणारे प्रश्न",
-    "nav_help": "हेल्प गाईड"
+    "faq_h2": "नेहमी विचारले जाणारे प्रश्न"
   },
   "ja": {
     "ann_text": "60日間無料トライアル • Android・iPhone・PCで100%オフライン動作 • 14言語対応",
@@ -394,8 +386,7 @@
     "ref_h2": "店舗を紹介して無料利用期間を自動追加",
     "ref_btn": "紹介リンクをコピー",
     "faq_badge": "カスタマーサポート FAQ",
-    "faq_h2": "よくあるご質問",
-    "nav_help": "使い方ガイド"
+    "faq_h2": "よくあるご質問"
   },
   "zh": {
     "ann_text": "60 天免费试用 • Android、iPhone 和电脑 100% 离线运行 • 支持 14 种语言",
@@ -437,8 +428,7 @@
     "ref_h2": "推荐门店注册，自动叠加免费使用天数",
     "ref_btn": "复制推荐链接",
     "faq_badge": "客户支持常见问题",
-    "faq_h2": "常见问题解答",
-    "nav_help": "使用指南"
+    "faq_h2": "常见问题解答"
   },
   "es": {
     "ann_text": "Prueba gratuita de 60 días • 100% sin conexión en Android, iPhone y PC • 14 idiomas",
@@ -480,8 +470,7 @@
     "ref_h2": "Refiere Tiendas y Acumula Meses Gratis Automáticamente",
     "ref_btn": "Copiar Enlace",
     "faq_badge": "Soporte y Preguntas Frecuentes",
-    "faq_h2": "Preguntas Frecuentes",
-    "nav_help": "Guía de Ayuda"
+    "faq_h2": "Preguntas Frecuentes"
   },
   "fr": {
     "ann_text": "Essai gratuit de 60 jours • 100% hors ligne sur Android, iPhone & PC • 14 langues",
@@ -523,8 +512,7 @@
     "ref_h2": "Parrainez des Boutiques et Cumulez des Mois Gratuits",
     "ref_btn": "Copier le Lien",
     "faq_badge": "Support Client & FAQ",
-    "faq_h2": "Questions Fréquentes",
-    "nav_help": "Guide d'Aide"
+    "faq_h2": "Questions Fréquentes"
   },
   "de": {
     "ann_text": "60 Tage kostenlos testen • 100% offline auf Android, iPhone & PC • 14 Sprachen",
@@ -566,8 +554,7 @@
     "ref_h2": "Geschäfte empfehlen & automatisch Gratismonate sammeln",
     "ref_btn": "Empfehlungslink kopieren",
     "faq_badge": "Kundensupport FAQ",
-    "faq_h2": "Häufig gestellte Fragen",
-    "nav_help": "Hilfe-Handbuch"
+    "faq_h2": "Häufig gestellte Fragen"
   },
   "pt": {
     "ann_text": "Teste grátis de 60 dias • 100% offline no Android, iPhone e PC • 14 idiomas",
@@ -609,8 +596,7 @@
     "ref_h2": "Indique Lojas e Acumule Meses Grátis Automaticamente",
     "ref_btn": "Copiar Link",
     "faq_badge": "Suporte ao Cliente FAQ",
-    "faq_h2": "Perguntas Frequentes",
-    "nav_help": "Guia de Ajuda"
+    "faq_h2": "Perguntas Frequentes"
   }
 };
 
