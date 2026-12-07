@@ -82,6 +82,85 @@
     body { font-family: 'Inter', sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
   </style>
+
+  <style id="sb-mobile-header-fix">
+    /* Responsive Header & Single-Line Trial CTA Fix (v4.6.4-3) */
+    header a[href*="smartretailergrocery.netlify.app"] {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      line-height: 1.2 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    header > div > a:first-child {
+      flex-shrink: 0 !important;
+    }
+    header > div > a:first-child span {
+      white-space: nowrap !important;
+    }
+    @media (min-width: 640px) {
+      header > div {
+        flex-wrap: nowrap !important;
+        min-height: 4rem !important;
+        height: auto !important;
+      }
+      header > div > #site-lang-wrap {
+        order: 3 !important;
+        margin-left: 0.5rem !important;
+      }
+      header > div > nav {
+        order: 2 !important;
+        margin-left: auto !important;
+      }
+    }
+    @media (max-width: 639px) {
+      header > div {
+        height: auto !important;
+        min-height: 0 !important;
+        flex-wrap: wrap !important;
+        padding-top: 0.6rem !important;
+        padding-bottom: 0.6rem !important;
+        row-gap: 0.5rem !important;
+        column-gap: 0.5rem !important;
+      }
+      header > div > a:first-child {
+        order: 1 !important;
+      }
+      header > div > #site-lang-wrap {
+        order: 2 !important;
+        margin-left: auto !important;
+      }
+      header > div > #site-lang-wrap select {
+        max-width: 6.2rem !important;
+        font-size: 11px !important;
+      }
+      header > div > nav:not(.hidden) {
+        order: 3 !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.5rem 0.75rem !important;
+        padding-top: 0.5rem !important;
+        border-top: 1px solid rgba(30, 41, 59, 0.9) !important;
+      }
+      header > div > nav:not(.hidden) > * {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      header > div > nav:not(.hidden) a {
+        white-space: nowrap !important;
+      }
+      header > div > nav:not(.hidden) a[href*="smartretailergrocery.netlify.app"] {
+        margin-left: auto !important;
+        padding: 0.45rem 0.75rem !important;
+        font-size: 0.75rem !important;
+        border-radius: 0.7rem !important;
+      }
+    }
+  </style>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col">
 
@@ -100,7 +179,7 @@
         <a href="/terms.html" class="hover:text-teal-400 transition">Terms</a>
         <a href="/privacy.html" class="hover:text-teal-400 transition">Privacy</a>
         <a href="/refund.html" class="hover:text-teal-400 transition">Refund Policy</a>
-        <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3.5 py-2 rounded-xl transition">Open Live POS App</a>
+        <a href="https://smartretailergrocery.netlify.app" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3.5 py-2 rounded-xl transition whitespace-nowrap shrink-0">Open Live POS App</a>
       </nav>
     </div>
   </header>

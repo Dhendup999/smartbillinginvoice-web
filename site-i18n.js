@@ -746,9 +746,10 @@
     const wrap = document.createElement("div");
     wrap.id = "site-lang-wrap";
     wrap.className = "flex items-center bg-slate-900 border border-slate-700 rounded-xl px-2 py-1.5 text-xs shrink-0";
+    wrap.style.cssText = "display:inline-flex;align-items:center;gap:6px;background-color:#0f172a;border:1px solid #334155;border-radius:0.75rem;padding:0.35rem 0.55rem;flex-shrink:0;white-space:nowrap;";
     wrap.innerHTML = `
-      <i class="fa-solid fa-language text-amber-400 text-xs" style="color:#fbbf24;" aria-hidden="true"></i>
-      <select id="site-lang-select" aria-label="Website Language" class="bg-slate-900 text-white font-bold text-xs focus:outline-none cursor-pointer" style="background-color:#0f172a;color:#f8fafc;border:0;outline:none;color-scheme:dark;">
+      <i class="fa-solid fa-language text-amber-400 text-xs" style="color:#fbbf24;flex-shrink:0;" aria-hidden="true"></i>
+      <select id="site-lang-select" aria-label="Website Language" class="bg-slate-900 text-white font-bold text-xs focus:outline-none cursor-pointer" style="background-color:#0f172a;color:#f8fafc;border:0;outline:none;color-scheme:dark;max-width:7.2rem;">
         <option value="en" style="background-color:#0f172a;color:#f8fafc;">English</option>
         <option value="hi" style="background-color:#0f172a;color:#f8fafc;">हिन्दी (Hindi)</option>
         <option value="bn" style="background-color:#0f172a;color:#f8fafc;">বাংলা (Bengali)</option>
@@ -765,12 +766,14 @@
         <option value="pt" style="background-color:#0f172a;color:#f8fafc;">Português</option>
       </select>
     `;
+
     const lastEl = headerRow.lastElementChild;
     if (lastEl && lastEl.tagName === "DIV") {
+      // index.html has a right-side action container DIV
       lastEl.prepend(wrap);
-    } else if (lastEl && lastEl.tagName === "NAV") {
-      lastEl.appendChild(wrap);
     } else {
+      // Industry, Pricing, Help, Tools, Legal pages: place directly in header > div
+      // CSS order puts it top-right on mobile (Row 1) and far-right on desktop (1 single row)
       headerRow.appendChild(wrap);
     }
   }
