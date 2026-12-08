@@ -1,5 +1,5 @@
 /**
- * Smart Billing & Retail POS — Help Center 14-Language Localization Engine (v4.6.4)
+ * Smart Billing & Retail POS — Help Center 14-Language Localization Engine (v4.7.0)
  * Syncs automatically with site-i18n.js language switcher + full Arabic/Urdu RTL support.
  */
 (function () {
@@ -15,7 +15,7 @@
     "btn_launch": "Launch Live POS →",
     "search_ph": "Search any feature: RawBT Bluetooth, KOT, GSTR-2B, weighing scale, PIN, Khata, backup, SB5 key...",
     "btn_clear": "Clear",
-    "toc_title": "Table of Contents (12 Sections)",
+    "toc_title": "Table of Contents (13 Sections)",
     "support_title": "Still have a question about setting up your counter?",
     "support_desc": "Email our support team anytime with your Store ID or screenshot—we respond promptly at zero extra cost.",
     "btn_email": "Email Support",
@@ -82,7 +82,8 @@
         "Staff PINs, Plans & Fixes",
         "Staff PINs (RBAC), Shift Reconciliation, SB5 Keys & Quick Fixes",
         ""
-      ]
+      ],
+      "sec-staff": ["Staff, Shifts & Statutory", "Staff PINs, Attendance, Shift Cash Handover, Payroll & Statutory Forms", ""]
     }
   },
   "hi": {
@@ -94,7 +95,7 @@
     "btn_launch": "लाइव POS खोलें →",
     "search_ph": "कोई भी फ़ीचर खोजें: RawBT, KOT, GSTR-2B, तौल काँटा, PIN, खाता, बैकअप...",
     "btn_clear": "साफ़ करें",
-    "toc_title": "विषय-सूची (12 सेक्शन)",
+    "toc_title": "विषय-सूची (13 सेक्शन)",
     "support_title": "काउंटर सेटअप के बारे में कोई सवाल है?",
     "support_desc": "अपना Store ID या स्क्रीनशॉट ईमेल करें—हम बिना किसी अतिरिक्त शुल्क के तुरंत मदद करते हैं।",
     "btn_email": "सपोर्ट ईमेल करें",
@@ -161,7 +162,8 @@
         "स्टाफ PIN, प्लान व समाधान",
         "स्टाफ PIN (RBAC), शिफ्ट रिपोर्ट, SB5 लाइसेंस व समाधान",
         "डिफ़ॉल्ट Admin PIN (1234) और Manager PIN (0000) तुरंत बदलें, स्टाफ के लिए Cashier मोड लॉक करें और Step 3 में SB5 कुंजी सक्रिय करें।"
-      ]
+      ],
+      "sec-staff": ["स्टाफ, शिफ्ट और वैधानिक फॉर्म", "स्टाफ पिन, उपस्थिति, शिफ्ट कैश Z-रिपोर्ट, वेतन और फॉर्म W/X/I/J/T/U/M", "स्टोर होम से 'स्टाफ' खोलें: कर्मचारियों के लिए अलग पिन, 1-टैप क्लॉक-इन/ब्रेक, शिफ्ट कैश हैंडओवर (Z-रिपोर्ट), मासिक वेतन पर्ची और डिजिटल वैधानिक रजिस्टर (फॉर्म W, X, I, J, T, U, M) 100% ऑफ़लाइन बनाएं।"]
     }
   },
   "bn": {
@@ -173,12 +175,12 @@
     "btn_launch": "লাইভ POS খুলুন →",
     "search_ph": "ফিচার খুঁজুন: RawBT, KOT, GSTR-2B, ওজন যন্ত্র, PIN, বাকি খাতা, ব্যাকআপ...",
     "btn_clear": "মুছুন",
-    "toc_title": "সূচিপত্র (১২টি সেকশন)",
+    "toc_title": "সূচিপত্র (১৩টি সেকশন)",
     "support_title": "কাউন্টার সেটআপ নিয়ে কোনো প্রশ্ন আছে?",
     "support_desc": "আপনার Store ID বা স্ক্রিনশট সহ ইমেইল করুন—আমরা দ্রুত সহায়তা করি।",
     "btn_email": "সাপোর্ট ইমেইল",
     "btn_faq": "বিলিং FAQ দেখুন",
-    "full_tr_note": "সব ১২টি সেকশনের শিরোনাম ও সারসংক্ষেপ বাংলায় দেখানো হচ্ছে। প্রতিটি বিস্তারিত ধাপ বাংলায় পড়তে নিচে ক্লিক করুন:",
+    "full_tr_note": "সব ১৩টি সেকশনের শিরোনাম ও সারসংক্ষেপ বাংলায় দেখানো হচ্ছে। প্রতিটি বিস্তারিত ধাপ বাংলায় পড়তে নিচে ক্লিক করুন:",
     "full_tr_btn": "সম্পূর্ণ গাইড বাংলায় অনুবাদ করুন ↗",
     "secs": {
       "sec-install": [
@@ -240,7 +242,8 @@
         "স্টাফ PIN, প্ল্যান ও সমাধান",
         "স্টাফ PIN (RBAC), শিফট হিসাব, SB5 কী ও সমাধান",
         "ডিফল্ট Admin PIN (1234) ও Manager PIN (0000) বদলে নিন, Cashier মোডে লক করুন এবং Step 3-এ SB5 লাইসেন্স কী দিন।"
-      ]
+      ],
+      "sec-staff": ["কর্মী, শিফট ও স্ট্যাচুটরি ফর্ম", "কর্মী পিন, হাজিরা, শিফট ক্যাশ Z-রিপোর্ট, বেতন ও ফর্ম W/X/I/J/T/U/M", "স্টোর হোম থেকে 'কর্মী' খুলুন: আলাদা ক্যাশিয়ার পিন, ১-ট্যাপ হাজিরা ও বিরতি, শিফট ক্যাশ হ্যান্ডওভার (Z-রিপোর্ট), মাসিক বেতন স্লিপ এবং পশ্চিমবঙ্গ ২০২৬ সংশোধনী উপযোগী ফর্ম W, X, I, J, T, U, M প্রিন্ট ও CSV এক্সপোর্ট করুন।"]
     }
   },
   "ne": {
@@ -252,12 +255,12 @@
     "btn_launch": "लाइभ POS खोल्नुहोस् →",
     "search_ph": "सुविधा खोज्नुहोस्: RawBT, KOT, GSTR-2B, तराजु, PIN, उधारो, ब्याकअप...",
     "btn_clear": "खाली गर्नुहोस्",
-    "toc_title": "विषयसूची (१२ सेक्सन)",
+    "toc_title": "विषयसूची (१३ सेक्सन)",
     "support_title": "काउन्टर सेटअप बारे कुनै प्रश्न छ?",
     "support_desc": "आफ्नो Store ID वा स्क्रिनसट सहित इमेल गर्नुहोस्—हामी छिट्टै मद्दत गर्छौं।",
     "btn_email": "सपोर्ट इमेल",
     "btn_faq": "बिलिङ FAQ हेर्नुहोस्",
-    "full_tr_note": "सबै १२ सेक्सनका शीर्षक र सारांश नेपालीमा देखाइएका छन्। विस्तृत चरणहरू पनि नेपालीमा पढ्न तल क्लिक गर्नुहोस्:",
+    "full_tr_note": "सबै १३ सेक्सनका शीर्षक र सारांश नेपालीमा देखाइएका छन्। विस्तृत चरणहरू पनि नेपालीमा पढ्न तल क्लिक गर्नुहोस्:",
     "full_tr_btn": "पूरा गाइड नेपालीमा अनुवाद गर्नुहोस् ↗",
     "secs": {
       "sec-install": [
@@ -319,7 +322,8 @@
         "स्टाफ PIN, प्लान र समाधान",
         "स्टाफ PIN (RBAC), शिफ्ट हिसाब, SB5 की र समाधान",
         "डिफल्ट Admin PIN (1234) र Manager PIN (0000) तुरुन्त बदल्नुहोस्, Cashier लक गर्नुहोस् र Step 3 मा SB5 की हाल्नुहोस्।"
-      ]
+      ],
+      "sec-staff": ["कर्मचारी, सिफ्ट र फारमहरू", "कर्मचारी पिन, हाजिरी, सिफ्ट क्यास Z-रिपोर्ट, तलब र वैधानिक फारमहरू", "स्टोर होमबाट 'कर्मचारी' खोल्नुहोस्: छुट्टै क्यासियर पिन, १-ट्याप हाजिरी, सिफ्ट क्यास ह्यान्डओभर (Z-रिपोर्ट), मासिक तलब स्लिप र डिजिटल रजिस्टर (फारम W, X, I, J, T, U, M) अफलाइन चलाउनुहोस्।"]
     }
   },
   "ta": {
@@ -331,7 +335,7 @@
     "btn_launch": "POS ஆப் திற →",
     "search_ph": "தேடுங்கள்: RawBT, KOT, GSTR-2B, எடை இயந்திரம், PIN, கடன், பேக்கப்...",
     "btn_clear": "அழி",
-    "toc_title": "உள்ளடக்கம் (12 பிரிவுகள்)",
+    "toc_title": "உள்ளடக்கம் (13 பிரிவுகள்)",
     "support_title": "கவுண்டர் அமைப்பில் சந்தேகம் உள்ளதா?",
     "support_desc": "உங்கள் Store ID அல்லது ஸ்கிரீன்ஷாட் உடன் மின்னஞ்சல் அனுப்புங்கள்.",
     "btn_email": "ஆதரவு மின்னஞ்சல்",
@@ -398,7 +402,8 @@
         "PIN, திட்டங்கள் & தீர்வுகள்",
         "ஊழியர் PIN (RBAC), SB5 உரிமம் & விரைவு தீர்வுகள்",
         "இயல்புநிலை PIN (1234/0000) மாற்றி, Cashier பூட்டு அமைத்து Step 3-இல் SB5 விசையைச் செயல்படுத்தவும்."
-      ]
+      ],
+      "sec-staff": ["ஊழியர், ஷிப்ட் & படிவங்கள்", "ஊழியர் PIN, வருகை, ஷிப்ட் பணம் Z-அறிக்கை, சம்பளம் & படிவங்கள்", "கடை முகப்பிலிருந்து 'ஊழியர்கள்' திறந்து தனி PIN, தினசரி வருகை, ஷிப்ட் பணப் பரிமாற்றம் (Z-Report), மாத சம்பள சீட்டு மற்றும் W, X, I, J, T, U, M படிவங்களை ஆஃப்லைனில் அச்சிடுங்கள்."]
     }
   },
   "mr": {
@@ -410,7 +415,7 @@
     "btn_launch": "लाइव्ह POS उघडा →",
     "search_ph": "कोणतेही फीचर शोधा: RawBT, KOT, GSTR-2B, वजन काटा, PIN, उधारी, बॅकअप...",
     "btn_clear": "पुसा",
-    "toc_title": "अनुक्रमणिका (12 विभाग)",
+    "toc_title": "अनुक्रमणिका (13 विभाग)",
     "support_title": "काउंटर सेटअपबद्दल प्रश्न आहे का?",
     "support_desc": "तुमचा Store ID किंवा स्क्रीनशॉट ईमेल करा—आम्ही त्वरित मदत करतो.",
     "btn_email": "सपोर्ट ईमेल",
@@ -477,7 +482,8 @@
         "स्टाफ PIN, प्लॅन व उपाय",
         "स्टाफ PIN (RBAC), शिफ्ट रिपोर्ट, SB5 की व उपाय",
         "डिफॉल्ट Admin PIN (1234) व Manager PIN (0000) बदला, Cashier लॉक करा आणि Step 3 मध्ये SB5 की टाका."
-      ]
+      ],
+      "sec-staff": ["कर्मचारी, शिफ्ट आणि फॉर्म", "कर्मचारी PIN, हजेरी, शिफ्ट कॅश Z-रिपोर्ट, पगार आणि वैधानिक फॉर्म", "दुकान होममधून 'कर्मचारी' उघडा: स्वतंत्र कॅशियर PIN, १-टॅप हजेरी व ब्रेक, शिफ्ट कॅश Z-रिपोर्ट, मासिक पगार पावती आणि फॉर्म W, X, I, J, T, U, M ऑफलाइन व्यवस्थापित करा."]
     }
   },
   "ar": {
@@ -489,7 +495,7 @@
     "btn_launch": "افتح نقطة البيع ←",
     "search_ph": "ابحث عن أي ميزة: بلوتوث RawBT، KOT، ضريبة، ميزان، رمز PIN، نسخ احتياطي...",
     "btn_clear": "مسح",
-    "toc_title": "فهرس الأقسام (12 قسماً)",
+    "toc_title": "فهرس الأقسام (13 قسماً)",
     "support_title": "هل لديك سؤال حول إعداد نقطة البيع؟",
     "support_desc": "راسل فريق الدعم مع معرّف المتجر (Store ID) أو لقطة شاشة وسنساعدك فوراً مجاناً.",
     "btn_email": "مراسلة الدعم",
@@ -556,7 +562,8 @@
         "رموز PIN والتراخيص",
         "صلاحيات الموظفين (RBAC)، تفعيل SB5 وحل المشكلات",
         "غيّر رمزي المدير (1234) والمشرف (0000) فوراً، اقفِل الكاشير على ROLE_CASHIER، وفعّل مفتاح SB5 في الخطوة 3."
-      ]
+      ],
+      "sec-staff": ["الموظفون والورديات والرواتب", "رموز الكاشير، الحضور، إغلاق الوردية (Z-Report)، الرواتب والنماذج", "افتح 'الموظفون' لإدارة رموز الكاشير الفردية، تسجيل الحضور والاستراحات على مدار الساعة، مطابقة درج النقد (تقرير Z)، كشوف الرواتب الشهرية، وتصدير السجلات الرسمية للطباعة أو CSV بدون إنترنت."]
     }
   },
   "ur": {
@@ -568,7 +575,7 @@
     "btn_launch": "لائیو POS کھولیں ←",
     "search_ph": "کوئی بھی فیچر تلاش کریں: RawBT، KOT، ٹیکس، ترازو، PIN، کھاتہ، بیک اپ...",
     "btn_clear": "صاف کریں",
-    "toc_title": "فہرست (12 سیکشنز)",
+    "toc_title": "فہرست (13 سیکشنز)",
     "support_title": "کاؤنٹر سیٹ اپ کے بارے میں کوئی سوال ہے؟",
     "support_desc": "اپنا Store ID یا اسکرین شاٹ ای میل کریں—ہم فوراً مفت مدد کرتے ہیں۔",
     "btn_email": "سپورٹ ای میل",
@@ -635,7 +642,8 @@
         "اسٹاف PIN اور لائسنس",
         "اسٹاف PIN (RBAC)، شفٹ حساب، SB5 کی اور حل",
         "ڈیفالٹ Admin PIN (1234) اور Manager PIN (0000) فوراً بدلیں اور Step 3 میں SB5 لائسنس کی لگائیں۔"
-      ]
+      ],
+      "sec-staff": ["اسٹاف، شفٹس اور تنخواہ", "اسٹاف پن، حاضری، شفٹ کیش Z-رپورٹ، تنخواہ اور قانونی فارمز", "اسٹور ہوم سے 'اسٹاف' کھولیں: انفرادی کیشیئر پن، 1-ٹیپ حاضری اور بریک، شفٹ کیش ہینڈ اوور (Z-رپورٹ)، ماہانہ تنخواہ سلپ اور ڈیجیٹل رجسٹرز آف لائن پرنٹ اور CSV ایکسپورٹ کریں۔"]
     }
   },
   "ja": {
@@ -647,7 +655,7 @@
     "btn_launch": "POSを起動 →",
     "search_ph": "機能を検索: RawBT, KOT, 税照合, 計量器, PIN, 掛売, バックアップ...",
     "btn_clear": "クリア",
-    "toc_title": "目次（全12セクション）",
+    "toc_title": "目次（全13セクション）",
     "support_title": "設定でお困りですか？",
     "support_desc": "Store IDまたはスクリーンショットを添えていつでもメールでお問い合わせください。",
     "btn_email": "サポートへメール",
@@ -714,7 +722,8 @@
         "PIN・ライセンス・解決",
         "スタッフPIN（RBAC）・SB5ライセンス有効化・対処法",
         "初期PIN（管理者1234/店長0000）を変更し、レジ担当を制限ロックできます。"
-      ]
+      ],
+      "sec-staff": ["スタッフ・シフト・給与", "スタッフPIN・勤怠・シフト精算(Zレポート)・給与・法定帳票", "ストアホームの「スタッフ」から個別レジPIN、24時間対応の出退勤・休憩記録、現金精算Zレポート、月次給与明細および法定帳票のA4/サーマル印刷とCSV出力がオフラインで行えます。"]
     }
   },
   "zh": {
@@ -726,7 +735,7 @@
     "btn_launch": "打开 POS 应用 →",
     "search_ph": "搜索功能：RawBT、KOT、对账、电子秤、PIN、赊账、备份...",
     "btn_clear": "清除",
-    "toc_title": "目录（12 个章节）",
+    "toc_title": "目录（13 个章节）",
     "support_title": "门店配置还有疑问？",
     "support_desc": "随时发送您的 Store ID 或截图至支持邮箱，我们将免费为您提供协助。",
     "btn_email": "联系支持邮箱",
@@ -793,7 +802,8 @@
         "员工 PIN 与激活",
         "员工权限 PIN（RBAC）、班次对账、SB5 密钥与排错",
         "请立即修改默认管理员（1234）与店长（0000）PIN，并在第 3 步粘贴激活 SB5 密钥。"
-      ]
+      ],
+      "sec-staff": ["员工、交班与工资表", "员工PIN、考勤打卡、交班Z报表、月薪工资单与合规台账", "在店铺首页打开“员工”：设置独立收银员PIN、一键上下班/休息打卡、收银箱交班对账(Z报表)、月度工资单以及A4/热敏打印与CSV导出。"]
     }
   },
   "es": {
@@ -805,7 +815,7 @@
     "btn_launch": "Abrir App POS →",
     "search_ph": "Buscar función: RawBT, KOT, GSTR-2B, báscula, PIN, crédito, respaldo...",
     "btn_clear": "Limpiar",
-    "toc_title": "Índice (12 Secciones)",
+    "toc_title": "Índice (13 Secciones)",
     "support_title": "¿Necesitas ayuda configurando tu mostrador?",
     "support_desc": "Escríbenos con tu Store ID o captura de pantalla; respondemos sin costo adicional.",
     "btn_email": "Enviar Correo",
@@ -872,7 +882,8 @@
         "PINs, Licencias y Ayuda",
         "PINs de Personal (RBAC), Claves SB5 y Soluciones Rápidas",
         "Cambia los PIN predeterminados (1234/0000), bloquea en modo Cajero y activa claves SB5 en el Paso 3."
-      ]
+      ],
+      "sec-staff": ["Personal, Turnos y Nómina", "PIN de cajeros, asistencia, cierre de turno (Z-Report) y nómina", "Abre 'Personal' desde Inicio para configurar PIN individuales, fichaje 24/7 con descansos, arqueo de caja (Reporte Z), recibos de sueldo y registros exportables en A4, térmico o CSV."]
     }
   },
   "fr": {
@@ -884,7 +895,7 @@
     "btn_launch": "Ouvrir l'App POS →",
     "search_ph": "Rechercher : RawBT, KOT, TVA, balance, PIN, crédit, sauvegarde...",
     "btn_clear": "Effacer",
-    "toc_title": "Sommaire (12 Sections)",
+    "toc_title": "Sommaire (13 Sections)",
     "support_title": "Une question sur la configuration de votre caisse ?",
     "support_desc": "Envoyez-nous votre Store ID ou une capture par e-mail — assistance incluse.",
     "btn_email": "Contacter le Support",
@@ -951,7 +962,8 @@
         "PINs, Clés SB5 & Dépannage",
         "PINs Équipe (RBAC), Clés SB5 & Dépannage Rapide",
         "Modifiez les PIN par défaut (1234/0000), verrouillez en mode Caissier et activez vos clés SB5 à l'Étape 3."
-      ]
+      ],
+      "sec-staff": ["Personnel, Quarts & Paie", "PIN caissiers, pointage, clôture de caisse (Rapport Z) & paie", "Ouvrez 'Personnel' pour gérer les PIN caissiers individuels, le pointage 24h/24, le rapport Z de tiroir-caisse, les fiches de paie et les registres imprimables en A4 ou thermique."]
     }
   },
   "de": {
@@ -963,7 +975,7 @@
     "btn_launch": "Live-POS öffnen →",
     "search_ph": "Funktion suchen: RawBT, KOT, Steuer, Waage, PIN, Kredit, Backup...",
     "btn_clear": "Leeren",
-    "toc_title": "Inhaltsverzeichnis (12 Abschnitte)",
+    "toc_title": "Inhaltsverzeichnis (13 Abschnitte)",
     "support_title": "Noch Fragen zur Kasseneinrichtung?",
     "support_desc": "Senden Sie uns Ihre Store-ID oder einen Screenshot per E-Mail — Support ist kostenlos enthalten.",
     "btn_email": "Support mailen",
@@ -1030,7 +1042,8 @@
         "PINs, SB5 & Hilfe",
         "Mitarbeiter-PINs (RBAC), SB5-Aktivierung & Fehlerbehebung",
         "Standard-PINs (1234/0000) sofort ändern, Kassierer sperren und SB5-Schlüssel in Schritt 3 aktivieren."
-      ]
+      ],
+      "sec-staff": ["Personal, Schichten & Lohn", "Kassierer-PINs, Zeiterfassung, Kassenabschluss (Z-Bon) & Lohn", "Öffnen Sie 'Personal' für individuelle Kassierer-PINs, 24/7-Zeiterfassung, Kassensturz mit Z-Bericht, Gehaltsabrechnungen sowie A4-/Thermodruck und CSV-Export."]
     }
   },
   "pt": {
@@ -1042,7 +1055,7 @@
     "btn_launch": "Abrir App PDV →",
     "search_ph": "Pesquisar recurso: RawBT, KOT, imposto, balança, PIN, fiado, backup...",
     "btn_clear": "Limpar",
-    "toc_title": "Sumário (12 Seções)",
+    "toc_title": "Sumário (13 Seções)",
     "support_title": "Ainda tem dúvidas sobre a configuração?",
     "support_desc": "Envie seu Store ID ou captura de tela por e-mail — suporte gratuito incluído.",
     "btn_email": "Enviar E-mail",
@@ -1109,7 +1122,8 @@
         "PINs, Chaves SB5 e Ajuda",
         "PINs de Equipe (RBAC), Ativação SB5 e Soluções Rápidas",
         "Troque os PINs padrão (1234/0000), bloqueie no modo Caixa e ative chaves SB5 na Etapa 3."
-      ]
+      ],
+      "sec-staff": ["Equipe, Turnos e Folha", "PIN de operadores, ponto, fechamento de caixa (Z) e holerite", "Abra 'Equipe' para configurar PINs individuais, registro de ponto 24h, conferência de caixa (Relatório Z), recibos de pagamento e exportação em A4, térmico ou CSV."]
     }
   }
 };
