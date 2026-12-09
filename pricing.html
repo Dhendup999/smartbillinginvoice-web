@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.7.0)</title>
+  <title>Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.8.0)</title>
   <meta name="theme-color" content="#0f172a">
   <link rel="canonical" href="https://smartbillinginvoice.in/pricing.html">
-  <meta name="description" content="Simple pricing for Smart Retail POS (v4.7.0): 60-day free trial, ₹300/mo ($3.99) or ₹2,200/yr ($28.99) — includes POS billing, Staff Shifts, Payroll &amp; Statutory Forms.">
+  <meta name="description" content="Simple pricing for Smart Grocery &amp; Retail POS (v4.8.0): 60-day free trial, ₹300/month ($3.99) or ₹2,200/year ($28.99 — Save 39%) with store-bound SB5 keys.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="icon" type="image/png" href="/favicon-64.png">
   <link rel="apple-touch-icon" href="/icon-192.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Smart Billing &amp; Retail POS">
   <meta property="og:url" content="https://smartbillinginvoice.in/pricing.html">
-  <meta property="og:title" content="Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.7.0)">
+  <meta property="og:title" content="Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.8.0)">
   <meta property="og:description" content="Start with a 60-day free trial. Upgrade anytime for ₹300/month ($3.99) or ₹2,200/year ($28.99 — Save 39%).">
   <meta property="og:image" content="https://smartbillinginvoice.in/icon-512.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.7.0)">
+  <meta name="twitter:title" content="Pricing &amp; Plans — Smart Grocery &amp; Retail POS (v4.8.0)">
   <meta name="twitter:description" content="60-day free trial, then ₹300/month ($3.99) or ₹2,200/year ($28.99 — Save 39%).">
   <meta name="twitter:image" content="https://smartbillinginvoice.in/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,8 +60,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://smartbillinginvoice.in/pricing.html#software",
       "name": "Smart Grocery & Retail POS",
-      "softwareVersion": "4.7.0",
-      "dateModified": "2026-12-08",
+      "softwareVersion": "4.8.0",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux, Web PWA",
       "url": "https://smartbillinginvoice.in/pricing.html",
@@ -184,18 +183,50 @@
         },
         {
           "@type": "Question",
-          "name": "How do Staff PINs, Daily Attendance, and Shift Cash Handover (Z-Reports) work?",
+          "name": "How do Staff PINs, Daily Attendance and Shift Cash Handover (Z-Report) work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open Staff from Store Home to register employees with individual salted SHA-256 cashier PINs that automatically tag every bill. Track 1-tap Clock In, Breaks, and Clock Out across 24/7 overnight shifts with automatic Forgotten Clock-Out alerts (>14h), and close counter shifts using the built-in Cash Note Denomination Tally to print 80mm/58mm thermal or A4 Z-Reports."
+            "text": "Open Staff (7. Staff & Shifts) to register employees with individual salted SHA-256 login PINs, switch active cashiers for bill attribution, record 1-tap Clock In, Breaks, and Clock Out with forgotten clock-out detection, and run Shift Cash Drawer Z-Reports with country-aware note denomination tallies and shortage/excess variance."
           }
         },
         {
           "@type": "Question",
-          "name": "Does Smart Retail POS support Monthly Payroll and Digital Statutory Registers (Forms W, X, I, J, T, U, M)?",
+          "name": "How do Monthly Payroll and Digital Statutory Forms (W, X, I, J, T, U, M) work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The v4.7.0 Staff module computes monthly wages, paid/unpaid leaves, overtime pay (2x default multiplier), bonuses, and advances with printable payslips and a 7th-of-month wage deadline alert. Its toggleable Digital Statutory Compliance Pack (pre-configured for the West Bengal Shops and Establishments Amendment Bill, 2026 and editable for future laws) prints A4 Landscape registers and exports CSV for Forms W, X, I, J, T, U, and M."
+            "text": "Payroll automatically calculates Days Present, Paid/Unpaid Leaves, Overtime Pay (default 2x multiplier), Bonus, and Salary Advances and prints A4 or 80mm/58mm Payslips. Statutory Forms are pre-configured for the West Bengal Shops & Establishments Amendment Bill 2026 (8h shift cap, female night-shift written consent, adolescent 6h/3h-break safeguard, 7th-of-month wage alerts—all thresholds editable) with A4 Landscape Print and CSV export for Forms W, X, I, J, T, U, and M."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do 2 to 4 counters in the same shop keep uniform prices and accurate combined stock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Assign each counter a unique Terminal ID and Bill Prefix (C1, C2, C3, C4) in Store Profile. Push identical products, barcodes, tax slabs, and prices from Counter C1 using Vault > Export Master Catalog & Prices (.json) and Sync Catalog from Master on C2-C4. At closing, upload Signed Vault files from C2-C4 into C1's Restore / Smart Merge: C1 deducts only newly merged sales and restores newly merged returns with zero double-deduction, while keeping counter-prefixed Shift and Credit Note IDs separate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I own 2 to 3 different shops in different industries. Should I merge them or use Owner HQ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never merge different industries (such as a Grocery, Pharmacy, and Restaurant) into one POS counter because GST/ITC rules, receipt headers, and statutory staff registers differ per shop. Instead, run each shop on its own Store ID and open 5. Vault > Owner HQ Read-Only Multi-Shop Dashboard to drop in 2 to 5 Signed Vault JSON files and view combined Sales, Gross Profit, Cash vs. UPI, Khata Due, Shift Variance, Low Stock, and Monthly Payroll side-by-side with A4 Print and CSV export."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Solo Owners (0 staff), 0% Cash Memos, Partial Returns and Held Orders (KOT) work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo owners with zero hired staff can bill immediately as Store Owner with silent compliance alerts and clean receipts without a Cashier line. Unregistered shops can switch to 0% Cash Memo mode in Store Profile. Partial returns from Bills History automatically restore stock and issue printable Credit Notes, and Hold Bill + Print KOT let restaurants and hotels park table or room orders and print zero-price kitchen slips."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix thermal print margin cutoffs, protect iPhone storage, change default PINs, or move to a new phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose 80mm or 58mm in Receipt Preview and keep browser print settings at Scale 100% and Margins Default. On iPhone/iPad, install via Safari Share > Add to Home Screen so iOS never clears inactive browser data after 7 days. Change default Admin PIN (1234) and Manager PIN (0000) via PINs / RBAC. To move to a new phone or laptop, export a Signed Vault JSON on the old device and upload it in Vault > Restore / Smart Merge on the new device."
           }
         }
       ]
@@ -213,7 +244,7 @@
   </style>
 
   <style id="sb-mobile-header-fix">
-    /* Responsive Header & Single-Line Trial CTA Fix (v4.7.0-3) */
+    /* Responsive Header & Single-Line Trial CTA Fix (v4.8.0-3) */
     header a[href*="smartretailergrocery.netlify.app"] {
       white-space: nowrap !important;
       flex-shrink: 0 !important;
@@ -304,6 +335,7 @@
       </a>
       <nav class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-300">
         <a href="/" data-site-i18n="nav_home" class="hover:text-teal-400 transition">Home</a>
+        <a href="/help.html" data-site-i18n="nav_help" class="hover:text-teal-400 transition">Help Guide</a>
         <a href="/pricing.html" data-site-i18n="nav_pricing" class="hover:text-teal-400 transition">Pricing</a>
         <a href="/terms.html" data-site-i18n="nav_terms" class="hover:text-teal-400 transition">Terms</a>
         <a href="/privacy.html" data-site-i18n="nav_privacy" class="hover:text-teal-400 transition">Privacy</a>
@@ -317,7 +349,7 @@
     <div class="space-y-2 border-b border-slate-800 pb-6">
       <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/30 px-3 py-1 rounded-full">Transparent SaaS Pricing</span>
       <h1 data-site-i18n="pricing_h1" class="text-2xl sm:text-4xl font-black text-white">Smart Retail POS Pricing &amp; Plans</h1>
-      <p class="text-xs text-slate-400">Last Updated: December 8, 2026 &bull; Proprietor: Lakpa Nupu Bhutia &bull; Support: <a href="mailto:smartpocketledger@gmail.com" class="text-teal-300 underline">smartpocketledger@gmail.com</a></p>
+      <p class="text-xs text-slate-400">Last Updated: December 9, 2026 &bull; Proprietor: Lakpa Nupu Bhutia &bull; Support: <a href="mailto:smartpocketledger@gmail.com" class="text-teal-300 underline">smartpocketledger@gmail.com</a></p>
     </div>
 
     
@@ -397,6 +429,8 @@
               <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Store-Bound <code>SB5-YEARLY</code> Key</li>
               <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>AES-GCM Encrypted Vault Sync</li>
               <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Priority Global Tax Updates</li>
+              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Staff Shifts, Payroll &amp; Forms W–M</li>
+              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>2–4 Counter Sync &amp; Owner HQ View</li>
             </ul>
           </div>
           <button type="button" id="btn-paddle-yearly" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-3 rounded-2xl text-xs cursor-pointer">Subscribe Annual Pro (Paddle) &rarr;</button>
@@ -548,24 +582,68 @@
               Yes—tap <strong>Scale</strong> on the POS counter toolbar for 3-mode weighing support: (1) <strong>Web Serial Live Stream</strong> for USB, RS-232-to-USB, and Bluetooth SPP scales in Chrome/Edge on Desktop &amp; Android with 1-tap <strong>Weigh</strong> capture on <code>Kg</code>/<code>Gram</code> rows; (2) <strong>EAN-13 Weight Barcodes (<code>20</code>–<code>29</code>)</strong> printed by label scales, which work across all devices including iPhone and iPad; and (3) <strong>USB Keyboard-Wedge Scales</strong> plus a built-in Test Scale Simulator.
             </p>
           </details>
-
           <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
             <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
-              <span>11. How do Staff PINs, Daily Attendance &amp; Shift Cash Handover (Z-Reports) work?</span>
+              <span>11. How do Staff PINs, Daily Attendance &amp; Shift Cash Handover (Z-Report) work?</span>
               <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
             </summary>
             <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-              Open <strong>Staff</strong> from Store Home to add employees with individual salted SHA-256 cashier PINs that automatically record who generated each bill. Log 1-tap <strong>Clock In</strong>, <strong>Breaks</strong>, and <strong>Clock Out</strong> across 24/7 overnight shifts (with automatic <strong>Forgotten Clock-Out</strong> detection if left open &gt;14h), and reconcile counter cash drawers using the built-in <strong>Note Denomination Tally</strong> to print 80mm/58mm thermal or A4 <strong>Z-Reports</strong>.
+              Open <strong>Staff</strong> from Store Home (or <strong>7. Staff &amp; Shifts</strong>) to register employees with individual salted SHA-256 login PINs. Tap <strong>Switch Cashier</strong> on the counter to attribute bills to the active staff member. Use <strong>Attendance</strong> for 1-tap Clock In, Breaks, and Clock Out (with automatic Forgotten Clock-Out detection if left open &gt;14 hours and audited manual corrections). In <strong>Shift Cash</strong>, enter your Opening Float, use the country-aware Note Denomination Tally when closing, verify Shortage/Excess variance, and print an 80mm/58mm thermal or A4 <strong>Z-Report</strong>.
             </p>
           </details>
 
           <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
             <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
-              <span>12. Does it support Monthly Payroll, Digital Statutory Forms (W, X, I, J, T, U, M) &amp; Thermal/A4 Print Margins?</span>
+              <span>12. How do Monthly Payroll &amp; Digital Statutory Forms (W, X, I, J, T, U, M) work?</span>
               <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
             </summary>
             <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-              Yes—<strong>Payroll</strong> calculates Days Present, Leaves, Overtime Pay (2&times; default multiplier), Bonuses, and Advances with printable A4/thermal Payslips and a <strong>7th-of-Month Wage Alert</strong>. The toggleable <strong>Digital Statutory Compliance Pack</strong> (ready for the <strong>West Bengal Shops &amp; Establishments Amendment Bill, 2026</strong>, with editable rules for future amendments) prints A4 Landscape registers and exports CSV for <strong>Forms W, X, I, J, T, U, and M</strong>. All thermal (80mm/58mm) and A4 documents auto-apply exact <code>@page</code> margins when browser print settings stay at <strong>Scale: 100%</strong> and <strong>Margins: Default</strong>.
+              <strong>Payroll</strong> automatically calculates Days Present, Paid/Unpaid Leaves, Overtime Pay (default 2&times; multiplier), Bonus, and Salary Advances—and prints A4 or 80mm/58mm Payslips. In <strong>Statutory Forms</strong>, enable compliance rules (pre-configured for the <strong>West Bengal Shops &amp; Establishments Amendment Bill, 2026</strong>: 8h daily shift cap, 24/7 female night-shift written consent, adolescent 6h/3h-break safeguard, and 7th-of-month wage deadline alerts—all thresholds editable for future amendments) to print A4 Landscape registers or export CSV for <strong>Forms W, X, I, J, T, U, and M</strong>.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>13. How do 2–4 Counters in the SAME Shop keep uniform prices &amp; accurate combined stock? (Example)</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed space-y-2">
+              <p><strong>Worked Example (A 3-Counter Shop — C1, C2 &amp; C3):</strong></p>
+              <ol class="list-decimal list-inside space-y-1 text-slate-300">
+                <li><strong>One-Time Setup:</strong> In <strong>4. Store Profile</strong>, set Counter 1 as <code>C1</code> + prefix <code>C1-2026-</code>, Counter 2 as <code>C2</code> + <code>C2-2026-</code>, and Counter 3 as <code>C3</code> + <code>C3-2026-</code>. Shift IDs (<code>C1-SHF-...</code>) and Credit Notes (<code>C1-CN-...</code>) automatically include the counter code so nothing collides.</li>
+                <li><strong>Uniform Prices (C1 &rarr; C2 &amp; C3):</strong> Update prices on Master Counter <strong>C1</strong>, tap <strong>5. Vault &raquo; Export Master Catalog &amp; Prices (.json)</strong>, and upload it in <strong>Sync Catalog from Master</strong> on C2 &amp; C3. Prices and tax slabs sync instantly while each counter keeps its own Store ID, Counter ID &amp; bills untouched.</li>
+                <li><strong>Exact Combined Stock (C2 &amp; C3 &rarr; C1):</strong> Suppose C1 starts with <strong>100 bags</strong> of rice and sells <strong>10</strong> (90 left), while C2 sells <strong>15</strong> (and returns <strong>2</strong>) and C3 sells <strong>5</strong>. Upload C2 &amp; C3&rsquo;s Signed Vault files into C1&rsquo;s <strong>Restore / Smart Merge</strong>. C1 deducts <em>only newly merged sales</em> (<code>-15 - 5</code>) and restores newly merged returns (<code>+2</code>), reaching the exact true closing stock of <strong>72 bags</strong>—with zero double-deduction even if a file is uploaded twice!</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>14. I own 2–3 DIFFERENT Shops (e.g. Grocery + Pharmacy + Restaurant). Should I merge them or use Owner HQ?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              <strong>Never merge different industries into one billing counter</strong>—because restaurants (5% GST without ITC, KOT slips), pharmacies (Drug License, Batch/Expiry), and groceries (ITC via GSTR-2B, weighing scales) have different tax rules, receipt headers, and statutory staff registers. Keep each shop on its own Store ID and open <strong>5. Vault &raquo; Owner HQ — Read-Only Multi-Shop Dashboard</strong> on your phone or laptop. Load 2–5 Signed Vault <code>.json</code> files together to view <strong>Combined Sales, Est. Gross Profit &amp; Margin %, Cash vs. UPI, Khata Due, Shift Cash Variance, Low Stock &amp; Monthly Payroll</strong> side-by-side—and print an A4 Landscape HQ Report or export CSV without mixing a single product or tax register.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>15. How do Solo Owners (0 Staff), 0% Cash Memos, Partial Returns &amp; Held Orders (KOT) work?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              <strong>Solo Owners (0 Hired Staff):</strong> Start billing immediately as Store Owner—compliance/payroll alerts stay silent and receipts stay clean with no <code>Cashier:</code> line, while <strong>Shift Cash</strong> still lets you print daily Z-Reports. <strong>Unregistered Shops:</strong> Switch to <em>Unregistered / No-Tax (Cash Memo)</em> in <strong>4. Store Profile</strong> for clean 0% bills. <strong>Partial Returns:</strong> In <strong>2. Bills History</strong>, tap the orange Return icon, change quantity (e.g. 1 of 3 shirts), and confirm—stock restores automatically. <strong>Hold &amp; KOT:</strong> Park Table 4 via <strong>Hold Bill</strong>, print a zero-price <strong>KOT</strong> slip for the kitchen, and click <strong>Held &raquo; Resume Bill</strong> at checkout.
+            </p>
+          </details>
+
+          <details class="group bg-slate-900/90 border border-slate-800 rounded-2xl p-5 open:border-teal-500/50 transition">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-white">
+              <span>16. Quick Fixes: Thermal Margin Cutoff, iPhone 7-Day Storage, Default PINs &amp; Changing Phones</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              <strong>Thermal Margins:</strong> Pick <strong>80mm</strong> or <strong>58mm</strong> in Receipt Preview and keep browser Print settings at <strong>Scale: 100%</strong> and <strong>Margins: Default</strong> (auto-applies <code>1.5mm</code> thermal, <code>10mm</code> A4 Portrait, <code>8mm</code> A4 Landscape). <strong>iPhone/iPad:</strong> Always install via Safari <strong>Share &rarr; Add to Home Screen</strong> so iOS never clears inactive browser data after 7 days. <strong>PINs:</strong> Default Admin PIN is <code>1234</code> and Manager PIN is <code>0000</code>—change both immediately via <strong>PINs / RBAC</strong>. <strong>New Device:</strong> Download a Signed Vault JSON on the old device and upload it in <strong>5. Vault &raquo; Restore / Smart Merge</strong> on the new device; all bills, stock, Khata &amp; staff logs transfer intact. See the full <a href="/help.html" class="text-teal-400 underline font-semibold">15-Section Help Center Guide</a> for step-by-step details.
             </p>
           </details>
       </div>
@@ -579,6 +657,7 @@
       <p>&copy; 2026 Lakpa Nupu Bhutia (Auringalay, PO-Ting, PS-Kurseong, Darjeeling, WB, India-734224). All rights reserved.</p>
       <div class="flex flex-wrap items-center gap-4 font-semibold">
         <a href="/" class="hover:text-white">Home</a>
+        <a href="/help.html" class="hover:text-white">Help Guide</a>
         <a href="/tools.html" class="hover:text-white">Free Tools</a>
         <a href="/pricing.html" class="hover:text-white">Pricing</a>
         <a href="/terms.html" class="hover:text-white">Terms</a>
@@ -589,7 +668,7 @@
     </div>
   </footer>
   
-  <script src="/site-i18n.js?v=4.7.0" defer></script>
+  <script src="/site-i18n.js?v=4.6.4-3" defer></script>
   <script src="/paddle-checkout.js" defer></script>
 
 </body>
