@@ -20,7 +20,8 @@
     .sb-ai-quick { display:flex; gap:6px; padding:6px 10px; overflow-x:auto; background:#fff; border-top:1px solid #e2e8f0; }
     .sb-ai-quick button { white-space:nowrap; font-size:11px; padding:5px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f1f5f9; color:#0f172a; cursor:pointer; }
     .sb-ai-form { display:flex; gap:6px; padding:8px 10px; background:#fff; border-top:1px solid #e2e8f0; }
-    .sb-ai-form input { flex:1; border:1px solid #cbd5e1; border-radius:10px; padding:8px 10px; font-size:13px; outline:none; }
+    .sb-ai-form input { flex:1; border:1px solid #cbd5e1; border-radius:10px; padding:8px 10px; font-size:13px; outline:none; background:#ffffff !important; color:#0f172a !important; caret-color:#0f172a; }
+    .sb-ai-form input::placeholder { color:#64748b !important; opacity:1; }
     .sb-ai-form button { background:#0f172a; color:#fff; border:none; border-radius:10px; padding:8px 14px; font-weight:700; font-size:13px; cursor:pointer; }
     .sb-ai-wa { text-align:center; padding:6px; background:#ecfdf5; border-top:1px solid #a7f3d0; font-size:11px; }
     .sb-ai-wa a { color:#047857; font-weight:700; text-decoration:none; }
