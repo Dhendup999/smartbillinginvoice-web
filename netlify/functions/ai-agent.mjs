@@ -14,7 +14,7 @@ export default async (req) => {
   }
 
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = (process.env.GEMINI_API_KEY || "").trim();
     if (!apiKey) {
       return new Response(JSON.stringify({
         reply: "AI agent is being configured. Please message us on WhatsApp: +91 89068 48560."
@@ -82,6 +82,8 @@ SALES GOAL:
       if (res.ok) {
         data = await res.json();
         break;
+      } else {
+        console.error("Gemini error:", model, res.status, await res.text());
       }
     }
 
