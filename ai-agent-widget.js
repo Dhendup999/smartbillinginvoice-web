@@ -6,8 +6,8 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    #sb-ai-btn { position:fixed; bottom:20px; right:20px; z-index:9998; background:#0d9488; color:#fff; border:none; border-radius:999px; padding:12px 18px; font:700 14px/1 system-ui,sans-serif; box-shadow:0 8px 24px rgba(13,148,136,.35); cursor:pointer; display:flex; align-items:center; gap:8px; }
-    #sb-ai-box { display:none; position:fixed; bottom:80px; right:16px; z-index:9999; width:calc(100vw - 32px); max-width:360px; height:480px; max-height:75vh; background:#fff; border-radius:18px; box-shadow:0 16px 40px rgba(15,23,42,.28); border:1px solid #e2e8f0; flex-direction:column; overflow:hidden; font-family:system-ui,sans-serif; }
+    #sb-ai-btn { position:fixed; bottom:74px; right:16px; z-index:99998; background:#0d9488; color:#fff; border:none; border-radius:999px; padding:12px 18px; font:700 14px/1 system-ui,sans-serif; box-shadow:0 8px 24px rgba(13,148,136,.35); cursor:pointer; display:flex; align-items:center; gap:8px; }
+    #sb-ai-box { display:none; position:fixed; bottom:74px; right:16px; z-index:99999; width:calc(100vw - 32px); max-width:360px; height:480px; max-height:calc(100vh - 100px); background:#fff; border-radius:18px; box-shadow:0 16px 40px rgba(15,23,42,.28); border:1px solid #e2e8f0; flex-direction:column; overflow:hidden; font-family:system-ui,sans-serif; }
     #sb-ai-box.open { display:flex; }
     .sb-ai-head { background:#0f172a; color:#fff; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; }
     .sb-ai-head strong { font-size:14px; display:block; }
@@ -37,11 +37,11 @@
   box.id = "sb-ai-box";
   box.innerHTML = `
     <div class="sb-ai-head">
-      <div><strong>Smart Billing AI Assistant</strong><small>English • हिन्दी • বাংলা • नेपाली</small></div>
+      <div><strong>Smart Billing AI Assistant</strong><small>14 Languages • हिन्दी • বাংলা • नेपाली • العربية +</small></div>
       <button class="sb-ai-close" type="button">&times;</button>
     </div>
     <div id="sb-ai-msgs">
-      <div class="sb-m bot">Namaste! 🙏 Ask me anything about Smart Billing POS (Kirana, Hardware, Pharmacy, Hotel, Restaurant, Pricing, or Printer setup) in English, Hindi, Bengali, or Nepali.</div>
+      <div class="sb-m bot">Namaste! 🙏 Ask me anything about Smart Billing POS (Kirana, Hardware, Pharmacy, Hotel, Restaurant, Pricing, or Printer setup) in any of our 14 languages.</div>
     </div>
     <div class="sb-ai-quick">
       <button type="button" data-q="What is the price after 60-day free trial?">Pricing?</button>
@@ -74,11 +74,12 @@
     addMsg(text, "user");
     const thinking = addMsg("Typing...", "bot");
     try {
-      const res = await fetch("/api/ai-agent", {
+      const res = await fetch("/.netlify/functions/ai-agent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text, history })
       });
+      if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       const reply = data.reply || "Please message us on WhatsApp: +91 89068 48560.";
       thinking.textContent = reply;
